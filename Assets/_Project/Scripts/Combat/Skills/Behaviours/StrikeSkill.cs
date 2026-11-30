@@ -91,6 +91,7 @@ public sealed class StrikeSkill : Skill
             GameObject clone = Services.Pools.Spawn(Services.Assets.CirclePrefab.gameObject, circle.Center, Quaternion.identity);
             strike.Visual = clone != null ? clone.GetComponent<SkillAreaVisual>() : null;
             strike.Visual?.InitializeAt(circle.Center, circle.Radius, data.TelegraphColor, Services.AreaVisuals);
+            strike.Visual?.SetStyle(SkillCircleStyle.Telegraph, 0.1f); // Viền đứt khúc + ruột lấp đầy dần tới lúc đánh.
         }
         pending.Add(strike);
     }
@@ -110,6 +111,7 @@ public sealed class StrikeSkill : Skill
                 {
                     Color color = strike.Data.TelegraphColor;
                     float progress = 1f - strike.TimeLeft / strike.Telegraph;
+                    strike.Visual.SetProgress(progress);
                     strike.Visual.SetColor(new Color(color.r, color.g, color.b, color.a * (0.4f + 0.6f * progress)));
                 }
                 continue;

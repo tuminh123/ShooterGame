@@ -42,6 +42,8 @@ public sealed class BossSpawnDataSO : ScriptableObject, IStageSpawnData
     [SerializeField] private BossAppearanceCondition bossAppearanceCondition;
     [Tooltip("Kích thước vùng chiến đấu quanh player khi Boss xuất hiện.")]
     [SerializeField] private Vector2 arenaSize = new Vector2(12f, 8f);
+    [Tooltip("Kiểu hình tường đấu trường (đá, nền, rào) theo map. Bắt buộc khi có entry Boss.")]
+    [SerializeField] private BossArenaStyleSO arenaStyle;
     [Tooltip("Nhạc phát khi Boss xuất hiện (loại Music trong Audio Database). Mỗi Stage có thể chọn bài riêng; None = giữ nhạc trận.")]
     [SerializeField] private AudioId bossMusic = AudioId.MusicBoss;
 
@@ -51,6 +53,8 @@ public sealed class BossSpawnDataSO : ScriptableObject, IStageSpawnData
     public BossAppearanceCondition BossAppearanceCondition => bossAppearanceCondition;
     /// <summary>Kích thước vùng chiến đấu quanh player khi Boss xuất hiện.</summary>
     public Vector2 ArenaSize => arenaSize;
+    /// <summary>Kiểu hình tường đấu trường.</summary>
+    public BossArenaStyleSO ArenaStyle => arenaStyle;
     /// <summary>Nhạc khi Boss xuất hiện; None thì giữ nhạc trận.</summary>
     public AudioId BossMusic => bossMusic;
 
@@ -80,8 +84,9 @@ public sealed class BossSpawnDataSO : ScriptableObject, IStageSpawnData
                 throw new InvalidOperationException("Elite cần nhân vật thường, scale/HP từ 1 trở lên và tối đa một skill.");
             if (entry.Type == SpecialEnemyType.Boss)
             {
-                if (!entry.Character.IsBoss || hasBoss || arenaSize.x <= 0f || arenaSize.y <= 0f)
-                    throw new InvalidOperationException("Stage chỉ nhận một Boss; CharacterDataSO và đấu trường phải hợp lệ.");
+                if (!entry.Character.IsBoss || hasBoss || arenaSize.x <= 0f || arenaSize.y <= 0f || arenaStyle == null)
+                    throw new InvalidOperationException("Stage chỉ nhận một Boss; CharacterDataSO, đấu trường và Arena Style phải hợp lệ.");
+                arenaStyle.Validate();
                 hasBoss = true;
             }
         }

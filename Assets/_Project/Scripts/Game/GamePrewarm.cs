@@ -73,6 +73,8 @@ public sealed class GamePrewarm
         Dictionary<GameObject, int> plan = BuildObjectPlan(out int totalObjects);
         objects.ReserveActiveCapacity(totalObjects);
         PrewarmRuntimeCapacity();
+        // Biên dịch sẵn shader hiệu ứng: lần đầu boss đánh / có sét không bị khựng vì GPU biên dịch shader giữa trận.
+        if (combat.ShaderWarmup != null && !combat.ShaderWarmup.isWarmedUp) combat.ShaderWarmup.WarmUp();
         await PrewarmObjectsAsync(plan, totalObjects, cancellationToken);
 
         cancellationToken.ThrowIfCancellationRequested();

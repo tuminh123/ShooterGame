@@ -168,6 +168,9 @@ public enum PetAttack { Bite = 0, Shoot = 1, Chain = 2 }
 /// <summary>Nguồn của skill. Chỉ <see cref="Gameplay"/> mới được cấp/nâng qua bảng chọn khi lên cấp.</summary>
 public enum SkillSource { Gameplay, Character, Equipment }
 
+/// <summary>Kiểu vẽ của vùng tròn (shader SkillRing): vùng trên đất, báo trước đòn đánh, vòng sóng lan ra.</summary>
+public enum SkillCircleStyle { Zone = 0, Telegraph = 1, Shockwave = 2 }
+
 #endregion
 
 #region Game

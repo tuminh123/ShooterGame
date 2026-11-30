@@ -108,14 +108,15 @@ public sealed class CombatVfx : IDisposable
     /// <summary>
     /// Vẽ một đường sáng từ <paramref name="from"/> tới <paramref name="to"/>, mờ dần trong <paramref name="seconds"/> giây
     /// (sét nảy, tia). Trả visual để tia kéo dài cập nhật điểm mỗi frame; null nếu không có prefab.
+    /// <paramref name="jaggedness"/> 0..1: 1 = sét gấp khúc mạnh (mặc định), thấp = tia laser chỉ rung nhẹ.
     /// </summary>
-    public SkillLineVisual SpawnLine(Vector3 from, Vector3 to, Color color, float width, float seconds)
+    public SkillLineVisual SpawnLine(Vector3 from, Vector3 to, Color color, float width, float seconds, float jaggedness = 1f)
     {
         if (disposed || combatAssets.LinePrefab == null) return null;
         GameObject clone = pools.Spawn(combatAssets.LinePrefab.gameObject, from, Quaternion.identity, PoolGroup.Other);
         if (clone == null) return null;
         SkillLineVisual line = clone.GetComponent<SkillLineVisual>();
-        line.Show(from, to, color, width, seconds);
+        line.Show(from, to, color, width, seconds, jaggedness);
         activeLines.Add(line);
         return line;
     }

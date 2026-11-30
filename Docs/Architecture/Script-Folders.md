@@ -56,7 +56,7 @@ Scripts/
 │   ├── Core/                     EnemySpawner, IStageSpawnData, IStageSpawnEntity, StageSpawnRoster
 │   ├── Waves/                    WaveConfigSO, WaveSpawnSystem
 │   ├── Patterns/                 Pattern/Formation/Path (xem README trong thư mục)
-│   ├── Bosses/                   BossSpawnDataSO, BossSpawnSystem, BossArena
+│   ├── Bosses/                   BossSpawnDataSO, BossSpawnSystem, BossArena, BossArenaVisual + BossArenaStyleSO (hình tường)
 │   └── Data/                     StageDataSO, StageDatabaseSO
 └── UI/                           UIContracts.cs (IScreenTransition); UIManager điều phối; Views/ chứa view chung; Character/ chứa CharacterUI (thanh máu world); CharacterScreen/ chứa toàn bộ màn Character; Equipment/ chứa toàn bộ màn Equipment (Controller, View, Theme, model); Debug/ chứa panel test (Gacha, Reset Data)
 ```

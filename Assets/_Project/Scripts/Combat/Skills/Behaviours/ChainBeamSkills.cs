@@ -191,7 +191,8 @@ public sealed class BeamSkill : Skill
     {
         if (line == null || line.Version != lineVersion || !line.isActiveAndEnabled)
         {
-            line = Services.Vfx.SpawnLine(start, end, cast.Color, cast.Width * 2f, 0.1f);
+            // Tia kéo dài là laser: chỉ rung nhẹ (0.12), khác sét nảy gấp khúc mạnh.
+            line = Services.Vfx.SpawnLine(start, end, cast.Color, cast.Width * 2f, 0.1f, 0.12f);
             lineVersion = line != null ? line.Version : 0;
         }
         if (line == null) return;

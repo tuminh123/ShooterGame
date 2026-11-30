@@ -20,10 +20,43 @@ Assets/_Project/Vfx/
 | Impact (4 `EffectType`) | Particle | `ParticleSystem` rỗng ở gốc + `ParticleEffectVisual` | `CombatVfx` (hỏi `Advance` mỗi LateTick) |
 | Vùng băng | Mesh (`Prefabs/FrostAuraVisual`) + `FrostAuraVfx` con | `ParticleProjectileVisual` | `SkillAreaVisuals` |
 | Trạng thái cháy/độc/chậm | Particle | `ParticleProjectileVisual` | `CharacterFeedback` (bám `HitPosition` ở LateTick) |
+| Vùng tròn skill (vòng sóng, báo trước đòn, vùng trên đất) | Quad + shader `SkillRing` (`Prefabs/Areas/SkillCircle`) | `SkillAreaVisual` (MaterialPropertyBlock) | `SkillAreaVisuals` |
+| Sét, tia laser, tia giật | `LineRenderer` gấp khúc + shader `SkillBeam` (`Prefabs/Areas/SkillLine`) | `SkillLineVisual` | `CombatVfx` |
+| Tường đấu trường Boss | Sprite đá/nền của pack `Layer Lab/2D Minimal-Environment` + `LineRenderer` rào | `BossArenaVisual` (data `BossArenaStyleSO`) | `BossArena` |
 
 Gán vào data: `DataSO/Databases/CombatAssets.asset` (đạn, impact), `Prefabs/Character.prefab` → `CharacterView`
 (Poison/Burn/Slow Vfx), `DataSO/Databases/PoolPrewarmSettings.asset` (`additionalPrefabs`: 3 VFX trạng thái × 32).
 Không prefab VFX nào có script `Update` (luật T1/T6 trong [Performance-Rules](Performance-Rules.md)).
+
+## Vùng tròn, sét và tường Boss (2026-11-30)
+
+Trước đây vùng tròn là đĩa tô màu (mesh 64 tam giác, `Sprites/Default`, mỗi vùng `new Material`), sét là đường thẳng
+2 điểm một màu, tường Boss là một `LineRenderer` đỏ mảnh. Nay:
+
+- **`Vfx/Shaders/SkillRing.shader`** (+ `Materials/SkillRing_Zone/_Telegraph/_Shockwave.mat`; tối ưu: [Shader-Optimization](Shader-Optimization.md)): vẽ hoàn toàn bằng toán, không texture. Ba kiểu chọn
+  bằng `SkillCircleStyle` (GameEnums): **Zone** (ruột gợn + sóng nhỏ lan ra + viền sáng), **Telegraph** (viền đứt khúc xoay,
+  ruột lấp đầy theo tiến độ báo trước), **Shockwave** (dải viền dày, mép trước sáng trắng, đuôi mờ vào trong). Màu và
+  tham số (`_Params`: kiểu, tiến độ, độ dày, lệch pha) đi qua MaterialPropertyBlock nên mọi vùng dùng **chung** một
+  material và một quad. Blend premultiplied, alpha giảm theo `_Glow` để giả cộng sáng (Built-in không có bloom).
+  `SkillAreaVisual` chỉ dùng shader khi prefab có `circleMaterial` (prefab `SkillCircle`); vùng băng và cưa xoay giữ đĩa
+  tô màu cũ. `SlashSkill` đặt Shockwave + tiến độ lan; `StrikeSkill` đặt Telegraph + tiến độ báo trước; `ZoneSystem`
+  dùng Zone mặc định.
+- **`Vfx/Shaders/SkillBeam.shader`** (+ `Materials/SkillBeam.mat`): lõi gần trắng + quầng màu mềm ngang thân tia
+  (`uv.y` của LineRenderer). `SkillLineVisual`: 10 điểm gấp khúc, đổi hình mỗi 0,05 s (độ lệch lưu sẵn trong mảng, tia bám
+  chủ dời đầu mỗi frame không bị giật thêm), chớp sáng 70–100%, bỏ đầu bo tròn (tránh dấu "+" ở chỗ nối). Độ gấp khúc
+  theo loại: sét nảy 1, laser (Beam) 0,12. Bề rộng thật = bề rộng skill × 3 vì quầng nằm trong bề rộng.
+- **Texture + viền tối (2026-11-30, lần 2):** `SkillRing` dùng `Vfx/Textures/SkillShockRing.png` (vòng năng lượng có vệt
+  xé, chép từ `_Project/Texture/masks for particles/4.png`, xoay theo thời gian) cho Shockwave và `SkillNoise.png` (mây
+  nhiễu CC0, SBS Abstract Noise 072, hai lớp trôi ngược nhau, kéo giãn tương phản) cho Zone/bẫy. `SkillBeam` dùng cùng
+  `SkillNoise` chạy dọc tia. Cả hai shader có **viền tối mảnh** (`_Outline`) ở mép ngoài để nổi trên nền cát sáng; nội dung
+  vùng tròn thu vào 95% bán kính để chừa chỗ cho viền. Tia sét/laser rộng gấp 5 lần bề rộng skill (`widthScale` trên prefab
+  `SkillLine`). Texture shader import dạng Default, không sRGB, không mipmap, đọc kênh R.
+- **Tường Boss** (`BossArenaVisual`, data `BossArenaStyleSO` gán trong `BossSpawnDataSO`): khối đá dọc 4 cạnh (cỡ theo
+  cạnh dài nhất của sprite, lệch ±20%, đẩy ra ngoài mép một chút), dải nền lót dưới chân tường, rào lõi + quầng nhấp nháy
+  ở mép trong. Đá trồi lên lan quanh đấu trường trong 0,6 s. Seed theo kích thước nên lần nào cũng xếp giống nhau.
+  Hai style: `BossArenaStyle_Lava` (đá tối + vệt nứt dung nham, rào đỏ cam; Stage 1) và `BossArenaStyle_Snow` (đá
+  tuyết + nền tuyết, rào xanh băng). Sprite tham chiếu thẳng từ pack (không sửa pack). Tạo một lần khi Boss xuất hiện,
+  hủy khi hết trận (khoảng 100 object, không ở đường nóng).
 
 ## Đạn: một vỏ, đổi hình bằng data (2026-11-30)
 

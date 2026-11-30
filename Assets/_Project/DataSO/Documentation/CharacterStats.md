@@ -162,10 +162,15 @@ public class Health
 ## 5. moveSpeed
 
 ```csharp
-float speed = Mathf.Min(baseSpeed + bonus.moveSpeed, baseSpeed * MaxSpeedRatio); // MaxSpeedRatio ~ 2
+float speed = Mathf.Clamp((baseSpeed + tổng Add) * (1 + tổng Percent / 100), 0, baseSpeed * 1.5f);
 ```
 
-Luôn có **trần cứng** (khoảng 2 lần tốc độ gốc), vì tốc độ quá cao làm hỏng camera, va chạm và cảm giác điều khiển.
+Luôn có **trần cứng 1.5 lần tốc độ gốc** (`StatCalculator.MaxMoveSpeedMultiplier`; trước 2026-11-30 là 2 lần), vì tốc độ
+quá cao làm hỏng camera, va chạm và cảm giác điều khiển.
+
+- Bonus lâu dài (level +0.02/level, dòng phụ trang bị **0.02–0.05**/dòng) **cộng phẳng**. Gốc các tướng ≈ 1 nên +0.05 ≈ +5%.
+- Không đổi bonus lâu dài sang Percent: mọi nguồn Percent cộng chung một tổng, nên +% tốc độ sẽ làm yếu làm chậm (−30%)
+  và phá choáng (−100% chỉ đưa tốc độ về 0 khi không có nguồn % dương nào).
 
 ---
 

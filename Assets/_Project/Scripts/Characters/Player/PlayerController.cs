@@ -33,7 +33,7 @@ public sealed class PlayerController : CharacterControllerBase
         }
         // Đang bị đẩy/kéo (rất ngắn, ~0.15s): cú lùi thay cho input của frame này.
         if (knockback.Apply(view, null)) return;
-        Vector2 input = joystick != null ? joystick.GetAxis() : Vector2.zero;
+        Vector2 input = StickInput(joystick);
 #if UNITY_EDITOR || UNITY_STANDALONE
         // Hỗ trợ kiểm tra bằng bàn phím; giới hạn độ dài sau khi cộng để đi chéo không nhanh hơn.
         input += new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
@@ -41,6 +41,18 @@ public sealed class PlayerController : CharacterControllerBase
         input = Vector2.ClampMagnitude(input, 1f);
         // MovementSystem chuẩn hóa hướng nên nhân tốc độ với độ nghiêng để giữ điều khiển analog.
         view.Move(input, runtime.FinalStats.moveSpeed * input.magnitude);
+    }
+
+    // Joystick trả 0 khi độ nghiêng dưới deadzone rồi nhảy thẳng lên đúng bằng deadzone, nên nhân vật giật từ đứng yên lên
+    // 15% tốc độ. Kéo thang deadzone..1 về 0..1 để tốc độ tăng mượt từ 0 mà vẫn giữ vùng chết chống trôi.
+    private static Vector2 StickInput(VirtualJoystick stick)
+    {
+        if (stick == null) return Vector2.zero;
+        Vector2 axis = Vector2.ClampMagnitude(stick.GetAxis(), 1f);
+        float magnitude = axis.magnitude;
+        float deadzone = Mathf.Clamp(stick.deadzone, 0f, 0.95f);
+        if (magnitude <= deadzone) return Vector2.zero;
+        return axis * ((magnitude - deadzone) / ((1f - deadzone) * magnitude));
     }
 
     /// <inheritdoc/>

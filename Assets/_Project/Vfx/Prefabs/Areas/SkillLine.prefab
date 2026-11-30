@@ -44,3 +44,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 457687c6311a9124d8423e4b7a8fe3a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  lineMaterial: {fileID: 2100000, guid: ffd6d757da13de845bdf31bc592ba58c, type: 2}
+  points: 10
+  jitterInterval: 0.05
+  jaggedAmplitude: 0.07
+  widthScale: 5

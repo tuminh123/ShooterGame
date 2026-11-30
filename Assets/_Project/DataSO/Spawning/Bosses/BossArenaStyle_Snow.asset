@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 382a442bbe62d4749abb99ecc9f4d624, type: 3}
+  m_Name: BossArenaStyle_Snow
+  m_EditorClassIdentifier: 
+  wallSprites:
+  - {fileID: 21300000, guid: 8d7a8f50985ac1345a66c10b0aa485cc, type: 3}
+  - {fileID: 21300000, guid: 2a48cf1b1ed9e294a90eedb043028845, type: 3}
+  - {fileID: 21300000, guid: b96f62f957243f147b6d6578508d3356, type: 3}
+  - {fileID: 21300000, guid: 8a1e883890400a34ea49ad7740d86182, type: 3}
+  - {fileID: 21300000, guid: 5d630d827e5534249acf9e82e45f2d14, type: 3}
+  wallSize: 0.42
+  wallSpacing: 0.32
+  sizeJitter: 0.2
+  wallOutset: 0.45
+  groundSprites:
+  - {fileID: 21300000, guid: 9cc39a95eaf97a5438bac2636c789156, type: 3}
+  - {fileID: 21300000, guid: 08c0594fd46f2844ea8f3d85f895f62f, type: 3}
+  - {fileID: 21300000, guid: a5617a5e558ad3f42a43f7fcc552f57b, type: 3}
+  groundSize: 0.6
+  groundSpacing: 0.55
+  barrierColor: {r: 0.55, g: 0.9, b: 1, a: 0.95}
+  barrierWidth: 0.025
+  glowWidth: 0.12
+  pulsePeriod: 1.1
+  riseDuration: 0.3
+  riseSpread: 0.6

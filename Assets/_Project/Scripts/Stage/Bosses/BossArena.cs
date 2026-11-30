@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 
 /// <summary>
-/// Đấu trường Boss: dọn quái thường, khóa vùng di chuyển, vẽ viền, kéo Player và Elite vào trong rồi sinh Boss.
+/// Đấu trường Boss: dọn quái thường, khóa vùng di chuyển, dựng tường (<see cref="BossArenaVisual"/>), kéo Player và Elite vào trong rồi sinh Boss.
 /// Do <see cref="BossSpawnSystem"/> sở hữu (StageManager tạo và truyền vào); không bind vào Zenject.
 /// </summary>
 internal sealed class BossArena
@@ -13,8 +13,7 @@ internal sealed class BossArena
     private readonly IPlayerReader players;
     private readonly EnemySpawner spawner; // Tạo/thu hồi quái, vùng sinh; do StageManager tạo và dùng chung cho mọi system.
     private readonly IMovementArena movement;
-    private GameObject arenaVisual;
-    private Material arenaMaterial;
+    private readonly BossArenaVisual visual = new BossArenaVisual(); // Đá, nền, rào: chỉ là hình.
 
     #endregion
 
@@ -37,16 +36,17 @@ internal sealed class BossArena
     #region Runtime Operations
 
     /// <summary>Dọn enemy thường, giữ Elite, mở ranh giới và tạo Boss trong vùng.</summary>
-    public CharacterView Summon(CharacterDataSO data, int level, Vector2 arenaSize)
+    public CharacterView Summon(CharacterDataSO data, int level, Vector2 arenaSize, BossArenaStyleSO style)
     {
         CharacterView player = players.CurrentPlayer;
-        if (player == null || data == null || arenaSize.x <= 0f || arenaSize.y <= 0f)
-            throw new System.InvalidOperationException("Boss cần player, dữ liệu hợp lệ và đấu trường dương.");
+        if (player == null || data == null || style == null || arenaSize.x <= 0f || arenaSize.y <= 0f)
+            throw new System.InvalidOperationException("Boss cần player, dữ liệu hợp lệ, Arena Style và đấu trường dương.");
 
         Vector2 center = player.transform.position;
         Bounds bounds = new Bounds(center, new Vector3(arenaSize.x, arenaSize.y, 100f));
+        Clear();
         movement.SetArenaBounds(bounds);
-        CreateArenaOutline(center, arenaSize);
+        visual.Build(center, arenaSize, style);
         var currentCharacters = new List<CharacterView>(characters.Characters.Keys);
         foreach (CharacterView enemy in currentCharacters)
         {
@@ -70,38 +70,7 @@ internal sealed class BossArena
     public void Clear()
     {
         movement.SetArenaBounds(null);
-        if (arenaVisual != null) Object.Destroy(arenaVisual);
-        if (arenaMaterial != null) Object.Destroy(arenaMaterial);
-        arenaVisual = null;
-        arenaMaterial = null;
-    }
-
-    #endregion
-
-    #region Creation
-
-    /// <summary>Vẽ viền đấu trường quanh vị trí player lúc Boss xuất hiện.</summary>
-    private void CreateArenaOutline(Vector2 center, Vector2 size)
-    {
-        Clear();
-        movement.SetArenaBounds(new Bounds(center, new Vector3(size.x, size.y, 100f)));
-        arenaVisual = new GameObject("Boss Arena");
-        var line = arenaVisual.AddComponent<LineRenderer>();
-        line.useWorldSpace = true;
-        line.loop = false;
-        line.positionCount = 5;
-        line.startWidth = line.endWidth = 0.08f;
-        Shader shader = Shader.Find("Sprites/Default");
-        if (shader == null) throw new System.InvalidOperationException("Không tìm thấy shader để vẽ viền đấu trường.");
-        arenaMaterial = new Material(shader);
-        line.sharedMaterial = arenaMaterial;
-        line.startColor = line.endColor = new Color(1f, 0.25f, 0.12f, 0.9f);
-        Vector2 half = size * 0.5f;
-        line.SetPosition(0, center + new Vector2(-half.x, -half.y));
-        line.SetPosition(1, center + new Vector2(-half.x, half.y));
-        line.SetPosition(2, center + new Vector2(half.x, half.y));
-        line.SetPosition(3, center + new Vector2(half.x, -half.y));
-        line.SetPosition(4, center + new Vector2(-half.x, -half.y));
+        visual.Clear();
     }
 
     #endregion

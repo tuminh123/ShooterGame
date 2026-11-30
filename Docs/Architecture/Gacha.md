@@ -53,8 +53,8 @@ Phụ thuộc: Progression (IWallet, IRewardGrant) · Save
 | --- | --- | --- |
 | Tab **Summon** (tab thứ 4 của Shop) | `Canvas/Shop/Bottom/Tab_Summon` | `ShopScreenController` bật panel như mọi tab |
 | `GachaPanelView` | `Canvas/Shop/Panel_Summon` | Hai thẻ banner (ghép với asset theo ID): tên, ảnh, tỉ lệ, "Legendary guaranteed in N pulls", nút x1 / x10 (giá đỏ khi thiếu tiền) |
-| `GachaChestView` | `Canvas/Popup/GachaChest` | Màn tối, rương nảy ra, rung 3 lần mạnh dần, bật mở; ánh sáng sau rương theo màu bậc cao nhất. Chạm để bỏ qua |
-| `RewardRevealView` (dùng chung với Mission/Shop) | `Canvas/Popup/RewardReveal` | Bong bóng hiện lần lượt; Claim thì tướng/mảnh bay vào Heroes, trang bị vào Bag |
+| `GachaChestView` | `Canvas/Layer_Popups/Popup/GachaChest` | Màn tối, rương nảy ra, rung 3 lần mạnh dần, bật mở; ánh sáng sau rương theo màu bậc cao nhất. Chạm để bỏ qua |
+| `RewardRevealView` (dùng chung với Mission/Shop) | `Canvas/Layer_Popups/Popup/RewardReveal` | Bong bóng hiện lần lượt; Claim thì tướng/mảnh bay vào Heroes, trang bị vào Bag |
 
 ## 4. Thêm banner
 

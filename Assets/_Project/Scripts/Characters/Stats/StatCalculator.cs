@@ -12,6 +12,9 @@ public static class StatCalculator
     // Bonus chiến đấu: kẹp trên để luật không vượt ý đồ thiết kế (kết liễu quá nửa máu, hút máu quá 100%).
     private const float MaxExecuteThreshold = 50f;
     private const float MaxLifeSteal = 100f;
+    // Tốc độ tối đa = gốc × 1.5. Từng là ×2: tướng đã lên level + mặc đồ có dòng tốc độ chạy gần gấp đôi tướng mới,
+    // joystick khó điều khiển và camera bám không kịp.
+    private const float MaxMoveSpeedMultiplier = 1.5f;
 
     /// <summary>
     /// Mọi chỉ số dùng cùng công thức: <c>(base + tổng Add) × (1 + tổng Percent / 100)</c>, rồi kẹp trong giới hạn hợp lệ.
@@ -70,7 +73,7 @@ public static class StatCalculator
         stats.maxHealth = Mathf.Max(1f, stats.maxHealth);
         stats.defense = Mathf.Max(0f, stats.defense);
         stats.damage = Mathf.Max(0f, stats.damage);
-        stats.moveSpeed = Mathf.Clamp(stats.moveSpeed, 0f, baseStats.moveSpeed * 2f);
+        stats.moveSpeed = Mathf.Clamp(stats.moveSpeed, 0f, baseStats.moveSpeed * MaxMoveSpeedMultiplier);
         stats.critChance = Mathf.Max(0f, stats.critChance);
         stats.critDamageMultiplier = Mathf.Max(0f, stats.critDamageMultiplier);
         stats.effectResistance = Mathf.Clamp(stats.effectResistance, 0f, 80f);

@@ -136,6 +136,7 @@ public sealed class SlashSkill : Skill
             GameObject clone = Services.Pools.Spawn(Services.Assets.CirclePrefab.gameObject, center, Quaternion.identity);
             ring = clone != null ? clone.GetComponent<SkillAreaVisual>() : null;
             ring?.InitializeAt(center, 0.02f, cast.RingColor, Services.AreaVisuals);
+            ring?.SetStyle(SkillCircleStyle.Shockwave, 0.18f); // Dải sóng dày có mép trước sáng.
         }
     }
 
@@ -175,6 +176,7 @@ public sealed class SlashSkill : Skill
         if (ring == null) return;
         ring.SetAnchor(center);
         ring.SetRadius(currentRadius);
+        ring.SetProgress(progress);
         Color color = cast.RingColor;
         ring.SetColor(new Color(color.r, color.g, color.b, color.a * (1f - 0.7f * progress)));
     }

@@ -596,8 +596,8 @@ public abstract class ProjectDataSOEditor : Editor
                 }
             }
         }
-        Section("BOSS TRIGGER & ARENA", "Boss cần CharacterData có Is Boss bật và một WaveConfig trong Stage. Arena Size là chiều rộng/cao world unit.",
-            DataInspectorTone.Advanced, "bossAppearanceCondition", "arenaSize");
+        Section("BOSS TRIGGER & ARENA", "Boss cần CharacterData có Is Boss bật và một WaveConfig trong Stage. Arena Size là chiều rộng/cao world unit. Arena Style chọn hình tường (đá, nền, rào) theo map.",
+            DataInspectorTone.Advanced, "bossAppearanceCondition", "arenaSize", "arenaStyle");
         Section("BOSS MUSIC", "Nhạc phát khi Boss xuất hiện (loại Music trong Audio Database). None = giữ nhạc trận.",
             DataInspectorTone.Info, "bossMusic");
     }

@@ -21,4 +21,5 @@ MonoBehaviour:
     eliteHealthMultiplier: 2
   bossAppearanceCondition: 1
   arenaSize: {x: 5, y: 5}
+  arenaStyle: {fileID: 11400000, guid: f4c6ffee45482b545a1d21cb6b88911f, type: 2}
   bossMusic: 102

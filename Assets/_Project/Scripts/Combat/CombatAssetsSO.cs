@@ -101,6 +101,9 @@ public sealed class CombatAssetsSO : ScriptableObject
     [SerializeField] private SkillAreaVisual circlePrefab;
     [Tooltip("Visual đường thẳng (sét nảy, tia) có SkillLineVisual.")]
     [SerializeField] private SkillLineVisual linePrefab;
+    [Tooltip("Các biến thể shader hiệu ứng (SkillRing, SkillBeam…) biên dịch sẵn lúc Loading, để lần đầu hiệu ứng xuất hiện " +
+        "trên điện thoại không bị khựng vì GPU biên dịch shader. Trống = bỏ qua.")]
+    [SerializeField] private ShaderVariantCollection shaderWarmup;
     [Tooltip("Vỏ hình pet (Summon): GameObject có SpriteRenderer; sprite lấy từ data của skill.")]
     [SerializeField] private SpriteRenderer petPrefab;
     [Tooltip("Số VFX (impact) mới tối đa trong một frame; vượt thì bỏ qua (chỉ là hình, gameplay không đổi). 0 = không giới hạn.")]
@@ -113,6 +116,8 @@ public sealed class CombatAssetsSO : ScriptableObject
     public SkillAreaVisual CirclePrefab => circlePrefab;
     /// <summary>Visual đường thẳng (sét nảy, tia).</summary>
     public SkillLineVisual LinePrefab => linePrefab;
+    /// <summary>Biến thể shader hiệu ứng cần biên dịch sẵn lúc Loading; null = bỏ qua.</summary>
+    public ShaderVariantCollection ShaderWarmup => shaderWarmup;
     /// <summary>Vỏ hình pet.</summary>
     public SpriteRenderer PetPrefab => petPrefab;
     public EffectView EffectPrefab => effectPrefab;

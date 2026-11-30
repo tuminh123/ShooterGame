@@ -47,3 +47,6 @@ MonoBehaviour:
   sawBlade: 0
   hideMesh: 0
   areaColor: {r: 0.25, g: 0.75, b: 1, a: 0.2}
+  circleMaterial: {fileID: 2100000, guid: c649f6178611989478f34e2299d58d12, type: 2}
+  telegraphMaterial: {fileID: 2100000, guid: 12a8339fe98a7954cbe9234df54ba348, type: 2}
+  shockwaveMaterial: {fileID: 2100000, guid: 39e36edbba39865459a752134bdb6e05, type: 2}

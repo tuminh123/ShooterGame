@@ -1,28 +1,25 @@
-# Lỗi đã biết (chưa tái hiện được)
+# Lỗi đã biết
 
-## [Nghiêm trọng] Đứng input khi bấm Claim trên thẻ Mission
+Hiện không còn lỗi nào chưa tìm ra nguyên nhân.
 
-**Trạng thái:** chưa tìm ra nguyên nhân, chưa tái hiện được bằng test tự động (902 bước bấm + 3 vòng Reset Data, 55 lần bấm Claim liên tục: không kẹt). Gặp một lần khi chơi tay.
+## Đã giải quyết
 
-**Triệu chứng (người chơi báo):**
-- Ở màn Mission (Quest), bấm nút Claim trên một thẻ nhiệm vụ.
-- Popup nhận thưởng màu đen (RewardReveal) **chưa kịp hiện**.
-- Toàn bộ màn hình không nhận chạm nữa, kể cả nút Back. Game không crash: tween lặp (chữ Claim nhấp nháy) vẫn chạy.
-- Thoát game vào lại: nhiệm vụ đã ở trạng thái đã nhận (phần thưởng đã lưu).
+### "Đứng input" khi bấm Claim trên thẻ Mission (giải quyết 2026-11-30)
 
-**Đã loại trừ:**
-- Không phải đơ frame / vẽ lại Canvas nặng: tween vẫn chạy mượt.
-- Không phải cờ `presenting` của `MissionScreenController`: cờ đó không chặn nút Back.
-- Thứ tự vẽ đúng: `Popup` (index 11) nằm trên `Mission_List` (index 8).
-- Log của lượt chơi đó không có exception.
-- Overlay `ScreenTransition` và `ButtonClickTween` không giữ chặn raycast.
+**Triệu chứng cũ:** bấm Claim trên thẻ nhiệm vụ thì popup nhận thưởng như **chưa hiện**, màn hình không nhận chạm (kể cả
+Back), nhưng tween vẫn chạy; vào lại game thì nhiệm vụ đã nhận.
 
-**Nghi vấn còn lại:**
-1. `RewardRevealView` vừa bật với `group.alpha = 0` (đang fade 0 → 1): lớp `Dimmer` phủ toàn màn đã chặn chạm nhưng vô hình. Nếu fade không chạy tiếp (tween bị dừng/mất) thì màn hình bị khóa vô hình. Điểm chưa khớp: chạm vào Dimmer gọi Skip và đặt alpha = 1, lẽ ra popup phải hiện.
-2. Một `SlideTransition` bị bỏ dở để `CanvasGroup.blocksRaycasts = false` trên màn hiện tại.
+**Nguyên nhân:** popup **đã hiện** nhưng trông như không. Project dùng **Linear color space**, nên lớp nền
+`RewardReveal/Dimmer` đen alpha 0.85 chỉ làm màn phía sau tối còn ~42% độ sáng (Gamma sẽ là 15%). Màn Mission phía sau
+vẫn rõ, nhìn như popup bị Mission đè lên. `Dimmer` phủ toàn màn chặn mọi chạm vào Mission/Back, và ở pha chờ (Waiting) chạm
+nền không làm gì, chỉ nút Claim vàng của popup mới đóng được, nên người chơi tưởng game bị đứng.
 
-**Khi gặp lại:** đừng bấm Stop. Ghi lại thao tác ngay trước đó, rồi kiểm tra trong Hierarchy: `UI/Canvas/Popup/RewardReveal` có active không, `CanvasGroup.alpha` và `blocksRaycasts` của nó và của `Mission_List`, và EventSystem đang trỏ object nào (Inspector của EventSystem ở Play Mode).
+**Đã kiểm chứng (Play Mode):** tô `Dimmer` đỏ đặc thì phủ kín Mission (thứ tự vẽ đúng); ép `overrideSorting` cho các Canvas
+không đổi hình; tắt `Dimmer` thì Mission sáng hẳn lên.
 
-**Hướng phòng vệ đã đề xuất (chưa làm):** tự gỡ khóa `presenting`, giữ raycast trong lúc slide, cho Dimmer chạm đâu cũng nhận; tách tween lặp sang Canvas con riêng.
+**Đã sửa:** alpha `Dimmer` của `RewardReveal` và `GachaChest` 0.85 → 0.97 (màn sau còn ~20% độ sáng).
 
-Code liên quan: `UI/Mission/MissionScreenController.cs` (`OnClaim`, `OnRevealClosed`), `UI/Mission/RewardRevealView.cs` (`Show`, `Skip`, `FinishClose`), `UI/Views/SlideTransition.cs`.
+**Lưu ý khi làm lớp tối mới:** với Linear color space, muốn tối như alpha `a` của Gamma thì dùng
+`1 − (1 − a)^2.2` (0.85 → ~0.985).
+
+Code liên quan: `UI/Mission/RewardRevealView.cs`; object `UI/Canvas/Layer_Popups/Popup/RewardReveal/Dimmer`.

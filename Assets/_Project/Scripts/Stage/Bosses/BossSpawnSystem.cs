@@ -32,6 +32,7 @@ internal sealed class BossSpawnSystem
     private BossSpawnDataSO.Entry boss;
     private BossAppearanceCondition condition;
     private Vector2 arenaSize;
+    private BossArenaStyleSO arenaStyle;
     private bool allWavesSpawned, finalWaveCleared, bossSpawned;
     private bool bossSchedulePublished;
 
@@ -89,6 +90,7 @@ internal sealed class BossSpawnSystem
             {
                 boss = entry;
                 arenaSize = config.ArenaSize;
+                arenaStyle = config.ArenaStyle;
                 if (condition == BossAppearanceCondition.AfterAllWavesSpawned && ScheduledWaveCompletion.HasValue)
                 {
                     bossSchedulePublished = true;
@@ -123,7 +125,7 @@ internal sealed class BossSpawnSystem
             bossSchedulePublished = true;
             SpawnScheduled?.Invoke(StageSpawnWarning.Boss, stageTime);
         }
-        roster.Add(summon.Summon(boss.Character, boss.EnemyLevel, arenaSize));
+        roster.Add(summon.Summon(boss.Character, boss.EnemyLevel, arenaSize, arenaStyle));
         bossSpawned = true;
         // Hết trận (thắng/thua) thì Game đổi nhạc theo state; vào trận mới thì Game đặt lại nhạc trận.
         audio.Play(bossMusic);
@@ -143,6 +145,7 @@ internal sealed class BossSpawnSystem
             summon.Clear();
             elites.Clear();
             boss = null;
+            arenaStyle = null;
             allWavesSpawned = finalWaveCleared = bossSpawned = false;
             bossSchedulePublished = false;
             ScheduledWaveCompletion = null;

@@ -125,6 +125,20 @@ hiện không phải cam kết không cấp phát bộ nhớ trong gameplay.
 
 ## UI và visual hiện tại
 
+- **Cây UI** (`UI/Canvas`, 2026-11-30): con trực tiếp của Canvas gốc là 5 nhóm, mỗi nhóm là RectTransform phủ kín màn, không
+  có Canvas/Image nên không thêm batch. Thứ tự vẽ = thứ tự trong Hierarchy (Canvas lồng không override sorting), dưới lên trên:
+
+  | Nhóm | Gồm |
+  |---|---|
+  | `Layer_Gameplay` | GameplayUI (HUD, pause, kết quả), LevelUpUI (chọn skill) |
+  | `Layer_Home` | HomeBackground, MainUI, CharacterScreen, EquipmentUI, Topbar, HomeNavigation |
+  | `Layer_Menus` | Mission_List, Login, Shop (mở đè lên Home) |
+  | `Layer_Popups` | Popup (RewardReveal, GachaChest, ShopConfirm, Settings…), NoticeToast |
+  | `Layer_System` | Title_Loading, TestPanel, ScreenTransition (override sorting 100) |
+
+  Thêm màn/popup mới thì đặt vào đúng nhóm. `SetAsLastSibling` lúc chạy (Loading, ScreenTransition, GachaChest, PauseUI,
+  ResultController, SkillChoiceUI) chỉ đổi thứ tự **trong nhóm**, không vượt sang nhóm khác.
+
 - Hai prefab trong `Prefabs/CharacterType` dùng `CharacterVisualHandle` nhận enum/event từ `CharacterView` để quay mặt toàn mô hình và phát animation. Xem [Character visual events](Character-Visual-Events.md).
 - `ResultController` dùng chung cho Won/Lost: mở popup Victory/Defeat có sẵn trong SampleScene, gọi `StaggeredPopupTween` hiện có để scale nội dung. Nút của Victory ("Home") về Home, nút của Defeat ("Play Again") bắt đầu trận mới. Popup chạy bằng unscaled time; Player được phát hết Death trước khi chuyển Lost. Thắng khi Stage phát `IStageResults.Cleared`.
 
@@ -158,6 +172,7 @@ hiện không phải cam kết không cấp phát bộ nhớ trong gameplay.
 | [Refactor architecture](Refactor-Architecture.md) | Kiến trúc, quy tắc và lịch sử các giai đoạn refactor. |
 | [Performance rules](Performance-Rules.md) | Luật hiệu năng: GC, pool, tick, render, cách đo, ngân sách và checklist review. |
 | [VFX 2D](Vfx-2D-Plan.md) | Đạn/impact/vùng/trạng thái particle, cách thêm VFX mới, số đo hiệu năng. |
+| [Shader optimization](Shader-Optimization.md) | Tối ưu shader/material hiệu ứng skill (SkillRing, SkillBeam): instancing, keyword, mesh sát hình, warmup, số đo, nguyên tắc chung. |
 | [Verification](../Tools/Verification.md) | Các bước kiểm tra contract, binding Zenject và smoke test. |
 
 ## Tài liệu lịch sử (không mô tả code hiện tại)
