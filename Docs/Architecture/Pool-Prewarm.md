@@ -1,6 +1,6 @@
 # Pool preparation before gameplay
 
-> **Trạng thái:** ✅ Hiện hành · Kiểm tra với code: 2026-11-19.
+> **Trạng thái:** ✅ Hiện hành · Kiểm tra với code: 2026-11-30.
 
 `GameSceneInstaller.poolPrewarmSettings` points to
 `Assets/_Project/DataSO/Databases/PoolPrewarmSettings.asset`.
@@ -12,8 +12,8 @@ Combat and Simulation capacities, which themselves depend on Pool. The Loading U
 progress through `ILoadingProgress`. A preparation failure puts the game in Faulted
 before the initial player spawn. No loading scene or scene persistence is added.
 
-The profile prepares shared character/bullet/effect/pickup shells, visual prefabs
-from CharacterDatabase and CombatAssets, CharacterRuntimeData, the registered
+The profile prepares shared character/bullet/effect/pickup shells, character visuals
+(Player heroes from CharacterDatabase; enemies/bosses only from StageDatabase), impact visuals from CombatAssets, CharacterRuntimeData, the registered
 slow/periodic-damage effect runtimes, and movement/projectile/spatial buffers. Cooldown and effect duration live directly on their managed runtimes; no timer buffer is allocated.
 Additional Prefabs can include future VFX and world objects. Counts for a shared
 prefab are added together. Zero disables preparation for that category.
@@ -51,7 +51,7 @@ Visual đạn/impact giờ là particle (nặng hơn vỏ nhiều), nên số t�
 |---|---|---|
 | `bullets` | Số vỏ `ProjectileView` + sức chứa buffer di chuyển/đạn | 256 |
 | `effectShells` | Số vỏ `EffectView` cho mỗi EffectType (cộng dồn) | 16 |
-| `bulletVisualsPerType` | Visual tạo sẵn cho **mỗi** BulletType | 128 (64 khi đạn còn là particle; đạn sprite + vệt rẻ ~6 lần nên tăng lên) |
+| ~~`bulletVisualsPerType`~~ | Đã bỏ 2026-11-30: vỏ đạn mang sẵn hình (xem mục cuối) | — |
 | `impactVisualsPerType` | Visual tạo sẵn cho **mỗi** EffectType | 32 |
 
 Trước đây `bullets` cũng là số visual mỗi loại đạn (4 × 256 = 1024 particle) và `effectShells` cũng là số visual mỗi
@@ -105,3 +105,24 @@ mốc nền 6,8 ms, 98 batches, 44 SetPass, 98 draw call, GC 12 KB/frame là c�
 - 64/32 (đạn particle) đủ cho tới ~50 đạn cùng loại và ~30 impact cùng loại cùng lúc. Trận thật vượt mức đó thường xuyên thì tăng số
   tương ứng (đo đỉnh thật trên thiết bị trước), hoặc bớt lớp hạt của impact.
 - Số đo trên Editor (máy đang thiếu RAM); thiết bị Android cần đo riêng.
+
+## Giảm thời gian loading (2026-11-30)
+
+Ba thay đổi, đo bằng `GamePrewarm.BuildObjectPlan` thật trên asset hiện tại (frame = mỗi prefab `count / objectsPerFrame + 1`,
+vì sau mỗi prefab luôn chờ thêm một frame):
+
+| Bước | Prefab | Clone | GameObject | SpriteRenderer | Animator | Frame |
+|---|---|---|---|---|---|---|
+| Trước | 48 | 3.414 | 20.289 | 9.380 | 656 | 260 |
+| D: `objectsPerFrame` 16 → 64 | 48 | 3.414 | 20.289 | 9.380 | 656 | 98 |
+| + A: quái/boss chỉ lấy từ Stage | 37 | 2.834 | 8.161 | 2.996 | 76 | 78 |
+| + F: bỏ visual đạn theo loại | **25** | **914** | **5.089** | **1.332** | **76** | **36** |
+
+- **A:** `IStageSpawnData.CollectCharacters` (wave, pattern, Elite, Boss) → `StageDatabaseSO.CollectCharacters` gom mọi
+  Stage; `GamePrewarm` tạo `enemyVisuals`/`bossVisuals` chỉ cho các nhân vật đó. Tướng Player vẫn mỗi tướng
+  `playerVisuals` (chọn được ở Home). Nhân vật chỉ có trong database mà không Stage nào dùng thì không tạo sẵn.
+- **F:** xem [Vfx-2D-Plan](Vfx-2D-Plan.md) mục Đạn; `bulletVisualsPerType` bị bỏ.
+- **D:** một batch 64 visual quái tốn 8–17 ms (Edit Mode), vẫn dưới 33 ms của 30 FPS; tướng Player nặng nhất
+  (54 object con) chỉ tạo 1 bản. Vỏ đạn 64 bản ~2,3 ms.
+- Play Mode (2026-11-30): log `[PoolPrewarm] Ready: 914 objects`; sau trận, pool `ProjectileView` vẫn 256 và không còn
+  pool `XxxBullet` nào.

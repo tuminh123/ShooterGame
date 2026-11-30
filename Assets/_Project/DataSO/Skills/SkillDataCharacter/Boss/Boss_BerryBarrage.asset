@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46fe2b02052f71a436b599f0470f86c1, type: 3}
+  m_Name: Boss_BerryBarrage
+  m_EditorClassIdentifier: 
+  source: 1
+  level: 1
+  displayName: Berry Barrage
+  description: Fires a fan of 5 slow berries, 60% damage.
+  icon: {fileID: 21300000, guid: 68be7b1e28cb15d489df7de4bb6a956a, type: 3}
+  shootingVisualState: 3
+  levels:
+  - displayName: 
+    icon: {fileID: 0}
+    description: Fires a fan of 5 slow berries, 60% damage.
+    behaviours:
+    - rid: 8867964383289933824
+  behaviourTypes: 01000000
+  references:
+    version: 2
+    RefIds:
+    - rid: 8867964383289933824
+      type: {class: ShootingData, ns: , asm: Assembly-CSharp}
+      data:
+        cooldown: 3
+        damagePercent: 60
+        target:
+          rid: 8867964383289933825
+        shooter:
+          rid: 8867964383289933826
+        projectileMove:
+          rid: 8867964383289933827
+        bulletType: 3
+        projectileCount: 5
+        muzzleOffset: {x: 0, y: 0.02}
+        requiresTarget: 1
+        defaultDirection: {x: 1, y: 0}
+        speed: 1.6
+        lifetime: 2.5
+        effects: []
+        traits:
+          pierce: 0
+          hitsEnemies: 1
+          size: 1
+          spinDegreesPerSecond: 0
+          pushAlongFlight: 0
+          onHit: []
+          onExpire: []
+          pulseInterval: 0
+          onPulse: []
+        rangeMode: 0
+        rangeScale: 1
+        knockback: 0
+        hitBonus:
+          bossDamage: 0
+          lifeSteal: 0
+        burstInterval: 0
+    - rid: 8867964383289933825
+      type: {class: NearestTarget, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 8867964383289933826
+      type: {class: FanShooter, ns: , asm: Assembly-CSharp}
+      data:
+        spreadAngle: 50
+    - rid: 8867964383289933827
+      type: {class: StraightProjectileMove, ns: , asm: Assembly-CSharp}
+      data: 

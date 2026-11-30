@@ -170,7 +170,8 @@ public sealed class CharacterSkillSystem : IDisposable
         try
         {
             entry.Initialize(view);
-            entry.Skills.Initialize(view, grantBuffer, factory);
+            // Chỉ boss có lịch cast; nhân vật khác chạy skill theo cooldown riêng như cũ.
+            entry.Skills.Initialize(view, grantBuffer, factory, template.IsBoss ? template.BossSkillPlan : null);
         }
         catch
         {

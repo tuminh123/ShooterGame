@@ -135,6 +135,14 @@ public sealed class EnemyPatternSO : ScriptableObject, IStageSpawnData
     public int Count => formation != null ? formation.SlotCount : throw new InvalidOperationException("Pattern cần Formation asset.");
     public AreaShrinkTiming ShrinkTiming => new AreaShrinkTiming(areaShrinkMode, shrinkDuration, shrinkBurstDuration, shrinkPauseDuration);
 
+    /// <inheritdoc/>
+    public void CollectCharacters(HashSet<CharacterDataSO> result)
+    {
+        if (enemies == null) return;
+        foreach (CharacterDataSO enemy in enemies)
+            if (enemy != null) result.Add(enemy);
+    }
+
     /// <summary>Kiểm tra cấu hình chung và các trường riêng cần cho kiểu Pattern đã chọn.</summary>
     public void Validate()
     {

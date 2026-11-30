@@ -137,7 +137,7 @@ public abstract class CharacterControllerBase : ICharacterController
 
     /// <summary>
     /// Bị đẩy/kéo bởi skill: dịch <paramref name="distance"/> theo <paramref name="direction"/> trong <paramref name="duration"/> giây.
-    /// Mặc định không làm gì (Player không bị đẩy); quái dùng cú lùi sẵn có.
+    /// Mặc định không làm gì; Player và quái dùng <see cref="CharacterKnockback"/>.
     /// </summary>
     public virtual void Push(CharacterView view, Vector2 direction, float distance, float duration) { }
 

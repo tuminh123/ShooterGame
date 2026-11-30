@@ -10,8 +10,8 @@ Kiến trúc các họ hành vi: [Skill-System-Design.md](Skill-System-Design.md
 | Skill trong trận (31) | Lv1 → Lv5, chọn khi lên cấp | Skill tấn công: **Lv5 = tiến hóa** (đổi tên, icon, thêm cơ chế), không cần xúc tác |
 | Skill tướng (chủ động) | 0★ → 5★ (6 bộ data), **không nâng trong trận** | Là **vũ khí khởi đầu** (game kiểu Vampire Survivors, không có đòn thường). Tiến hóa ở 5★ |
 | Skill tướng (bị động) | 1 cấp, luôn có | Rare/Epic: 1 bị động; Legendary: 2 bị động; Common/Uncommon: không có |
-| Skill đồ | — | Chưa thiết kế (giữ asset `EQ_*` cũ) |
-| Boss | ≥ 3 skill/boss | Chưa thiết kế (vẫn dùng `BossFireCircle/Spiral`) |
+| Skill set đồ | 1 cấp | Samurai, Witch (mục 7). Skill gắn trên từng món đồ giữ asset `EQ_*` cũ |
+| Boss | 3 skill/boss, 1 cấp | Mục 6. Skill thứ 3 mở ở pha 2 (HP ≤ 50%). `BossFireCircle/Spiral` giữ cho Elite |
 
 - Skill trong trận, skill tướng, skill boss, skill đồ **không trùng nhau**: được dùng chung họ hành vi và thuộc tính (xuyên, cháy…), không trùng **cơ chế đặc trưng**.
 - Giới hạn skill trong trận = trần level trận (20 → 19 lượt chọn). Trọng số roll cho skill đã có: **để sau**.
@@ -385,9 +385,52 @@ Tác động dùng chung (`ISkillImpact`): Explode, Split, SpawnZone, RandomImpa
 Effect mới: Stun, Freeze, Bleed, Mark (nhận thêm sát thương); cháy/độc/chảy máu theo % Damage và cộng dồn lớp.
 Luật trong `CombatHits`: thêm sát thương lên boss, kết liễu, dấu săn, mục tiêu đang cháy, mục tiêu ở xa, chí mạng gây choáng, đẩy/kéo, hút máu (hồi phần đã mất), sự kiện giết quái.
 
-## 6. Việc còn lại
+## 6. Skill boss
+
+Asset trong `DataSO/Skills/SkillDataCharacter/Boss/` (`Boss_*`), nguồn Character, 1 cấp. `%` = % Damage của boss
+(Berry 30, Orc 35, Reaper 45). Mọi skill `Requires Target`: boss chỉ cast khi Player ở trong **tầm chiến đấu của boss**
+(`CharacterDataSO.combatRange`). Đòn nặng luôn có vùng báo (Strike) hoặc né được (sóng lan, đạn chậm).
+
+### Lịch cast (`Boss Skill Plan` trong CharacterDataSO, chỉ đọc khi `Is Boss`)
+
+| Trường | Ý nghĩa |
+|---|---|
+| Opening Delay | Giây chờ sau khi boss xuất hiện mới được cast skill đầu tiên |
+| Cast Gap | Giây nghỉ giữa hai lượt cast (mọi skill dùng chung) |
+| Phases | Skill chỉ mở khi HP ≤ ngưỡng (%). Skill không có ở đây thì mở từ đầu |
+
+Code: `BossCastGate` (Combat) do `CharacterSkills` giữ; chỉ chặn **lần cast**, không chặn phần đang chạy (đạn, vùng báo,
+đợt sóng). Skill nào hết cooldown trước và qua cổng thì cast trước. Player, quái thường và Elite không có cổng.
+
+### Bảng skill
+
+| Boss (tầm, nghỉ) | Skill 1 | Skill 2 | Skill 3 (HP ≤ 50%) |
+|---|---|---|---|
+| **Berry Monarch** (1.8, 1.2s) | **Berry Barrage**: quạt 5 quả 50°, 60%, bay chậm. CD 3 | **Thorn Bloom**: gai chữ thập tại Player, báo 0.8s, 120% + độc 5%/0.5s 2s. CD 5 | **Seedling Garden**: 2 hoa đứng yên bắn 40% mỗi 0.8s trong 6s. CD 9 |
+| **Orc Warlord** (1.2, 1.0s) | **Cleave**: vòng 0.45 tại Player, báo 0.5s, 150%, đẩy lùi 0.3. CD 2.5 | **Ground Slam**: 2 sóng lan tới 0.8 (0.5s), 110% + chậm 30% 1.5s. CD 5 | **Earth Fissure**: 3 hàng nứt xòe 30° về phía Player, báo 0.5s, 180% + choáng 0.3s. CD 6 |
+| **Grim Reaper** (1.6, 1.0s) | **Soul Scythe**: 2 lưỡi hái boomerang xòe 30°, xuyên, trúng cả đi lẫn về, 110%. CD 3 | **Death Grasp**: vòng 0.5 tại Player, báo 0.6s, 160%, **kéo 0.5 về phía boss**. CD 6 | **Reaper's Toll**: 7 hàng cột hồn xòe 180° về phía Player, báo 0.6s, 130%. CD 7 |
+
+Ghi chú:
+- Player bị đẩy/kéo qua `CharacterKnockback` (dùng chung với quái), ~0.15s thay input joystick.
+- Choáng lên Player = đứng im + không bắn; chỉ dùng ngắn (Earth Fissure 0.3s). Boss miễn nhiễm choáng.
+- Strike nhắm theo **số mục tiêu** (`targetCount`), mà phe Enemy chỉ có một Player: skill "nhiều điểm" dùng hình
+  (chữ thập, nhiều hàng) thay cho nhiều mục tiêu.
+
+## 7. Skill set trang bị
+
+Asset trong `DataSO/Skills/SkillDataEquipment/`, nguồn Equipment, đúng 1 cấp; gán ở `EquipmentDatabase > Sets`.
+
+| Set | Skill | Nội dung |
+|---|---|---|
+| Samurai (2 món) | **Iaido Flash** (`EQ_Set_Samurai`) | Mỗi 4s chém một đường thẳng liền (Strike Line 9 ô, không báo) về phía quái gần nhất, 220% + chảy máu 15%/s 3s |
+| Witch (3 món) | **Hex Circle** (`EQ_Set_Witch`) | Mỗi 6s tại chỗ đông quái nhất: nổ nhỏ 50%, rồi vùng 0.45 trong 3s, 25%/0.5s + chậm 40% |
+
+`EQ_FrostAura`, `EQ_EmergencyShield` (skill set cũ) còn file nhưng không set nào dùng.
+
+## 8. Việc còn lại
 
 - Icon AI cho 7 skill đang dùng icon tạm từ pack: Orbit Saw, Flame Ring, Spike Trap, Battle Wolf, Gun Drone, Sentry Turret (và hình pet/thiên thần). Cần cấu hình key fal/OpenRouter cho MCP `generate_image`.
+- Skill boss và skill set đang dùng icon tạm; Seedling Garden dùng tạm sprite `PetTurret`.
 - Trọng số roll cho skill đã sở hữu.
-- Skill boss (3 boss × 3 skill) và skill đồ.
-- Cân bằng số sau khi chơi thử.
+- Skill gắn trên từng món đồ (ngoài skill set).
+- Cân bằng số sau khi chơi thử (đặc biệt sát thương boss so với HP Player).

@@ -174,7 +174,7 @@ public abstract class ProjectDataSOEditor : Editor
         }
         else if (target is CombatAssetsSO)
         {
-            Section("SHARED VIEW SHELLS", "Vỏ dùng chung cho đạn và VFX; mỗi loại có visual con riêng, được ghép khi spawn.",
+            Section("SHARED VIEW SHELLS", "Vỏ dùng chung cho đạn và VFX. Đạn: vỏ có sẵn Sprite + Trail, đổi hình theo data của Bullet Type. VFX: mỗi loại có visual con riêng, ghép khi spawn.",
                 DataInspectorTone.Info, "bulletPrefab", "effectPrefab");
             Section("BULLET VISUALS & HITBOXES", "Mỗi Bullet Type xuất hiện một lần. Hit Radius/Offset dùng world unit và không theo scale hình ảnh.",
                 DataInspectorTone.Visual, "bullets");
@@ -501,8 +501,8 @@ public abstract class ProjectDataSOEditor : Editor
             DataInspectorTone.Info, "objectsPerFrame");
         Section("SHARED GAMEOBJECT SHELLS", "Số vỏ chuẩn bị trước trận, không phải giới hạn spawn. Vỏ rẻ (không có hình).",
             DataInspectorTone.Info, "characterShells", "bullets", "effectShells", "pickups");
-        Section("COMBAT VISUALS PER TYPE", "Visual particle theo từng BulletType/EffectType (nặng hơn vỏ nhiều). Đặt theo số cùng loại cùng lúc nhiều nhất; thiếu thì Instantiate giữa trận.",
-            DataInspectorTone.Visual, "bulletVisualsPerType", "impactVisualsPerType");
+        Section("COMBAT VISUALS PER TYPE", "Visual particle theo từng EffectType (nặng hơn vỏ nhiều). Đặt theo số cùng loại cùng lúc nhiều nhất; thiếu thì Instantiate giữa trận. Đạn không có mục này: vỏ đạn mang sẵn hình.",
+            DataInspectorTone.Visual, "impactVisualsPerType");
         Section("VISUALS PER CHARACTER TEMPLATE", "Số clone tính riêng cho mỗi template. Nhiều template dùng chung prefab sẽ cộng số lượng cần chuẩn bị.",
             DataInspectorTone.Visual, "playerVisuals", "enemyVisuals", "bossVisuals");
         Section("MANAGED RUNTIME POOLS", "Dữ liệu C# thuần được chuẩn bị riêng với GameObject. Tăng theo số nhân vật/hiệu ứng đồng thời dự kiến.",

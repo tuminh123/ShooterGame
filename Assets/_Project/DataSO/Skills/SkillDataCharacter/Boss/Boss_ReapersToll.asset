@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46fe2b02052f71a436b599f0470f86c1, type: 3}
+  m_Name: Boss_ReapersToll
+  m_EditorClassIdentifier: 
+  source: 1
+  level: 1
+  displayName: Reaper's Toll
+  description: 'Phase 2: 7 rows of soul pillars rise in a half circle toward the
+    player, 130% damage.'
+  icon: {fileID: 21300000, guid: d02db23dfb45f434da8554a3b19623e4, type: 3}
+  shootingVisualState: 3
+  levels:
+  - displayName: 
+    icon: {fileID: 0}
+    description: 'Phase 2: 7 rows of soul pillars rise in a half circle toward the
+      player, 130% damage.'
+    behaviours:
+    - rid: 8867964383289933850
+  behaviourTypes: 07000000
+  references:
+    version: 2
+    RefIds:
+    - rid: 8867964383289933850
+      type: {class: StrikeData, ns: , asm: Assembly-CSharp}
+      data:
+        cooldown: 7
+        damagePercent: 130
+        target:
+          rid: 8867964383289933851
+        targetCount: 1
+        shape:
+          rid: 8867964383289933852
+        telegraph: 0.6
+        interval: 0
+        effects: []
+        knockback: 0
+        landVfx: 6
+        telegraphColor: {r: 0.7, g: 0.3, b: 1, a: 0.3}
+        onLand: []
+    - rid: 8867964383289933851
+      type: {class: NearestTarget, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 8867964383289933852
+      type: {class: LineStrike, ns: , asm: Assembly-CSharp}
+      data:
+        count: 5
+        spacing: 0.25
+        radius: 0.12
+        stepDelay: 0.1
+        lines: 7
+        spreadAngle: 180

@@ -52,8 +52,10 @@ public sealed class SkillRuntime : IDisposable, IPoolable
             if (disposed || paused) return;
             remaining = Math.Max(0f, remaining - deltaTime);
             Action.Tick(deltaTime);
-            if (disposed || Remaining > 0f || !Action.TryExecute() || disposed) return;
+            // Cổng cast của boss chỉ chặn lần cast; Action.Tick ở trên vẫn chạy (đạn nối đuôi, nhát chém đang dở…).
+            if (disposed || Remaining > 0f || !runtime.CanCast() || !Action.TryExecute() || disposed) return;
             remaining = cooldown;
+            runtime.NotifyCast();
             runtime.NotifyVisualAction(Action.Type);
         }
 
@@ -264,6 +266,12 @@ public sealed class SkillRuntime : IDisposable, IPoolable
     #endregion
 
     #region Execution And Owner Lifecycle
+
+    // Hỏi cổng cast của chủ (chỉ boss có cổng; nhân vật khác luôn được cast).
+    private bool CanCast() => context.CanCast(Definition);
+
+    // Báo cổng cast một lượt vừa xong. Callback của hành vi có thể đã dọn context: CharacterSkills tự bỏ qua khi đã kết thúc.
+    private void NotifyCast() => context?.NotifyCast();
 
     // Chỉ boss yêu cầu Attack/Cast; Player và enemy thường vẫn thực thi skill nhưng không phát ani tấn công.
     private void NotifyVisualAction(SkillBehaviourType type)

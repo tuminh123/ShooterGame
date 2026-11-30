@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Catalog hình ảnh của combat: prefab vỏ đạn, visual và hitbox theo <see cref="BulletType"/>,
+/// Catalog hình ảnh của combat: prefab vỏ đạn, data hình (sprite/material/vệt) và hitbox theo <see cref="BulletType"/>,
 /// prefab vỏ VFX và visual theo <see cref="EffectType"/>.
 /// </summary>
 /// <remarks>Skill giữ thông số bắn, view giữ state runtime; asset này chỉ chọn hình ảnh.</remarks>
@@ -15,8 +15,29 @@ public sealed class CombatAssetsSO : ScriptableObject
     {
         [Tooltip("Loại đạn được skill dùng để tra visual và hitbox. Mỗi BulletType chỉ khai báo một lần.")]
         [SerializeField] private BulletType type;
-        [Tooltip("Prefab hình ảnh con của đạn. Chỉnh màu, scale, sprite/animation/particle ngay trong prefab này; trục +X là hướng bay.")]
-        [SerializeField] private GameObject visualPrefab;
+        [Header("Hình ảnh (vỏ ProjectileView có sẵn Sprite + Trail, chỉ đổi data)")]
+        [Tooltip("Sprite của viên đạn; trục +X của sprite (sau Sprite Rotation) là hướng bay.")]
+        [SerializeField] private Sprite sprite;
+        [Tooltip("Material của sprite: flipbook cho đạn nguyên tố (animation chạy trong shader), Sprites-Default cho vũ khí.")]
+        [SerializeField] private Material material;
+        [Tooltip("Thứ tự vẽ của sprite trong sorting layer Default. Vệt dùng thứ tự cố định trên prefab vỏ.")]
+        [SerializeField] private int sortingOrder;
+        [Tooltip("Vị trí gốc hình ảnh so với tâm vỏ (world unit, trước khi nhân Size của đạn). Không ảnh hưởng hitbox.")]
+        [SerializeField] private Vector2 visualOffset;
+        [Tooltip("Scale đều của gốc hình ảnh (sprite và vị trí vệt cùng theo). Phải lớn hơn 0.")]
+        [SerializeField][Min(0.001f)] private float visualScale;
+        [Tooltip("Góc xoay riêng của sprite (độ) so với hướng bay, ví dụ 315 cho sprite vũ khí vẽ chéo.")]
+        [SerializeField] private float spriteRotation;
+
+        [Header("Vệt (TrailRenderer)")]
+        [Tooltip("Material của vệt. Để trống = loại đạn này không có vệt. Thời gian/độ rộng vệt dùng chung trên prefab vỏ.")]
+        [SerializeField] private Material trailMaterial;
+        [Tooltip("Vị trí gốc vệt trong không gian hình ảnh (đã nhân Visual Scale), thường lùi về sau theo -X.")]
+        [SerializeField] private Vector2 trailOffset;
+        [Tooltip("Màu vệt từ đầu (mới phát) đến cuối (sắp tắt); chỉ dùng khi có Trail Material.")]
+        [SerializeField] private Gradient trailColor;
+
+        [Header("Va chạm và trúng đòn")]
         [Tooltip("Hiệu ứng hình ảnh khi đạn trúng mục tiêu; không phải hiệu ứng gameplay như cháy hoặc độc.")]
         [SerializeField] private EffectType impactEffect;
         [Tooltip("Bán kính hitbox quét va chạm của đạn, theo world unit; phải lớn hơn 0, độc lập kích thước visual.")]
@@ -26,8 +47,26 @@ public sealed class CombatAssetsSO : ScriptableObject
 
         /// <summary>Loại đạn được skill dùng để tra visual và hitbox. Mỗi BulletType chỉ khai báo một lần.</summary>
         public BulletType Type => type;
-        /// <summary>Prefab hình ảnh con của đạn. Chỉnh màu, scale, sprite/animation/particle ngay trong prefab này; trục +X là hướng bay.</summary>
-        public GameObject VisualPrefab => visualPrefab;
+        /// <summary>Sprite của viên đạn.</summary>
+        public Sprite Sprite => sprite;
+        /// <summary>Material của sprite.</summary>
+        public Material Material => material;
+        /// <summary>Thứ tự vẽ của sprite.</summary>
+        public int SortingOrder => sortingOrder;
+        /// <summary>Vị trí gốc hình ảnh so với tâm vỏ.</summary>
+        public Vector2 VisualOffset => visualOffset;
+        /// <summary>Scale đều của gốc hình ảnh.</summary>
+        public float VisualScale => visualScale;
+        /// <summary>Góc xoay riêng của sprite (độ).</summary>
+        public float SpriteRotation => spriteRotation;
+        /// <summary>Material của vệt; null = không có vệt.</summary>
+        public Material TrailMaterial => trailMaterial;
+        /// <summary>Vị trí gốc vệt trong không gian hình ảnh.</summary>
+        public Vector2 TrailOffset => trailOffset;
+        /// <summary>Màu vệt theo tuổi của điểm vệt. Chỉ đọc: mọi viên cùng loại dùng chung object này.</summary>
+        public Gradient TrailColor => trailColor;
+        /// <summary>Loại đạn có vệt hay không.</summary>
+        public bool HasTrail => trailMaterial != null;
         /// <summary>Hiệu ứng hình ảnh khi đạn trúng mục tiêu; không phải hiệu ứng gameplay như cháy hoặc độc.</summary>
         public EffectType ImpactEffect => impactEffect;
         /// <summary>Bán kính hitbox quét va chạm của đạn, theo world unit; phải lớn hơn 0, độc lập kích thước visual.</summary>
@@ -50,7 +89,7 @@ public sealed class CombatAssetsSO : ScriptableObject
         public GameObject VisualPrefab => visualPrefab;
     }
 
-    [Tooltip("Vỏ ProjectileView dùng chung cho mọi loại đạn, không chứa SpriteRenderer.")]
+    [Tooltip("Vỏ ProjectileView dùng chung cho mọi loại đạn; có sẵn con Visual/Sprite/Trail, hình đổi theo entry bên dưới.")]
     [SerializeField, InspectorName("Projectile View Prefab")] private ProjectileView bulletPrefab;
     [Tooltip("Vỏ EffectView dùng chung; mỗi entry bên dưới chọn một visual riêng.")]
     [SerializeField, InspectorName("Effect View Prefab")] private EffectView effectPrefab;
@@ -117,11 +156,20 @@ public sealed class CombatAssetsSO : ScriptableObject
         foreach (BulletVisual bullet in bullets)
         {
             if (!Enum.IsDefined(typeof(BulletType), bullet.Type) || !bulletTypes.Add(bullet.Type) ||
-                bullet.VisualPrefab == null || !(bullet.HitRadius > 0f) || float.IsInfinity(bullet.HitRadius) ||
+                bullet.Sprite == null || bullet.Material == null ||
+                !(bullet.VisualScale > 0f) || float.IsInfinity(bullet.VisualScale) || !IsFinite(bullet.VisualOffset) ||
+                float.IsNaN(bullet.SpriteRotation) || float.IsInfinity(bullet.SpriteRotation) ||
+                (bullet.HasTrail && (bullet.TrailColor == null || !IsFinite(bullet.TrailOffset))) ||
+                !(bullet.HitRadius > 0f) || float.IsInfinity(bullet.HitRadius) ||
                 float.IsNaN(bullet.HitOffset.x) || float.IsInfinity(bullet.HitOffset.x) ||
                 float.IsNaN(bullet.HitOffset.y) || float.IsInfinity(bullet.HitOffset.y) ||
                 (bullet.ImpactEffect != EffectType.None && !effectTypes.Contains(bullet.ImpactEffect)))
                 throw new InvalidOperationException($"Invalid bullet visual: {bullet.Type} in {name}.");
         }
+        if (bulletPrefab.GetComponentInChildren<SpriteRenderer>(true) == null || bulletPrefab.GetComponentInChildren<TrailRenderer>(true) == null)
+            throw new InvalidOperationException($"Projectile View Prefab needs Sprite + Trail children: {name}.");
     }
+
+    private static bool IsFinite(Vector2 value) =>
+        !float.IsNaN(value.x) && !float.IsInfinity(value.x) && !float.IsNaN(value.y) && !float.IsInfinity(value.y);
 }

@@ -195,6 +195,17 @@ public sealed class CharacterDataSO : ScriptableObject
 
     #endregion
 
+    #region Boss Skill Plan (chỉ Boss)
+
+    [Tooltip("Chỉ dùng khi Is Boss bật: boss chờ Opening Delay rồi mới đánh, mỗi lượt cast một skill, nghỉ Cast Gap giữa hai lượt; " +
+             "skill có trong Phases chỉ mở khi HP còn ≤ ngưỡng (pha 2). Enemy thường bỏ qua.")]
+    [SerializeField] private BossSkillPlan bossSkillPlan = new BossSkillPlan();
+
+    /// <summary>Lịch cast của boss; chỉ có nghĩa khi <see cref="IsBoss"/>.</summary>
+    public BossSkillPlan BossSkillPlan => bossSkillPlan;
+
+    #endregion
+
     #region Star Stats (thưởng dự phòng của sao, chỉ Player)
 
     [Tooltip("Chỉ số dự phòng của sao 1..5 (phần tử 0 = sao 1). Chỉ có tác dụng khi sao đó không có bước skill nào trong Skill Progression. Value = 0 là không có.")]
@@ -265,6 +276,7 @@ public sealed class CharacterDataSO : ScriptableObject
         }
 
         ValidateStarStats();
+        if (isBoss) bossSkillPlan.Validate(name, skills);
     }
 
     // Một bước hợp lệ: cấp nằm trong số cấp của skill, điều kiện thuộc enum, sao trong 1..MaxStars.
@@ -307,4 +319,69 @@ public sealed class CharacterDataSO : ScriptableObject
     }
 
     #endregion
+}
+
+/// <summary>
+/// Lịch cast skill của boss (data, chỉ đọc). Combat đọc qua <c>BossCastGate</c> để boss không xả mọi skill cùng lúc.
+/// </summary>
+/// <remarks>
+/// Đặt ở dữ liệu nhân vật (cạnh <c>IsBoss</c> và <c>Skills</c>), không ở SkillDataSO: skill không cần biết ai dùng nó;
+/// không ở BossSpawnDataSO: dữ liệu theo Stage sẽ phải lặp lại cho cùng một boss.
+/// </remarks>
+[System.Serializable]
+public sealed class BossSkillPlan
+{
+    /// <summary>Một skill chỉ mở khi HP của boss còn ≤ ngưỡng.</summary>
+    [System.Serializable]
+    public struct Phase
+    {
+        [Tooltip("Skill trong danh sách Skills của boss.")]
+        public SkillDataSO skill;
+        [Tooltip("Mở khi HP hiện tại / HP tối đa ≤ ngưỡng này (%). 100 = mở từ đầu; 50 = pha 2.")]
+        [Range(1f, 100f)] public float unlockHealthPercent;
+    }
+
+    [Tooltip("Giây chờ sau khi boss xuất hiện mới được cast skill đầu tiên.")]
+    [SerializeField, Min(0f)] private float openingDelay = 1.5f;
+    [Tooltip("Giây nghỉ giữa hai lượt cast (mọi skill dùng chung).")]
+    [SerializeField, Min(0f)] private float castGap = 1.2f;
+    [Tooltip("Skill mở theo HP. Skill không có ở đây thì mở từ đầu.")]
+    [SerializeField] private Phase[] phases = System.Array.Empty<Phase>();
+
+    /// <summary>Giây chờ trước lượt cast đầu tiên.</summary>
+    public float OpeningDelay => openingDelay;
+
+    /// <summary>Giây nghỉ giữa hai lượt cast.</summary>
+    public float CastGap => castGap;
+
+    /// <summary>Ngưỡng HP (%) để <paramref name="skill"/> được cast; 100 nếu không khai báo pha.</summary>
+    /// <remarks>Duyệt mảng (vài phần tử): không cấp phát, gọi mỗi lần boss thử cast.</remarks>
+    public float UnlockHealthPercent(SkillDataSO skill)
+    {
+        for (int index = 0; index < phases.Length; index++)
+            if (phases[index].skill == skill) return phases[index].unlockHealthPercent;
+        return 100f;
+    }
+
+    /// <summary>Ném lỗi nếu thời gian không hợp lệ, pha trùng/trống, ngưỡng ngoài (0, 100] hoặc skill không có trong <paramref name="skills"/>.</summary>
+    public void Validate(string owner, System.Collections.Generic.IReadOnlyList<SkillDataSO> skills)
+    {
+        if (!(openingDelay >= 0f) || !(castGap >= 0f) || float.IsInfinity(openingDelay) || float.IsInfinity(castGap))
+            throw new System.InvalidOperationException($"{owner}: Boss Skill Plan có thời gian không hợp lệ.");
+        for (int index = 0; index < phases.Length; index++)
+        {
+            Phase phase = phases[index];
+            if (phase.skill == null)
+                throw new System.InvalidOperationException($"{owner}: một pha của Boss Skill Plan chưa chọn skill.");
+            if (!(phase.unlockHealthPercent > 0f) || phase.unlockHealthPercent > 100f)
+                throw new System.InvalidOperationException($"{owner}: ngưỡng HP của {phase.skill.name} phải trong (0, 100].");
+            bool known = false;
+            for (int skill = 0; skill < skills.Count && !known; skill++) known = skills[skill] == phase.skill;
+            if (!known)
+                throw new System.InvalidOperationException($"{owner}: {phase.skill.name} trong Boss Skill Plan không có trong Skills.");
+            for (int other = 0; other < index; other++)
+                if (phases[other].skill == phase.skill)
+                    throw new System.InvalidOperationException($"{owner}: {phase.skill.name} khai báo hai lần trong Boss Skill Plan.");
+        }
+    }
 }

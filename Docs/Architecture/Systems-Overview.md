@@ -42,12 +42,13 @@ Không ghi HP, cooldown hay bonus tạm của cá thể vào asset cấu hình d
 | ↳ View | CharacterView, CharacterPresentation, CharacterFeedback | Vỏ MonoBehaviour điều phối vòng đời; hướng quay/animation/ẩn hiện; nháy trắng và màu trạng thái. |
 | ↳ Chỉ số | CharacterRuntimeData, StatSheet, StatCalculator | HP/giáp của lượt spawn; mọi nguồn bonus thêm qua `Stats.AddSource` (lease); một công thức duy nhất. |
 | ↳ Tìm mục tiêu | CharacterSearch, CharacterSearchFactory | Strategy gần nhất / trúng đầu tiên trên đường quét / mọi mục tiêu trong vòng tròn. |
-| ↳ Player | PlayerSystem, PlayerController | Nhân vật đang chơi, input; giữ một nguồn bonus level/trang bị và cập nhật tại chỗ. |
+| ↳ Player | PlayerSystem, PlayerController | Nhân vật đang chơi, input; giữ một nguồn bonus level/trang bị và cập nhật tại chỗ. Bị skill đẩy/kéo qua `CharacterKnockback` (dùng chung với quái). |
 | Enemy/boss | EnemySpawner (trong Stage), EnemyController, WaveConfigSO | Chọn đợt/quái, sinh theo vùng, đuổi player, tách đàn và thu hồi. |
 | Visual | CharacterVisualSettings, EnemyVisibility | Prefab visual theo loại, layout, hitbox và bật/tắt visual enemy theo camera. |
 | **Pool** (kiến trúc mới) | **PoolManager**, PoolContracts | Manager duy nhất được bind: thuê/trả GameObject qua LeanPool; không inject clone. Kế hoạch prewarm nằm ở miền Game (GamePrewarm). |
 | **Combat** (kiến trúc mới) | **CombatManager**, CombatContracts | Manager duy nhất được bind của miền; tự tạo các system bên dưới. Miền khác chỉ dùng CombatContracts.cs. |
 | ↳ Skill | CharacterSkills, SkillRuntime, SkillSystem, SkillFactory, SkillServices | Data đầy đủ theo cấp, ghép hành vi bằng enum; tách nguồn Character/Gameplay, quản lý cooldown và vòng đời. |
+| ↳ Lịch cast boss | BossCastGate, BossSkillPlan (trong CharacterDataSO) | Chỉ boss: chờ mở màn, mỗi lượt một skill, nghỉ giữa hai lượt, skill pha 2 mở theo HP. Xem [Skill-Design](Skill-Design.md) mục 6. |
 | ↳ Shooting | ShootingSkill, IShooter, ProjectileSystem | Kiểu bắn do asset chọn ([SerializeReference]); ProjectileSystem sở hữu trọn vòng đời đạn. |
 | ↳ Effect gameplay | EffectSystem, EffectRuntimePool | Áp dụng/lập lịch/reset runtime làm chậm và sát thương theo thời gian. |
 | ↳ Effect hình ảnh | CombatAssetsSO, CombatVfx, EffectView | Tra và phát prefab VFX; tách khỏi trạng thái effect gameplay. |

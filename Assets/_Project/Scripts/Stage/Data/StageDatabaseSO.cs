@@ -44,5 +44,15 @@ public sealed class StageDatabaseSO : ScriptableObject
 
     public void Validate() => CreateLookup();
 
+    /// <summary>Gom mọi nhân vật có thể spawn trong toàn bộ Stage (wave, pattern, Elite, Boss) vào <paramref name="result"/>.</summary>
+    /// <remarks>Đi qua <see cref="CreateLookup"/> để data lỗi bị chặn ngay lúc loading thay vì giữa trận.</remarks>
+    public void CollectCharacters(HashSet<CharacterDataSO> result)
+    {
+        if (result == null) throw new ArgumentNullException(nameof(result));
+        foreach (StageDataSO stage in CreateLookup().Values)
+            foreach (IStageSpawnData data in stage.SpawnData)
+                data.CollectCharacters(result);
+    }
+
     #endregion
 }

@@ -7,25 +7,49 @@ using UnityEngine;
 // KHÔNG đổi tên class hoặc field [SerializeField] trong file này: Unity lưu chúng trong asset skill.
 
 /// <summary>Các system mà một tác động cần. CombatManager tạo một instance, đạn và mọi hành vi skill dùng chung.</summary>
+/// <remarks>
+/// <see cref="Projectiles"/> và <see cref="Zones"/> cần chính instance này khi được tạo (đạn/vùng chạy tác động),
+/// nên không thể truyền qua constructor: CombatManager gắn chúng bằng <see cref="Connect"/> ngay sau khi tạo.
+/// Gắn thiếu thì lỗi lúc khởi động, không để skill âm thầm mất tách đạn / vùng.
+/// </remarks>
 public sealed class ImpactServices
 {
+    #region Services
+
     /// <summary>Gây đòn (nơi duy nhất tính sát thương).</summary>
     public CombatHits Hits { get; }
-    /// <summary>Bắn đạn con (tách đạn).</summary>
-    public ProjectileSystem Projectiles { get; internal set; }
-    /// <summary>Tạo vùng trên đất.</summary>
-    public ZoneSystem Zones { get; internal set; }
+    /// <summary>Bắn đạn con (tách đạn). Có sau <see cref="Connect"/>.</summary>
+    public ProjectileSystem Projectiles { get; private set; }
+    /// <summary>Tạo vùng trên đất. Có sau <see cref="Connect"/>.</summary>
+    public ZoneSystem Zones { get; private set; }
     /// <summary>VFX một lần.</summary>
     public CombatVfx Vfx { get; }
     /// <summary>Buff có thời hạn cho chủ.</summary>
     public TimedBuffSystem Buffs { get; }
 
+    #endregion
+
+    #region Construction
+
+    /// <summary>Nhận các system không phụ thuộc ngược lại vào ImpactServices.</summary>
     public ImpactServices(CombatHits hits, CombatVfx vfx, TimedBuffSystem buffs)
     {
         Hits = hits ?? throw new ArgumentNullException(nameof(hits));
         Vfx = vfx ?? throw new ArgumentNullException(nameof(vfx));
         Buffs = buffs ?? throw new ArgumentNullException(nameof(buffs));
     }
+
+    /// <summary>
+    /// Đóng vòng phụ thuộc: gắn hai system được tạo SAU ImpactServices. Gọi đúng một lần; gọi lại hoặc truyền null thì ném lỗi.
+    /// </summary>
+    public void Connect(ProjectileSystem projectiles, ZoneSystem zones)
+    {
+        if (Projectiles != null || Zones != null) throw new InvalidOperationException("ImpactServices is already connected.");
+        Projectiles = projectiles ?? throw new ArgumentNullException(nameof(projectiles));
+        Zones = zones ?? throw new ArgumentNullException(nameof(zones));
+    }
+
+    #endregion
 }
 
 /// <summary>Ngữ cảnh của một lần tác động: ở đâu, hướng nào, gói đòn gốc và bộ tìm kiếm.</summary>
@@ -172,7 +196,6 @@ public sealed class SplitImpact : ISkillImpact
 
     public void Execute(in ImpactArgs args)
     {
-        if (args.Services.Projectiles == null) return;
         IReadOnlyList<IGameplayEffect> chosen = effects.Count > 0 ? (IReadOnlyList<IGameplayEffect>)effects : args.Hit.Effects;
         HitPayload child = args.Hit.With(damagePercent / 100f, chosen, 0f);
         Vector2 forward = args.Direction.sqrMagnitude > 0.000001f ? args.Direction.normalized : Vector2.right;
@@ -202,7 +225,7 @@ public sealed class SpawnZoneImpact : ISkillImpact
         zone.Validate();
     }
 
-    public void Execute(in ImpactArgs args) => args.Services.Zones?.Spawn(zone, args.Position, in args.Hit, args.Search);
+    public void Execute(in ImpactArgs args) => args.Services.Zones.Spawn(zone, args.Position, in args.Hit, args.Search);
 }
 
 /// <summary>Chọn ngẫu nhiên MỘT trong các tác động (bình thuốc bất ổn: lửa / băng / độc).</summary>

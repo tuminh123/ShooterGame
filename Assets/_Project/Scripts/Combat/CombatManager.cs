@@ -80,11 +80,12 @@ public sealed class CombatManager :
             hits = new CombatHits(effects, vfx);
             buffs = new TimedBuffSystem();
             impacts = new ImpactServices(hits, vfx, buffs);
-            // Đạn gây đòn qua CombatHits khi trúng; tự gán mình vào impacts để tác động tách đạn bắn được đạn con.
+            // Đạn và vùng chạy tác động qua impacts, còn tác động tách đạn / tạo vùng lại cần đạn và vùng:
+            // tạo impacts trước, rồi đóng vòng bằng Connect ngay tại đây (nơi duy nhất nối dây).
             projectiles = new ProjectileSystem(pools, combatAssets, movementRegistration, movementCommand,
                 spatialResolution, spatialQuery, queryBuilder, hits, impacts);
             zones = new ZoneSystem(pools, areaVisuals, combatAssets.CirclePrefab, impacts);
-            impacts.Zones = zones;
+            impacts.Connect(projectiles, zones);
             // Hành vi skill cần ProjectileSystem để bắn, CombatHits để gây đòn trực tiếp (cưa…), pool để thuê visual,
             // EffectSystem để áp aura/slow và SkillAreaVisuals để visual vùng/lưỡi được tick.
             var services = new SkillServices(projectiles, hits, pools, effects, areaVisuals, impacts, combatAssets);

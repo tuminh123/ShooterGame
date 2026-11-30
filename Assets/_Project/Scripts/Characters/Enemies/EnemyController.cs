@@ -45,7 +45,7 @@ public sealed class EnemyController : CharacterControllerBase
     private readonly IPlayerReader players; // Tra mục tiêu hiện tại để không giữ Transform Player cũ sau khi đổi nhân vật.
     private readonly ICharacterDespawn characters; // Thu hồi visual trước vỏ qua một đầu mối, không gọi pool trực tiếp cho nhân vật.
     private readonly EnemySeparation separation; // Lực tách đàn riêng của con quái này.
-    private readonly EnemyKnockback knockback = new EnemyKnockback(); // Phản lực riêng sau khi đánh trúng Player.
+    private readonly CharacterKnockback knockback = new CharacterKnockback(); // Phản lực sau khi đánh trúng Player, và khi bị skill đẩy/kéo.
     private bool paused;
     private EnemyFormationRuntime formation; // Chủ sở hữu nhóm, giữ cả khi con đã tách chuyển động.
     private EnemyFormationRuntime pendingPatternContact;

@@ -41,11 +41,18 @@ MonoBehaviour:
     critDamageMultiplier: 50
     effectResistance: 50
     effectHit: 0
-  combatRange: 1.1
+  combatRange: 1.8
   skills:
-  - {fileID: 11400000, guid: 061da97c15db4a5dab3305462bfec056, type: 2}
-  - {fileID: 11400000, guid: e730abcb6d2a4e15b2888543fdd8c20e, type: 2}
+  - {fileID: 11400000, guid: 8fd8754daf909644493ea68785a5b168, type: 2}
+  - {fileID: 11400000, guid: 5d46912c1f950c74badccd7f15ba9ade, type: 2}
+  - {fileID: 11400000, guid: b34e8ce85e0c7a646b6fbc47a0e0c1ca, type: 2}
   skillProgression: []
+  bossSkillPlan:
+    openingDelay: 1.5
+    castGap: 1.2
+    phases:
+    - skill: {fileID: 11400000, guid: b34e8ce85e0c7a646b6fbc47a0e0c1ca, type: 2}
+      unlockHealthPercent: 50
   starStats:
   - stat: 0
     value: 0

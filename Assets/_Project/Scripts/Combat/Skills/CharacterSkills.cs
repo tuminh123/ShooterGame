@@ -22,6 +22,7 @@ public sealed class CharacterSkills : IDisposable, IPoolable
     private CharacterHandle handle; // Đúng lượt spawn đã tạo bộ skill này.
     private SkillFactory factory; // Nơi thuê và trả skill vốn có.
     private bool disposed = true, ticking; // Chưa khởi tạo = đã kết thúc: IsValid false.
+    private readonly BossCastGate castGate = new BossCastGate(); // Chỉ bật cho boss; dùng lại giữa các lượt spawn.
     internal CharacterView Owner { get; private set; }
     internal CharacterRuntimeData Identity { get; private set; } // Runtime của lượt spawn: hành vi đọc phe, chỉ số và thêm modifier qua đây.
     /// <summary>Đúng lượt spawn của chủ; hành vi ghi vào <see cref="HitPayload.Attacker"/> khi ra đòn.</summary>
@@ -50,7 +51,8 @@ public sealed class CharacterSkills : IDisposable, IPoolable
 
     // CharacterView tạo context khi vỏ còn tắt; mọi runtime ban đầu thuộc context này.
     // grants: skill + cấp bắt đầu, do CharacterSkillSystem tính sẵn (Player theo level/sao đã lưu, Enemy theo cấp mặc định).
-    internal void Initialize(CharacterView owner, IReadOnlyList<SkillGrant> grants, SkillFactory factory)
+    // bossPlan: lịch cast của boss; null = không có cổng (Player, quái thường, Elite).
+    internal void Initialize(CharacterView owner, IReadOnlyList<SkillGrant> grants, SkillFactory factory, BossSkillPlan bossPlan = null)
     {
         if (!disposed) throw new InvalidOperationException("Character skills are already running.");
         Owner = owner ?? throw new ArgumentNullException(nameof(owner));
@@ -60,6 +62,8 @@ public sealed class CharacterSkills : IDisposable, IPoolable
         handle = new CharacterHandle(owner);
         disposed = false;
         ticking = false;
+        castGate.Clear();
+        if (bossPlan != null) castGate.Begin(bossPlan); // Bật trước khi thuê skill: không skill nào kịp cast trước Opening Delay.
         try
         {
             unique.Clear();
@@ -98,12 +102,24 @@ public sealed class CharacterSkills : IDisposable, IPoolable
         if (disposed || deltaTime == 0f || !CanRun) return;
         if (ticking) throw new InvalidOperationException("Cannot recursively tick character skills.");
         ticking = true;
+        castGate.Tick(deltaTime); // Trước skill: lượt nghỉ hết đúng frame này thì skill được cast ngay.
         try
         {
             for (int i = 0; i < skills.Count && CanRun; i++)
                 try { skills[i].Tick(deltaTime); } catch (Exception exception) { Debug.LogException(exception); }
         }
         finally { ticking = false; }
+    }
+
+    /// <summary>
+    /// Skill vốn có <paramref name="definition"/> được cast lúc này không. Chỉ boss bị chặn (chờ mở màn, nghỉ giữa hai lượt, pha theo HP).
+    /// </summary>
+    internal bool CanCast(SkillDataSO definition) => !castGate.IsActive || castGate.CanCast(definition, Identity);
+
+    /// <summary>Một skill vừa cast thành công: boss bắt đầu lượt nghỉ. Bộ skill đã kết thúc thì bỏ qua.</summary>
+    internal void NotifyCast()
+    {
+        if (!disposed) castGate.OnCast();
     }
 
     internal void SetPaused(bool paused)
@@ -127,6 +143,7 @@ public sealed class CharacterSkills : IDisposable, IPoolable
     {
         if (disposed) return;
         disposed = true;
+        castGate.Clear();
         List<Exception> failures = null;
         List<SkillRuntime> snapshot = RentSnapshot();
         skills.Clear();

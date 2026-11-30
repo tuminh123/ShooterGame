@@ -17,7 +17,7 @@ public sealed class HitboxEditorWindow : EditorWindow
     [SerializeField] private CombatAssetsSO combatAssets;
     private GameObject previewRoot;
     private GameObject previewVisual;
-    private GameObject previewPrefab;
+    private BulletType? previewType; // Loại đạn đang dựng preview; đổi loại thì dựng lại.
 
     [MenuItem("Tools/Shooter Game/Hitbox Editor")]
     public static void Open() => GetWindow<HitboxEditorWindow>("Hitbox Editor").Show();
@@ -157,7 +157,7 @@ public sealed class HitboxEditorWindow : EditorWindow
             return;
         }
         using (new EditorGUI.DisabledScope(true))
-            EditorGUILayout.PropertyField(shooting.FindPropertyRelative("visualPrefab"));
+            EditorGUILayout.PropertyField(shooting.FindPropertyRelative("sprite"));
         SerializedProperty offset = shooting.FindPropertyRelative("hitOffset");
         EditorGUI.BeginChangeCheck();
         Vector2 movedOffset = EditorGUILayout.Vector2Field("Hit Offset", offset.vector2Value);
@@ -170,7 +170,7 @@ public sealed class HitboxEditorWindow : EditorWindow
         data.ApplyModifiedProperties();
         UpdatePreview(shooting);
         if (previewVisual == null)
-            EditorGUILayout.HelpBox("Chọn Combat Assets có visual prefab tương ứng với Bullet Type.", MessageType.Warning);
+            EditorGUILayout.HelpBox("Bullet Type này chưa có Sprite trong Combat Assets, hoặc Projectile View Prefab chưa được gán.", MessageType.Warning);
         if (GUILayout.Button("Đưa preview vào khung nhìn")) FramePreview(radius.floatValue);
         using (new EditorGUI.DisabledScope(previewVisual == null))
             if (GUILayout.Button("Khớp vòng tròn bao quanh hình ảnh")) FitRadius();
@@ -195,16 +195,20 @@ public sealed class HitboxEditorWindow : EditorWindow
         return false;
     }
 
+    // Preview = vỏ đạn thật + ApplyVisual của loại đang chọn, nên hình khớp đúng lúc chạy (kể cả offset/scale).
     private void UpdatePreview(SerializedProperty shooting)
     {
-        GameObject prefab = shooting.FindPropertyRelative("visualPrefab").objectReferenceValue as GameObject;
-        if (previewRoot != null && previewPrefab == prefab) return;
+        if (previewRoot != null && previewType == bulletType) return;
         ClosePreview();
-        if (prefab == null) return;
+        ProjectileView shell = combatAssets.BulletPrefab;
+        if (shell == null || shooting.FindPropertyRelative("sprite").objectReferenceValue == null) return;
         previewRoot = new GameObject("Projectile Hitbox Preview") { hideFlags = HideFlags.HideAndDontSave };
         previewRoot.SetActive(false);
-        previewPrefab = prefab;
-        previewVisual = Instantiate(prefab, previewRoot.transform);
+        previewType = bulletType;
+        var view = Instantiate(shell, previewRoot.transform);
+        CombatAssetsSO.BulletVisual style = combatAssets.GetBullet(bulletType);
+        view.ApplyVisual(in style);
+        previewVisual = view.gameObject;
         previewVisual.hideFlags = HideFlags.HideAndDontSave;
         // Chỉ hiển thị hình ảnh; không chạy gameplay, particle hay audio trên bản sao.
         foreach (var script in previewVisual.GetComponentsInChildren<MonoBehaviour>(true))
@@ -295,7 +299,8 @@ public sealed class HitboxEditorWindow : EditorWindow
     private void ClosePreview()
     {
         if (previewRoot != null) DestroyImmediate(previewRoot);
-        previewRoot = previewVisual = previewPrefab = null;
+        previewRoot = previewVisual = null;
+        previewType = null;
         SceneView.RepaintAll();
     }
     private void OnDisable()

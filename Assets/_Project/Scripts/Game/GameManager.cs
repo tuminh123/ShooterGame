@@ -121,6 +121,7 @@ public sealed class GameManager : DomainManager, IGameState, IGameFlow, IGamePau
         // Dữ liệu và dung lượng cho bước prewarm.
         PoolPrewarmSettingsSO prewarmSettings,
         CharacterDatabaseSO characterDatabase,
+        StageDatabaseSO stageDatabase, // Prewarm chỉ visual quái/boss có trong Stage.
         CombatAssetsSO combatAssets,
         LootDatabaseSO lootDatabase,
         IPoolPreparation poolPreparation,
@@ -144,7 +145,7 @@ public sealed class GameManager : DomainManager, IGameState, IGameFlow, IGamePau
         states = new GameStateMachine();
         states.StateChanged += PlayStateMusic;
         pause = new GamePause();
-        prewarm = new GamePrewarm(prewarmSettings, settings.CharacterPrefab, characterDatabase, combatAssets, lootDatabase,
+        prewarm = new GamePrewarm(prewarmSettings, settings.CharacterPrefab, characterDatabase, stageDatabase, combatAssets, lootDatabase,
             poolPreparation, characterCapacity, combatCapacity, simulationCapacity);
     }
 

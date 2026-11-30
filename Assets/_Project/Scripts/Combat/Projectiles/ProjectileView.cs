@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -9,8 +8,8 @@ using UnityEngine;
 /// <remarks>
 /// Vòng đời của một lượt bay:
 /// <list type="number">
-/// <item><see cref="ProjectileSystem.SpawnBullet"/> thuê vỏ rồi gọi ngay <see cref="Launch"/>: gán thông số, thuê visual con
-/// theo BulletType, đăng ký movement và ProjectileSystem.</item>
+/// <item><see cref="ProjectileSystem.SpawnBullet"/> thuê vỏ rồi gọi ngay <see cref="Launch"/>: gán thông số, đổi hình
+/// theo data của BulletType (<see cref="ApplyVisual"/>), đăng ký movement và ProjectileSystem.</item>
 /// <item>Mỗi frame, ProjectileSystem gọi <see cref="AdvanceLifetime"/> → <see cref="PrepareQuery"/> → quét va chạm theo lô → <see cref="CompleteQuery"/>.
 /// Đạn thường (trúng là mất) quét theo lô; đạn xuyên/nảy tự quét mọi mục tiêu trên đoạn bay ngay trong PrepareQuery.</item>
 /// <item>Hết lượt xuyên, hết thời gian, hết quãng hoặc về tới tay thì đạn trả vỏ về pool; kết thúc tự nhiên thì chạy
@@ -58,35 +57,59 @@ public sealed class ProjectileView : MonoBehaviour
 
     #region Visual
 
-    private GameObject visualObject; // Visual con thuê riêng từ pool, giống cơ chế của CharacterView.
-    private readonly List<Renderer> visualRenderers = new List<Renderer>(8);
+    // Hình ảnh cố định trên prefab vỏ; mỗi lượt bay chỉ đổi data theo BulletType (xem ApplyVisual).
+    // Mọi loại đạn chỉ khác nhau ở sprite/material/scale/vệt nên không cần pool prefab visual riêng cho từng loại.
+    [Tooltip("Gốc hình ảnh: nhận offset/scale theo BulletType và xoay khi đạn có Spin.")]
+    [SerializeField] private Transform visualRoot;
+    [Tooltip("Sprite của đạn, con của Visual Root.")]
+    [SerializeField] private SpriteRenderer spriteRenderer;
+    [Tooltip("Vệt của đạn, con của Visual Root. Thời gian/độ rộng/sorting cấu hình ở đây, dùng chung mọi loại.")]
+    [SerializeField] private TrailRenderer trail;
     private float spin; // Góc xoay hiện tại của visual (rìu/khiên ném).
 
     private Vector3 HitboxCenter => transform.position + transform.rotation * (Vector3)hitOffset;
 
     /// <summary>
-    /// Bounds gộp mọi renderer đang hiện của visual (sprite, mesh, particle…).
-    /// ProjectileSystem dùng để thu hồi đạn đã bay ra khỏi camera.
+    /// Bounds gộp sprite và vệt (nếu đang bật). ProjectileSystem dùng để thu hồi đạn đã bay ra khỏi camera.
     /// </summary>
     internal Bounds VisualBounds
     {
         get
         {
-            var bounds = new Bounds(transform.position, Vector3.zero);
-            bool hasBounds = false;
-            for (int index = 0; index < visualRenderers.Count; index++)
-            {
-                Renderer renderer = visualRenderers[index];
-                if (renderer == null || !renderer.enabled || !renderer.gameObject.activeInHierarchy) continue;
-                if (!hasBounds)
-                {
-                    bounds = renderer.bounds;
-                    hasBounds = true;
-                }
-                else bounds.Encapsulate(renderer.bounds);
-            }
+            Bounds bounds = spriteRenderer.bounds;
+            if (trail.enabled) bounds.Encapsulate(trail.bounds);
             return bounds;
         }
+    }
+
+    /// <summary>
+    /// Đổi hình của vỏ theo data của một BulletType: sprite, material, vị trí/scale, góc sprite và vệt.
+    /// Gọi ở <see cref="Launch"/>; public để Hitbox Editor dựng preview giống hệt lúc chạy.
+    /// </summary>
+    /// <remarks>
+    /// Không đọc state tạo ở Awake (Editor preview không chạy Awake). Gradient của vệt được copy sang native nên
+    /// gán mỗi lượt không cấp phát. Luôn Clear vệt: vỏ tái dùng từ pool còn nhớ điểm vệt ở vị trí cũ (Performance-Rules P8).
+    /// </remarks>
+    public void ApplyVisual(in CombatAssetsSO.BulletVisual style)
+    {
+        float scale = style.VisualScale;
+        visualRoot.localPosition = style.VisualOffset;
+        visualRoot.localRotation = Quaternion.identity;
+        visualRoot.localScale = new Vector3(scale, scale, 1f);
+
+        spriteRenderer.sprite = style.Sprite;
+        spriteRenderer.sharedMaterial = style.Material;
+        spriteRenderer.sortingOrder = style.SortingOrder;
+        spriteRenderer.transform.localRotation = Quaternion.Euler(0f, 0f, style.SpriteRotation);
+
+        trail.enabled = style.HasTrail;
+        if (style.HasTrail)
+        {
+            trail.transform.localPosition = style.TrailOffset;
+            trail.sharedMaterial = style.TrailMaterial;
+            trail.colorGradient = style.TrailColor;
+        }
+        trail.Clear();
     }
 
     #endregion
@@ -107,7 +130,6 @@ public sealed class ProjectileView : MonoBehaviour
         CharacterHandle target)
     {
         context = projectileContext;
-        ClearVisual();
         alreadyHit ??= Remembers;
 
         traits = projectileData.Traits;
@@ -131,17 +153,8 @@ public sealed class ProjectileView : MonoBehaviour
         hitCount = hitCursor = 0;
         spin = 0f;
         FaceFlightDirection();
-
-        // Gắn visual con và giữ đúng transform local đã cấu hình trong prefab visual. Vỏ đang bật nên visual bật ngay
-        // khi được gắn (OnEnable của visual phát hạt): truyền sẵn vị trí/góc thế giới đúng để hạt đầu tiên không lệch.
-        GameObject prefab = bulletVisual.VisualPrefab;
-        visualObject = context.Pools.Spawn(prefab, transform.TransformPoint(prefab.transform.localPosition),
-            transform.rotation * prefab.transform.localRotation, PoolGroup.Other, transform);
-        if (visualObject == null) throw new InvalidOperationException("Could not spawn projectile visual.");
-        visualObject.transform.localPosition = prefab.transform.localPosition;
-        visualObject.transform.localRotation = prefab.transform.localRotation;
-        visualObject.transform.localScale = prefab.transform.localScale;
-        visualObject.GetComponentsInChildren(true, visualRenderers);
+        // Sau khi vỏ đã ở đúng vị trí/hướng: Clear vệt trong ApplyVisual mới không để lại điểm ở chỗ cũ.
+        ApplyVisual(in bulletVisual);
 
         isFlying = true;
         movementHandle = context.MovementRegistration.Register(transform);
@@ -365,18 +378,6 @@ public sealed class ProjectileView : MonoBehaviour
         context.Projectiles.Release(this);
     }
 
-    /// <summary>
-    /// Trả visual con về pool. ProjectileSystem gọi TRƯỚC khi trả vỏ về pool; xóa reference trước khi trả
-    /// để không trả cùng một visual hai lần.
-    /// </summary>
-    internal void ClearVisual()
-    {
-        GameObject previous = visualObject;
-        visualObject = null;
-        visualRenderers.Clear();
-        if (previous != null) context.Pools.Despawn(previous);
-    }
-
     #endregion
 
     #region Hit Memory
@@ -411,9 +412,9 @@ public sealed class ProjectileView : MonoBehaviour
     // Xoay visual con quanh trục Z (rìu, khiên); giữ góc riêng vì vỏ quay theo hướng bay mỗi frame.
     private void Spin(float deltaTime)
     {
-        if (traits.SpinDegreesPerSecond == 0f || visualObject == null) return;
+        if (traits.SpinDegreesPerSecond == 0f) return;
         spin = Mathf.Repeat(spin + traits.SpinDegreesPerSecond * deltaTime, 360f);
-        visualObject.transform.rotation = Quaternion.Euler(0f, 0f, spin);
+        visualRoot.rotation = Quaternion.Euler(0f, 0f, spin);
     }
 
     #endregion

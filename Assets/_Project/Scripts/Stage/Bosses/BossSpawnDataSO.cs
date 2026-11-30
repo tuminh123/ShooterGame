@@ -54,6 +54,15 @@ public sealed class BossSpawnDataSO : ScriptableObject, IStageSpawnData
     /// <summary>Nhạc khi Boss xuất hiện; None thì giữ nhạc trận.</summary>
     public AudioId BossMusic => bossMusic;
 
+    /// <inheritdoc/>
+    /// <remarks>Gồm cả Boss lẫn Elite; GamePrewarm chọn số bản theo <see cref="CharacterDataSO.IsBoss"/>.</remarks>
+    public void CollectCharacters(HashSet<CharacterDataSO> result)
+    {
+        if (entries == null) return;
+        foreach (Entry entry in entries)
+            if (entry != null && entry.Character != null) result.Add(entry.Character);
+    }
+
     /// <summary>Kiểm tra vai trò, điều kiện Boss và giới hạn skill của Elite.</summary>
     public void Validate()
     {

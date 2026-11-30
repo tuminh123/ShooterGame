@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46fe2b02052f71a436b599f0470f86c1, type: 3}
+  m_Name: EQ_Set_Samurai
+  m_EditorClassIdentifier: 
+  source: 2
+  level: 1
+  displayName: Iaido Flash
+  description: 'Every 4s, a quick-draw slash cuts a straight line toward the nearest
+    enemy: 220% damage and bleeding (15%/s for 3s).'
+  icon: {fileID: 21300000, guid: f2ed76862dd262046bd8bdf50757ee83, type: 3}
+  shootingVisualState: 3
+  levels:
+  - displayName: 
+    icon: {fileID: 0}
+    description: 'Every 4s, a quick-draw slash cuts a straight line toward the nearest
+      enemy: 220% damage and bleeding (15%/s for 3s).'
+    behaviours:
+    - rid: 8867964383289933853
+  behaviourTypes: 07000000
+  references:
+    version: 2
+    RefIds:
+    - rid: 8867964383289933853
+      type: {class: StrikeData, ns: , asm: Assembly-CSharp}
+      data:
+        cooldown: 4
+        damagePercent: 220
+        target:
+          rid: 8867964383289933854
+        targetCount: 1
+        shape:
+          rid: 8867964383289933855
+        telegraph: 0
+        interval: 0
+        effects:
+        - rid: 8867964383289933856
+        knockback: 0
+        landVfx: 6
+        telegraphColor: {r: 1, g: 0.25, b: 0.15, a: 0.3}
+        onLand: []
+    - rid: 8867964383289933854
+      type: {class: NearestTarget, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 8867964383289933855
+      type: {class: LineStrike, ns: , asm: Assembly-CSharp}
+      data:
+        count: 9
+        spacing: 0.12
+        radius: 0.08
+        stepDelay: 0
+        lines: 1
+        spreadAngle: 0
+    - rid: 8867964383289933856
+      type: {class: BleedEffect, ns: , asm: Assembly-CSharp}
+      data:
+        duration: 3
+        applicationChance: 100
+        useEffectStats: 0
+        tickInterval: 1
+        damagePerTick: 0
+        damagePercentPerTick: 15
+        maxStacks: 1

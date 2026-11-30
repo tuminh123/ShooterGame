@@ -66,6 +66,16 @@ public sealed class WaveConfigSO : ScriptableObject, IStageSpawnData
         return waves[index];
     }
 
+    /// <inheritdoc/>
+    public void CollectCharacters(HashSet<CharacterDataSO> result)
+    {
+        if (waves == null) return;
+        foreach (Wave wave in waves)
+            if (wave != null)
+                foreach (CharacterDataSO enemy in wave.Enemies)
+                    if (enemy != null) result.Add(enemy);
+    }
+
     #endregion
 
     #region Validation

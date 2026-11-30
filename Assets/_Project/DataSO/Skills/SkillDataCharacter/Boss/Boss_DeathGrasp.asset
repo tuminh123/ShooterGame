@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46fe2b02052f71a436b599f0470f86c1, type: 3}
+  m_Name: Boss_DeathGrasp
+  m_EditorClassIdentifier: 
+  source: 1
+  level: 1
+  displayName: Death Grasp
+  description: 'After 0.6s, grabs the player''s spot: 160% damage and pulls toward
+    the Reaper.'
+  icon: {fileID: 21300000, guid: a4d01bc6da825cc438f625545f255c69, type: 3}
+  shootingVisualState: 3
+  levels:
+  - displayName: 
+    icon: {fileID: 0}
+    description: 'After 0.6s, grabs the player''s spot: 160% damage and pulls toward
+      the Reaper.'
+    behaviours:
+    - rid: 8867964383289933847
+  behaviourTypes: 07000000
+  references:
+    version: 2
+    RefIds:
+    - rid: 8867964383289933847
+      type: {class: StrikeData, ns: , asm: Assembly-CSharp}
+      data:
+        cooldown: 6
+        damagePercent: 160
+        target:
+          rid: 8867964383289933848
+        targetCount: 1
+        shape:
+          rid: 8867964383289933849
+        telegraph: 0.6
+        interval: 0
+        effects: []
+        knockback: -0.5
+        landVfx: 6
+        telegraphColor: {r: 0.7, g: 0.3, b: 1, a: 0.3}
+        onLand: []
+    - rid: 8867964383289933848
+      type: {class: NearestTarget, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 8867964383289933849
+      type: {class: CircleStrike, ns: , asm: Assembly-CSharp}
+      data:
+        radius: 0.5

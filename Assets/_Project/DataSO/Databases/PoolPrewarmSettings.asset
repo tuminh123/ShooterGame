@@ -12,11 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c54a5ab6d0d94a2788b931749a9b7922, type: 3}
   m_Name: PoolPrewarmSettings
   m_EditorClassIdentifier: 
-  objectsPerFrame: 16
+  objectsPerFrame: 64
   characterShells: 64
   bullets: 256
   effectShells: 16
-  bulletVisualsPerType: 128
   impactVisualsPerType: 32
   pickups: 128
   playerVisuals: 1

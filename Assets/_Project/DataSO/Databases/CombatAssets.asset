@@ -16,77 +16,632 @@ MonoBehaviour:
   effectPrefab: {fileID: 11400000, guid: 203b70ef700543ff8a9bc792e5d76aa1, type: 3}
   bullets:
   - type: 0
-    visualPrefab: {fileID: 1141239420020085222, guid: 41f764bf3fd6f51408c66a31a1e707a0, type: 3}
+    sprite: {fileID: 4332946829337915591, guid: 1e2de9ed762a12644b181aba9947a3fa, type: 3}
+    material: {fileID: 2100000, guid: 75389fcbd08b4e049a1dfab632ff20a2, type: 2}
+    sortingOrder: 10
+    visualOffset: {x: 0.00115, y: -0.001}
+    visualScale: 0.12
+    spriteRotation: 0
+    trailMaterial: {fileID: 2100000, guid: d1f1577c03de9e0499e21d567c50285e, type: 2}
+    trailOffset: {x: -0.37500003, y: 0}
+    trailColor:
+      serializedVersion: 2
+      key0: {r: 1, g: 0.85, b: 0.35, a: 1}
+      key1: {r: 1, g: 0.85, b: 0.35, a: 0}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
     impactEffect: 1
     hitRadius: 0.022210669
     hitOffset: {x: 0, y: 0}
   - type: 1
-    visualPrefab: {fileID: 977664126498229335, guid: 9d6b9ed71a045b14aa642b2ccf38aaf7, type: 3}
+    sprite: {fileID: -830563336262122690, guid: 6bc775780fe3b1e4d8bd8fbcd3086eaf, type: 3}
+    material: {fileID: 2100000, guid: eda70eb49ec37c3469981aa4b4b23e5c, type: 2}
+    sortingOrder: 10
+    visualOffset: {x: -0.00885, y: 0.0019}
+    visualScale: 0.1004
+    spriteRotation: 0
+    trailMaterial: {fileID: 2100000, guid: d1f1577c03de9e0499e21d567c50285e, type: 2}
+    trailOffset: {x: -0.4482072, y: 0}
+    trailColor:
+      serializedVersion: 2
+      key0: {r: 1, g: 0.5, b: 0.15, a: 1}
+      key1: {r: 1, g: 0.5, b: 0.15, a: 0}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
     impactEffect: 2
     hitRadius: 0.028608631
     hitOffset: {x: 0, y: 0}
   - type: 2
-    visualPrefab: {fileID: 2726838381350925692, guid: e9ee02a0707d9444f948f8fd85ecdc59, type: 3}
+    sprite: {fileID: -8486118486049750276, guid: 5a37cf89272b6154fa9c57d8f2842abf, type: 3}
+    material: {fileID: 2100000, guid: 92834bb65a1f3b0468b0b2b771383d7a, type: 2}
+    sortingOrder: 10
+    visualOffset: {x: -0.00915, y: 0.00325}
+    visualScale: 0.0941
+    spriteRotation: 0
+    trailMaterial: {fileID: 2100000, guid: 0a6582f334cc8a14d96d189a759db87a, type: 2}
+    trailOffset: {x: -0.47821468, y: 0}
+    trailColor:
+      serializedVersion: 2
+      key0: {r: 0.55, g: 0.9, b: 1, a: 1}
+      key1: {r: 0.55, g: 0.9, b: 1, a: 0}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
     impactEffect: 3
     hitRadius: 0.019813549
     hitOffset: {x: 0, y: 0}
   - type: 3
-    visualPrefab: {fileID: 1662464265281183706, guid: 6180bffb337750a4c8489d23d6e5d877, type: 3}
+    sprite: {fileID: 24267533382640156, guid: 721974f7c50ed7b47830ee77fe67533d, type: 3}
+    material: {fileID: 2100000, guid: 82510ffcc1c0a2942a64e3ef3e5ad6d7, type: 2}
+    sortingOrder: 10
+    visualOffset: {x: -0.024300002, y: 0.00105}
+    visualScale: 0.15585
+    spriteRotation: 0
+    trailMaterial: {fileID: 2100000, guid: 0a6582f334cc8a14d96d189a759db87a, type: 2}
+    trailOffset: {x: -0.2887392, y: 0}
+    trailColor:
+      serializedVersion: 2
+      key0: {r: 0.5, g: 1, b: 0.4, a: 1}
+      key1: {r: 0.5, g: 1, b: 0.4, a: 0}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
     impactEffect: 4
     hitRadius: 0.037991405
     hitOffset: {x: 0, y: 0}
   - type: 4
-    visualPrefab: {fileID: 1141239420020085222, guid: cc258f35b074da3498e84e7f268a449d, type: 3}
+    sprite: {fileID: 1201823037232050694, guid: 5652360192df4904faff39f124b26b04, type: 3}
+    material: {fileID: 2100000, guid: c71cb6adf85bec84ca7e5d246781692b, type: 2}
+    sortingOrder: 10
+    visualOffset: {x: 0.00135, y: 0.00015}
+    visualScale: 0.106199995
+    spriteRotation: 0
+    trailMaterial: {fileID: 2100000, guid: d1f1577c03de9e0499e21d567c50285e, type: 2}
+    trailOffset: {x: -0.42372882, y: 0}
+    trailColor:
+      serializedVersion: 2
+      key0: {r: 1, g: 0.97, b: 0.6, a: 1}
+      key1: {r: 1, g: 0.97, b: 0.6, a: 0}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
     impactEffect: 1
     hitRadius: 0.022210669
     hitOffset: {x: 0, y: 0}
   - type: 5
-    visualPrefab: {fileID: 3220379534231587001, guid: 2389942ecebf6a14096077d7e029fbee, type: 3}
+    sprite: {fileID: 21300000, guid: 7d989e6722d151247b698d025aeb1ecb, type: 3}
+    material: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+    sortingOrder: 3
+    visualOffset: {x: 0, y: 0}
+    visualScale: 1
+    spriteRotation: 315
+    trailMaterial: {fileID: 0}
+    trailOffset: {x: 0, y: 0}
+    trailColor:
+      serializedVersion: 2
+      key0: {r: 1, g: 1, b: 1, a: 1}
+      key1: {r: 1, g: 1, b: 1, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
     impactEffect: 6
     hitRadius: 0.02
     hitOffset: {x: 0, y: 0}
   - type: 6
-    visualPrefab: {fileID: 430526127745990039, guid: ac5a9045393b3e543b03beb9eec19f32, type: 3}
+    sprite: {fileID: 21300000, guid: 743053d83e575fe4aa7c87752245a9cd, type: 3}
+    material: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+    sortingOrder: 3
+    visualOffset: {x: 0, y: 0}
+    visualScale: 1
+    spriteRotation: 315
+    trailMaterial: {fileID: 0}
+    trailOffset: {x: 0, y: 0}
+    trailColor:
+      serializedVersion: 2
+      key0: {r: 1, g: 1, b: 1, a: 1}
+      key1: {r: 1, g: 1, b: 1, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
     impactEffect: 6
     hitRadius: 0.03
     hitOffset: {x: 0, y: 0}
   - type: 7
-    visualPrefab: {fileID: 6478607086724498027, guid: e9f4949992de20441824ca1cde869174, type: 3}
+    sprite: {fileID: 21300000, guid: f23f492fdf8e5864fb3aee166e20307b, type: 3}
+    material: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+    sortingOrder: 3
+    visualOffset: {x: 0, y: 0}
+    visualScale: 1
+    spriteRotation: 315
+    trailMaterial: {fileID: 0}
+    trailOffset: {x: 0, y: 0}
+    trailColor:
+      serializedVersion: 2
+      key0: {r: 1, g: 1, b: 1, a: 1}
+      key1: {r: 1, g: 1, b: 1, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
     impactEffect: 6
     hitRadius: 0.045
     hitOffset: {x: 0, y: 0}
   - type: 8
-    visualPrefab: {fileID: 5021764749638193645, guid: fb9543069fea9d34a8784293b59c532e, type: 3}
+    sprite: {fileID: 21300000, guid: 29d75c8536c48264abae61c2ccc8dbe2, type: 3}
+    material: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+    sortingOrder: 3
+    visualOffset: {x: 0, y: 0}
+    visualScale: 1
+    spriteRotation: 0
+    trailMaterial: {fileID: 0}
+    trailOffset: {x: 0, y: 0}
+    trailColor:
+      serializedVersion: 2
+      key0: {r: 1, g: 1, b: 1, a: 1}
+      key1: {r: 1, g: 1, b: 1, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
     impactEffect: 6
     hitRadius: 0.045
     hitOffset: {x: 0, y: 0}
   - type: 9
-    visualPrefab: {fileID: 175616123222023571, guid: c7e988d4d2fc0cc4184e02bd105b3f75, type: 3}
+    sprite: {fileID: 21300000, guid: 26f218c945099a94daa85078858c549d, type: 3}
+    material: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+    sortingOrder: 3
+    visualOffset: {x: 0, y: 0}
+    visualScale: 1
+    spriteRotation: 315
+    trailMaterial: {fileID: 0}
+    trailOffset: {x: 0, y: 0}
+    trailColor:
+      serializedVersion: 2
+      key0: {r: 1, g: 1, b: 1, a: 1}
+      key1: {r: 1, g: 1, b: 1, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
     impactEffect: 6
     hitRadius: 0.018
     hitOffset: {x: 0, y: 0}
   - type: 10
-    visualPrefab: {fileID: 7028616932715736029, guid: 7f752c1dccc94dd4c819b206a9a85923, type: 3}
+    sprite: {fileID: 21300000, guid: 5338218f67653414ca8f4776b7b29143, type: 3}
+    material: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+    sortingOrder: 3
+    visualOffset: {x: 0, y: 0}
+    visualScale: 1
+    spriteRotation: 0
+    trailMaterial: {fileID: 0}
+    trailOffset: {x: 0, y: 0}
+    trailColor:
+      serializedVersion: 2
+      key0: {r: 1, g: 1, b: 1, a: 1}
+      key1: {r: 1, g: 1, b: 1, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
     impactEffect: 0
     hitRadius: 0.03
     hitOffset: {x: 0, y: 0}
   - type: 11
-    visualPrefab: {fileID: 4088245634187509910, guid: c1edc42741ee2794185db11467eae6ac, type: 3}
+    sprite: {fileID: 21300000, guid: b49bc376fdd6cb9469dba04b23780d73, type: 3}
+    material: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+    sortingOrder: 3
+    visualOffset: {x: 0, y: 0}
+    visualScale: 1
+    spriteRotation: 0
+    trailMaterial: {fileID: 0}
+    trailOffset: {x: 0, y: 0}
+    trailColor:
+      serializedVersion: 2
+      key0: {r: 1, g: 1, b: 1, a: 1}
+      key1: {r: 1, g: 1, b: 1, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
     impactEffect: 6
     hitRadius: 0.04
     hitOffset: {x: 0, y: 0}
   - type: 12
-    visualPrefab: {fileID: 1141239420020085222, guid: cc258f35b074da3498e84e7f268a449d, type: 3}
+    sprite: {fileID: 1201823037232050694, guid: 5652360192df4904faff39f124b26b04, type: 3}
+    material: {fileID: 2100000, guid: c71cb6adf85bec84ca7e5d246781692b, type: 2}
+    sortingOrder: 10
+    visualOffset: {x: 0.00135, y: 0.00015}
+    visualScale: 0.106199995
+    spriteRotation: 0
+    trailMaterial: {fileID: 2100000, guid: d1f1577c03de9e0499e21d567c50285e, type: 2}
+    trailOffset: {x: -0.42372882, y: 0}
+    trailColor:
+      serializedVersion: 2
+      key0: {r: 1, g: 0.97, b: 0.6, a: 1}
+      key1: {r: 1, g: 0.97, b: 0.6, a: 0}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
     impactEffect: 0
     hitRadius: 0.04
     hitOffset: {x: 0, y: 0}
   - type: 13
-    visualPrefab: {fileID: 977664126498229335, guid: 9d6b9ed71a045b14aa642b2ccf38aaf7, type: 3}
+    sprite: {fileID: -830563336262122690, guid: 6bc775780fe3b1e4d8bd8fbcd3086eaf, type: 3}
+    material: {fileID: 2100000, guid: eda70eb49ec37c3469981aa4b4b23e5c, type: 2}
+    sortingOrder: 10
+    visualOffset: {x: -0.00885, y: 0.0019}
+    visualScale: 0.1004
+    spriteRotation: 0
+    trailMaterial: {fileID: 2100000, guid: d1f1577c03de9e0499e21d567c50285e, type: 2}
+    trailOffset: {x: -0.4482072, y: 0}
+    trailColor:
+      serializedVersion: 2
+      key0: {r: 1, g: 0.5, b: 0.15, a: 1}
+      key1: {r: 1, g: 0.5, b: 0.15, a: 0}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
     impactEffect: 2
     hitRadius: 0.08
     hitOffset: {x: 0, y: 0}
   - type: 14
-    visualPrefab: {fileID: 1662464265281183706, guid: 6180bffb337750a4c8489d23d6e5d877, type: 3}
+    sprite: {fileID: 24267533382640156, guid: 721974f7c50ed7b47830ee77fe67533d, type: 3}
+    material: {fileID: 2100000, guid: 82510ffcc1c0a2942a64e3ef3e5ad6d7, type: 2}
+    sortingOrder: 10
+    visualOffset: {x: -0.024300002, y: 0.00105}
+    visualScale: 0.15585
+    spriteRotation: 0
+    trailMaterial: {fileID: 2100000, guid: 0a6582f334cc8a14d96d189a759db87a, type: 2}
+    trailOffset: {x: -0.2887392, y: 0}
+    trailColor:
+      serializedVersion: 2
+      key0: {r: 0.5, g: 1, b: 0.4, a: 1}
+      key1: {r: 0.5, g: 1, b: 0.4, a: 0}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
     impactEffect: 4
     hitRadius: 0.016
     hitOffset: {x: 0, y: 0}

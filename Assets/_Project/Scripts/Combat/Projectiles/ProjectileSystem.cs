@@ -82,7 +82,6 @@ public sealed class ProjectileSystem : IDisposable
             this,
             hits ?? throw new ArgumentNullException(nameof(hits)),
             impacts ?? throw new ArgumentNullException(nameof(impacts)));
-        impacts.Projectiles = this; // Đạn tách ra đạn con qua chính system này.
 
         queries = new NativeArray<SpatialQuery>(128, Allocator.Persistent);
         results = new NativeArray<SpatialHit>(128, Allocator.Persistent);
@@ -114,19 +113,18 @@ public sealed class ProjectileSystem : IDisposable
         try { view.Launch(projectileContext, bulletVisual, in projectileData, direction, target); }
         catch
         {
-            // Phóng lỗi thì trả vỏ ngay (visual con trước), không để một vỏ "trống" đang bật trong scene.
+            // Phóng lỗi thì trả vỏ ngay, không để một vỏ "trống" đang bật trong scene.
             Release(view);
             throw;
         }
         return true;
     }
 
-    /// <summary>Trả một viên đạn về pool: thu hồi visual con trước (khi vỏ còn bật), rồi mới trả vỏ.</summary>
+    /// <summary>Trả một viên đạn về pool. Hình ảnh nằm sẵn trên vỏ nên không có visual con nào phải trả riêng.</summary>
     internal void Release(ProjectileView projectile)
     {
         if (projectile == null) return;
-        try { projectile.ClearVisual(); }
-        finally { pools.Despawn(projectile.gameObject); }
+        pools.Despawn(projectile.gameObject);
     }
 
     /// <summary>Thu hồi mọi viên đang bay. Giữ buffer để trận tiếp theo dùng lại.</summary>

@@ -19,6 +19,7 @@ public sealed class GamePrewarm
     private readonly PoolPrewarmSettingsSO settings;
     private readonly CharacterView characterPrefab;
     private readonly CharacterDatabaseSO characters;
+    private readonly StageDatabaseSO stages; // Nguồn danh sách quái/boss thật sự xuất hiện trong trận.
     private readonly CombatAssetsSO combat;
     private readonly LootDatabaseSO loot;
     private readonly IPoolPreparation objects;
@@ -39,6 +40,7 @@ public sealed class GamePrewarm
         PoolPrewarmSettingsSO settings,
         CharacterView characterPrefab,
         CharacterDatabaseSO characters,
+        StageDatabaseSO stages,
         CombatAssetsSO combat,
         LootDatabaseSO loot,
         IPoolPreparation poolPreparation,
@@ -49,6 +51,7 @@ public sealed class GamePrewarm
         this.settings = settings;
         this.characterPrefab = characterPrefab;
         this.characters = characters;
+        this.stages = stages;
         this.combat = combat;
         this.loot = loot;
         this.objects = poolPreparation;
@@ -88,12 +91,17 @@ public sealed class GamePrewarm
         Add(plan, combat.BulletPrefab.gameObject, settings.Bullets);
         Add(plan, loot.PickupPrefab != null ? loot.PickupPrefab.gameObject : null, settings.Pickups);
 
+        // Player: tướng nào trong database cũng có thể được chọn ở Home, nên mỗi tướng có bản riêng.
         foreach (CharacterDataSO definition in characters.CreateLookup().Values)
-        {
-            int count = definition.Team == CharacterTeam.Player ? settings.PlayerVisuals :
-                definition.IsBoss ? settings.BossVisuals : settings.EnemyVisuals;
-            Add(plan, definition.VisualPrefab, count);
-        }
+            if (definition.Team == CharacterTeam.Player)
+                Add(plan, definition.VisualPrefab, settings.PlayerVisuals);
+
+        // Enemy/Boss: chỉ nhân vật có trong Stage data. Database còn nhiều quái chưa dùng ở Stage nào; tạo sẵn
+        // cho chúng làm phình hàng nghìn GameObject/Animator mà trận không bao giờ cần.
+        var stageCharacters = new HashSet<CharacterDataSO>();
+        stages.CollectCharacters(stageCharacters);
+        foreach (CharacterDataSO definition in stageCharacters)
+            Add(plan, definition.VisualPrefab, definition.IsBoss ? settings.BossVisuals : settings.EnemyVisuals);
 
         // Mỗi loại VFX cộng thêm EffectShells vỏ dùng chung, để nhiều loại có thể phát cùng lúc.
         // Visual theo loại có số riêng: impact particle nặng hơn vỏ nhiều, số cần khác số vỏ.
@@ -103,10 +111,7 @@ public sealed class GamePrewarm
             Add(plan, effect.VisualPrefab, settings.ImpactVisualsPerType);
         }
 
-        // Vỏ và visual là hai object có pool riêng; làm nóng cả visual để không Instantiate lúc bắn.
-        // Số visual theo loại tách khỏi số vỏ: vỏ rẻ và dùng chung, visual particle nặng và chia theo loại.
-        foreach (CombatAssetsSO.BulletVisual bullet in combat.BulletEntries)
-            Add(plan, bullet.VisualPrefab, settings.BulletVisualsPerType);
+        // Đạn không có visual riêng theo loại: vỏ ProjectileView (đã tính ở Bullets) mang sẵn Sprite + Trail và đổi data.
         foreach (PoolPrewarmSettingsSO.PrefabEntry entry in settings.AdditionalPrefabs)
             Add(plan, entry.Prefab, entry.Count);
 

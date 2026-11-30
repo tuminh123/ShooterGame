@@ -16,7 +16,7 @@ Assets/_Project/Vfx/
 
 | Loại | Hình | Script gốc | Ai sở hữu / tick |
 |---|---|---|---|
-| Đạn (4 `BulletType`) | Sprite + vệt `TrailRenderer` (con `Trail`) | `ParticleProjectileVisual` | `ProjectileSystem` (thuê/trả qua `ProjectileView`) |
+| Đạn (15 `BulletType`) | Sprite + vệt `TrailRenderer` **nằm sẵn trên vỏ** `ProjectileView` | `ProjectileView.ApplyVisual` (đổi data, Clear vệt) | `ProjectileSystem` (thuê/trả vỏ) |
 | Impact (4 `EffectType`) | Particle | `ParticleSystem` rỗng ở gốc + `ParticleEffectVisual` | `CombatVfx` (hỏi `Advance` mỗi LateTick) |
 | Vùng băng | Mesh (`Prefabs/FrostAuraVisual`) + `FrostAuraVfx` con | `ParticleProjectileVisual` | `SkillAreaVisuals` |
 | Trạng thái cháy/độc/chậm | Particle | `ParticleProjectileVisual` | `CharacterFeedback` (bám `HitPosition` ở LateTick) |
@@ -25,14 +25,22 @@ Gán vào data: `DataSO/Databases/CombatAssets.asset` (đạn, impact), `Prefabs
 (Poison/Burn/Slow Vfx), `DataSO/Databases/PoolPrewarmSettings.asset` (`additionalPrefabs`: 3 VFX trạng thái × 32).
 Không prefab VFX nào có script `Update` (luật T1/T6 trong [Performance-Rules](Performance-Rules.md)).
 
-## Đạn: sprite + vệt
+## Đạn: một vỏ, đổi hình bằng data (2026-11-30)
 
-- Sprite là prefab đạn cũ (GUID cũ, nên `hitRadius`/`hitOffset` trong `CombatAssets` vẫn khớp).
-- Con `Trail` (`TrailRenderer`): material `Trail75bcg` (Holy vàng, Fire cam) và `Trail54bcg` (Ice xanh nhạt, Poison xanh
-  lá), màu qua `colorGradient` (alpha 1 → 0), `time` 0,15 s, `widthMultiplier` 0,09 (thon về 0,2), căn View, order 9
-  (sprite 10), tắt bóng đổ/probe/motion vector. Hai material cho cả 4 loại nên gộp batch tốt.
-- `ParticleProjectileVisual` ở gốc xóa vệt khi bật/tắt: đạn lấy lại từ pool không kéo vệt từ chỗ cũ (đã kiểm tra).
-- Đo (Editor): tạo một bản ~0,05 ms, vài KB; bật/tắt vệt trên 200 viên không đổi CPU, mỗi viên thêm ~0,5 draw call.
+- **Cấu trúc:** `Prefabs/ProjectileView.prefab` = vỏ (logic) → `Visual` (gốc hình: offset/scale theo loại, xoay khi Spin)
+  → `Sprite` (`SpriteRenderer`, góc riêng theo loại) và `Trail` (`TrailRenderer`). Không còn prefab visual riêng theo loại.
+- **Vì sao:** sau khi bỏ VFX 3D, 12 prefab visual đạn chỉ khác nhau ở data (sprite, material, scale, vệt), nhưng mỗi
+  loại có pool riêng 128–256 bản (1.920 clone lúc loading). Gộp vào vỏ còn 256 vỏ, mỗi viên bớt một lần thuê/trả pool.
+- **Data theo loại** (`CombatAssets.bullets`): `sprite`, `material`, `sortingOrder` (nguyên tố 10, vũ khí 3),
+  `visualOffset`, `visualScale`, `spriteRotation` (vũ khí vẽ chéo: 315), `trailMaterial` (trống = không vệt),
+  `trailOffset`, `trailColor` (Gradient). Giá trị được chép tự động từ 12 prefab cũ và so khớp ma trận world + mọi
+  thuộc tính renderer 15/15 loại.
+- **Dùng chung trên prefab vỏ:** vệt `time` 0,15 s, `widthMultiplier` 0,045 (thon về 0,2), căn View, order 9, tắt bóng đổ.
+  Material `Trail75bcg` (Holy, Fire, Lightning) và `Trail54bcg` (Ice, Poison).
+- `ApplyVisual` luôn `TrailRenderer.Clear()` sau khi vỏ đã ở đúng chỗ: vỏ tái dùng không kéo vệt từ vị trí cũ
+  (kiểm tra trong Play Mode: điểm vệt xa đạn nhất 0,096 unit, không có vệt kéo dài).
+- Muốn loại đạn particle phức tạp sau này thì cần thêm lại cơ chế prefab riêng cho loại đó; chưa làm khi chưa cần.
+- Prefab cũ trong `Vfx/Prefabs/Bullets` không còn được tham chiếu.
 
 ## Impact, trạng thái, vùng: particle
 
@@ -48,13 +56,14 @@ Không prefab VFX nào có script `Update` (luật T1/T6 trong [Performance-Rule
 
 ## Prewarm
 
-`bulletVisualsPerType` = 128, `impactVisualsPerType` = 32, vỏ đạn 256, vỏ VFX 16 mỗi loại; VFX trạng thái 3 × 32.
+Vỏ đạn 256 (đã gồm hình, không có số visual theo loại đạn), `impactVisualsPerType` = 32, vỏ VFX 16 mỗi loại;
+VFX trạng thái 3 × 32.
 Xem [Pool-Prewarm](Pool-Prewarm.md).
 
 ## Thêm hoặc đổi VFX
 
-1. **Đạn:** sprite (+ con `Trail` như trên) + `ParticleProjectileVisual` ở gốc; trục +X là hướng bay; gán vào
-   `CombatAssets.bullets`.
+1. **Đạn:** thêm một entry vào `CombatAssets.bullets` với sprite (trục +X là hướng bay, hoặc chỉnh `spriteRotation`),
+   material, scale/offset và vệt (tùy chọn). Không tạo prefab; xem trước và chỉnh hitbox bằng Hitbox Editor.
 2. **Impact:** prefab particle một lần (không loop, không Play On Awake, sống ngắn), `ParticleSystem` ở gốc +
    `ParticleEffectVisual`; lớp căn View; không Distortion/GrabPass; gán vào `CombatAssets.effects`.
 3. Đặt prefab và mọi material/texture/shader nó dùng trong `Assets/_Project/Vfx/`; không tham chiếu ra ngoài thư mục này.
