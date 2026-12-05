@@ -1,127 +1,51 @@
-using System;
+using Lofelt.NiceVibrations;
 using UnityEngine;
 
 /// <summary>
-/// Rung máy theo thời gian (mili giây) trên từng nền tảng. Do <see cref="AudioManager"/> tạo và gọi khi phát id loại Haptic.
+/// Rung máy theo <see cref="HapticStyle"/> qua thư viện Nice Vibrations (<c>Assets/Feel/NiceVibrations</c>).
+/// Do <see cref="AudioManager"/> tạo và gọi khi phát id loại Haptic.
 /// </summary>
 /// <remarks>
-/// Tách khỏi AudioManager vì đây là code riêng nền tảng (gọi Java trên Android), không liên quan tới phát âm.
+/// Đây là lớp <b>duy nhất</b> biết tới Nice Vibrations: đổi thư viện rung chỉ sửa file này, data và nơi gọi giữ nguyên.
+/// Thư viện lo phần riêng nền tảng:
 /// <list type="bullet">
-/// <item>Android: gọi <c>Vibrator</c> của hệ điều hành với đúng thời gian (API 26+ dùng <c>VibrationEffect</c>).</item>
-/// <item>iOS: Unity chỉ có <see cref="Handheld.Vibrate"/> (rung cố định ~0.4 giây), nên chỉ rung cho kiểu mạnh,
-/// để rung nhẹ khi trúng đòn không thành rung dài liên tục.</item>
-/// <item>Editor/PC: không có máy rung, chỉ ghi log khi bật log.</item>
+/// <item>iOS: rung hệ thống (Taptic Engine) — Light/Medium/Heavy là impact, Success/Error là notification.</item>
+/// <item>Android: máy đủ mạnh phát clip rung mô phỏng iOS; máy yếu bật/tắt motor theo nhịp tương tự.</item>
+/// <item>Editor/PC: rung tay cầm nếu có, không thì không làm gì.</item>
 /// </list>
-/// Tham chiếu <see cref="Handheld.Vibrate"/> trong code cũng là cách để Unity tự thêm quyền VIBRATE vào manifest Android.
+/// Lý do không dùng <see cref="Handheld.Vibrate"/> như trước: hàm đó rung dài cố định (~0.4–1 giây) và iOS chỉ có mỗi kiểu ấy,
+/// nên rung nhẹ khi trúng đòn hay rung báo lỗi đều không làm được.
 /// </remarks>
-public sealed class HapticDevice : IDisposable
+public sealed class HapticDevice
 {
-    #region Fields
-
-    private const int IosMinMilliseconds = 60; // Dưới mức này (Light/Medium) iOS bỏ qua, xem remarks.
-    private const int VibrationEffectApiLevel = 26;
-    private const int DefaultAmplitude = -1; // VibrationEffect.DEFAULT_AMPLITUDE.
-
     private readonly bool log;
 
-#if UNITY_ANDROID && !UNITY_EDITOR
-    private AndroidJavaObject vibrator; // null = máy không có bộ rung hoặc lấy service lỗi.
-    private AndroidJavaClass vibrationEffect; // Chỉ có từ API 26.
-#endif
-
-    #endregion
-
-    #region Lifecycle
-
-    /// <summary>Lấy bộ rung của hệ điều hành một lần; lỗi thì rung về sau sẽ dùng Handheld.Vibrate.</summary>
-    /// <param name="log">Ghi log mỗi lần rung (dùng để test luồng gọi trong Editor).</param>
+    /// <summary>Khởi tạo thư viện ngay lúc vào game, để lần rung đầu tiên không bị trễ vì nạp native.</summary>
+    /// <param name="log">Ghi log mỗi lần rung (dùng để test luồng gọi trong Editor, nơi không có máy rung).</param>
     public HapticDevice(bool log)
     {
         this.log = log;
-#if UNITY_ANDROID && !UNITY_EDITOR
-        try
-        {
-            using (var unityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
-            using (AndroidJavaObject activity = unityPlayer.GetStatic<AndroidJavaObject>("currentActivity"))
-            using (var version = new AndroidJavaClass("android.os.Build$VERSION"))
-            {
-                vibrator = activity.Call<AndroidJavaObject>("getSystemService", "vibrator");
-                if (version.GetStatic<int>("SDK_INT") >= VibrationEffectApiLevel)
-                    vibrationEffect = new AndroidJavaClass("android.os.VibrationEffect");
-            }
-            if (vibrator != null && !vibrator.Call<bool>("hasVibrator")) Release();
-        }
-        catch (Exception exception)
-        {
-            Debug.LogWarning($"[Audio] Android vibrator unavailable: {exception.Message}");
-            Release();
-        }
-#endif
+        HapticController.Init();
     }
 
-    /// <summary>Trả các object Java đang giữ.</summary>
-    public void Dispose()
+    /// <summary>Rung một lần theo <paramref name="style"/> (bắn rồi quên, không cần dừng).</summary>
+    public void Vibrate(HapticStyle style)
     {
-#if UNITY_ANDROID && !UNITY_EDITOR
-        Release();
-#endif
+        if (log) GameLog.Info($"[Audio] Haptic {style}");
+        HapticPatterns.PlayPreset(ToPreset(style));
     }
 
-    #endregion
-
-    #region Vibrate
-
-    /// <summary>Rung một lần trong <paramref name="milliseconds"/> mili giây; 0 hoặc âm thì bỏ qua.</summary>
-    public void Vibrate(int milliseconds)
+    // Enum của game không phụ thuộc thư viện; đổi sang preset của Nice Vibrations ở đúng một chỗ này.
+    private static HapticPatterns.PresetType ToPreset(HapticStyle style)
     {
-        if (milliseconds <= 0) return;
-        if (log) Debug.Log($"[Audio] Haptic {milliseconds}ms");
-#if UNITY_ANDROID && !UNITY_EDITOR
-        VibrateAndroid(milliseconds);
-#elif UNITY_IOS && !UNITY_EDITOR
-        if (milliseconds >= IosMinMilliseconds) Handheld.Vibrate();
-#endif
-    }
-
-    #endregion
-
-#if UNITY_ANDROID && !UNITY_EDITOR
-    #region Android
-
-    // Mỗi lần rung tạo một VibrationEffect (object Java): rung cách nhau tối thiểu 0.1 giây nên không đáng kể.
-    private void VibrateAndroid(int milliseconds)
-    {
-        if (vibrator == null)
+        switch (style)
         {
-            Handheld.Vibrate();
-            return;
-        }
-        try
-        {
-            if (vibrationEffect == null)
-            {
-                vibrator.Call("vibrate", (long)milliseconds);
-                return;
-            }
-            using (AndroidJavaObject effect = vibrationEffect.CallStatic<AndroidJavaObject>("createOneShot", (long)milliseconds, DefaultAmplitude))
-                vibrator.Call("vibrate", effect);
-        }
-        catch (Exception exception)
-        {
-            Debug.LogWarning($"[Audio] Vibrate failed: {exception.Message}");
-            Release();
-            Handheld.Vibrate();
+            case HapticStyle.Light: return HapticPatterns.PresetType.LightImpact;
+            case HapticStyle.Medium: return HapticPatterns.PresetType.MediumImpact;
+            case HapticStyle.Heavy: return HapticPatterns.PresetType.HeavyImpact;
+            case HapticStyle.Success: return HapticPatterns.PresetType.Success;
+            case HapticStyle.Error: return HapticPatterns.PresetType.Failure;
+            default: return HapticPatterns.PresetType.None;
         }
     }
-
-    private void Release()
-    {
-        vibrator?.Dispose();
-        vibrator = null;
-        vibrationEffect?.Dispose();
-        vibrationEffect = null;
-    }
-
-    #endregion
-#endif
 }

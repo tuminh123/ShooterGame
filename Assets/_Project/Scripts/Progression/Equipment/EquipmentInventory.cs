@@ -229,7 +229,7 @@ public sealed class EquipmentInventory : IDisposable
         repaired = false;
         if (!definitions.TryGetValue(saved.itemId, out EquipmentDataSO definition))
         {
-            Debug.LogWarning($"Equipment ID '{saved.itemId}' (uid {saved.uid}) không còn trong Equipment Database; món này bị xóa khỏi túi đồ.");
+            GameLog.Warning($"Equipment ID '{saved.itemId}' (uid {saved.uid}) không còn trong Equipment Database; món này bị xóa khỏi túi đồ.");
             return false;
         }
         int level = Mathf.Clamp(saved.level, 1, growth.MaxLevel);
@@ -239,7 +239,7 @@ public sealed class EquipmentInventory : IDisposable
         EquipmentItem item = Build(saved.uid, definition, saved.rarity, level, substats);
         repaired = growth.Repair(item) || level != saved.level;
         if (repaired)
-            Debug.LogWarning($"Equipment uid {saved.uid} ({saved.itemId}) lệch luật hiện tại; level/dòng phụ đã được sửa lại.");
+            GameLog.Warning($"Equipment uid {saved.uid} ({saved.itemId}) lệch luật hiện tại; level/dòng phụ đã được sửa lại.");
         items.Add(item);
         return true;
     }
@@ -287,7 +287,7 @@ public sealed class EquipmentInventory : IDisposable
         foreach (Action listener in Changed.GetInvocationList())
         {
             try { listener(); }
-            catch (Exception exception) { Debug.LogException(exception); }
+            catch (Exception exception) { GameLog.Exception(exception); }
         }
     }
 

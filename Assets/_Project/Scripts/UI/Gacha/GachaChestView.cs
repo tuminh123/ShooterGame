@@ -48,6 +48,7 @@ public sealed class GachaChestView : MonoBehaviour
     private bool isOpen;
     private Sprite currentClosed;
     private Sprite currentOpen;
+    private GachaTier highestTier; // Bậc cao nhất của lượt quay: quyết định độ mạnh của rung lúc bật nắp.
     private Vector2 baseSize; // Kích thước khung rương trong scene, ứng với ảnh rương đóng.
 
     #endregion
@@ -88,6 +89,7 @@ public sealed class GachaChestView : MonoBehaviour
         chest.localRotation = Quaternion.identity;
         glow.color = TierColor(highest);
         glow.gameObject.SetActive(false);
+        highestTier = highest;
 
         group.alpha = 0f;
         chest.localScale = Vector3.zero;
@@ -98,7 +100,9 @@ public sealed class GachaChestView : MonoBehaviour
         for (int i = 0; i < shakes; i++)
         {
             float angle = shakeAngle * (1f + i * 0.5f); // Mạnh dần: hồi hộp trước khi mở.
+            // Mỗi cú lắc kèm một chạm nhẹ trên tay: hồi hộp trước khi bật nắp.
             sequence = sequence.ChainDelay(shakePause)
+                .ChainCallback(this, view => UIAudio.PlayFrom(view, AudioId.HapticLight))
                 .Chain(Tween.ShakeLocalRotation(chest, new Vector3(0f, 0f, angle), shakeDuration, 12f));
         }
         sequence = sequence.ChainCallback(this, view => view.Open());
@@ -112,6 +116,8 @@ public sealed class GachaChestView : MonoBehaviour
         chest.localRotation = Quaternion.identity;
         chest.localScale = Vector3.one;
         isOpen = true;
+        // Ra đồ/tướng Epic trở lên thì rung mạnh để người chơi biết là "trúng lớn" trước khi nhìn phần thưởng.
+        UIAudio.PlayFrom(this, highestTier >= GachaTier.Epic ? AudioId.HapticHeavy : AudioId.HapticMedium);
         chestImage.sprite = currentOpen;
         // Ảnh rương mở thường rộng hơn (có tia sáng quanh rương): phóng khung theo tỉ lệ pixel để thân rương giữ nguyên cỡ.
         if (currentClosed != null && currentOpen != null && currentClosed.rect.width > 0f)

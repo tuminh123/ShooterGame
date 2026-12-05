@@ -130,7 +130,7 @@ public sealed class CharacterScreenController : UIPanelController
         catch (Exception exception)
         {
             // Lỗi cấu hình: báo rõ và không mở màn, thay vì vẽ dở dang.
-            Debug.LogException(exception, this);
+            GameLog.Exception(exception, this);
         }
         return themeValid;
     }
@@ -227,8 +227,9 @@ public sealed class CharacterScreenController : UIPanelController
         {
             if (ownership.TryAssemble(character.CharacterType, out bool saved))
             {
-                if (!saved) Debug.LogWarning($"Assembling {character.CharacterType} was applied but not saved yet; it will be retried.", this);
+                if (!saved) GameLog.Warning($"Assembling {character.CharacterType} was applied but not saved yet; it will be retried.", this);
                 if (notice != null) notice.Show(string.Format(CultureInfo.InvariantCulture, assembledFormat, character.DisplayName));
+                UIAudio.PlayFrom(this, AudioId.HapticSuccess);
             }
             return; // Vẽ lại qua ownership.Changed.
         }
@@ -299,7 +300,7 @@ public sealed class CharacterScreenController : UIPanelController
         // Chỉ chọn được nhân vật đã sở hữu (nút đã ẩn với nhân vật chưa có; kiểm tra lại cho chắc).
         if (!ownership.GetStatus(character.CharacterType).Owned) return;
         if (!selection.SelectCharacter(character.CharacterType))
-            Debug.LogWarning($"Could not save character selection {character.CharacterType}; it will be retried.", this);
+            GameLog.Warning($"Could not save character selection {character.CharacterType}; it will be retried.", this);
         // Vẽ lại qua SelectionChanged.
     }
 
@@ -319,10 +320,17 @@ public sealed class CharacterScreenController : UIPanelController
         int before = quote.Current;
         bool upgraded = upgrades.TryUpgrade(character.CharacterType, kind, out bool saved);
         if (upgraded && !saved)
-            Debug.LogWarning($"Upgrade of {character.CharacterType} was applied but not saved yet; it will be retried.", this);
+            GameLog.Warning($"Upgrade of {character.CharacterType} was applied but not saved yet; it will be retried.", this);
         // Vẽ lại qua Upgraded (đã chạy xong bên trong TryUpgrade).
         int after = upgrades.GetQuote(character.CharacterType, kind).Current;
-        if (!upgraded || after <= before) return;
+        if (!upgraded) return;
+        // Bấm nạp điểm: chạm nhẹ mỗi lần; cấp/sao thật sự tăng: rung thành công kèm ăn mừng.
+        if (after <= before)
+        {
+            UIAudio.PlayFrom(this, AudioId.HapticLight);
+            return;
+        }
+        UIAudio.PlayFrom(this, AudioId.HapticSuccess);
         detail.Celebrate();
         // Sao mới mở perk cùng số: dòng perk đó nảy lên để người chơi thấy vừa nhận gì.
         if (kind == CharacterUpgradeKind.Star) detail.PlayPerkUnlocked(after);
@@ -574,13 +582,13 @@ public sealed class CharacterScreenController : UIPanelController
         if (notice == null) return;
         if (quote.HasShardCost)
         {
-            notice.Show(string.Format(CultureInfo.InvariantCulture, notEnoughShardsFormat, character.DisplayName));
+            notice.ShowError(string.Format(CultureInfo.InvariantCulture, notEnoughShardsFormat, character.DisplayName));
             return;
         }
         foreach (CurrencyCost cost in quote.Costs)
         {
             if (wallet.GetBalance(cost.Currency) >= cost.Amount) continue;
-            notice.Show(string.Format(CultureInfo.InvariantCulture, notEnoughFormat, theme.GetCurrencyName(cost.Currency)));
+            notice.ShowError(string.Format(CultureInfo.InvariantCulture, notEnoughFormat, theme.GetCurrencyName(cost.Currency)));
             return;
         }
     }

@@ -117,7 +117,7 @@ public sealed class SaveStorage
         catch (Exception exception)
         {
             LastError = exception;
-            Debug.LogError($"Save reset failed: {exception.Message}");
+            GameLog.Error($"Save reset failed: {exception.Message}");
             return false;
         }
         pending.Clear();
@@ -131,7 +131,7 @@ public sealed class SaveStorage
     {
         IsLoaded = false;
         LastError = exception;
-        Debug.LogError($"Save load failed; writing is blocked: {exception.Message}");
+        GameLog.Error($"Save load failed; writing is blocked: {exception.Message}");
     }
 
     /// <summary>Bỏ hàng chờ khi scene kết thúc (sau lần thử ghi cuối của SaveManager).</summary>
@@ -161,7 +161,7 @@ public sealed class SaveStorage
         catch (Exception exception)
         {
             LastError = exception;
-            Debug.LogError($"Save write failed: {exception.Message}");
+            GameLog.Error($"Save write failed: {exception.Message}");
             return false;
         }
     }

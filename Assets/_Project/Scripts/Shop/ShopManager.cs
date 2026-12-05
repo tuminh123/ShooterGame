@@ -106,7 +106,7 @@ public sealed class ShopManager : DomainManager, IShop, IInitializable, IDisposa
         foreach (ShopPackRuntime pack in packs)
         {
             try { rewards.ValidateRewards(pack.Data.Rewards); }
-            catch (Exception exception) { Debug.LogException(exception, pack.Data); }
+            catch (Exception exception) { GameLog.Exception(exception, pack.Data); }
         }
     }
 
@@ -183,7 +183,7 @@ public sealed class ShopManager : DomainManager, IShop, IInitializable, IDisposa
             if (disposed)
             {
                 // Đóng scene trong lúc chờ store: không còn chỗ ghi; store sẽ báo lại giao dịch chưa hoàn tất ở lần mở sau (khi có IAP thật).
-                Debug.LogError("Shop closed while a payment was pending: " + pack.Data.Id);
+                GameLog.Error("Shop closed while a payment was pending: " + pack.Data.Id);
                 return new ShopPurchaseResult(PurchaseBlock.PaymentFailed);
             }
             RewardResult result = Grant(pack, out bool saved);
@@ -240,7 +240,7 @@ public sealed class ShopManager : DomainManager, IShop, IInitializable, IDisposa
         foreach (Action listener in Changed.GetInvocationList())
         {
             try { listener(); }
-            catch (Exception exception) { Debug.LogException(exception); }
+            catch (Exception exception) { GameLog.Exception(exception); }
         }
     }
 

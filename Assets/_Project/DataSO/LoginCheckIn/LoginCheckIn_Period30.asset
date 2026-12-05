@@ -22,215 +22,215 @@ MonoBehaviour:
   eventEnd: 
   days:
   - reward:
-      rid: 8867964291102277692
+      rid: 3656301800202698759
   - reward:
-      rid: 8867964291102277693
+      rid: 3656301800202698760
   - reward:
-      rid: 8867964291102277694
+      rid: 3656301800202698761
   - reward:
-      rid: 8867964291102277695
+      rid: 3656301800202698762
   - reward:
-      rid: 8867964291102277696
+      rid: 3656301800202698763
   - reward:
-      rid: 8867964291102277697
+      rid: 3656301800202698764
   - reward:
-      rid: 8867964291102277698
+      rid: 3656301800202698765
   - reward:
-      rid: 8867964291102277699
+      rid: 3656301800202698766
   - reward:
-      rid: 8867964291102277700
+      rid: 3656301800202698767
   - reward:
-      rid: 8867964291102277701
+      rid: 3656301800202698768
   - reward:
-      rid: 8867964291102277702
+      rid: 3656301800202698769
   - reward:
-      rid: 8867964291102277703
+      rid: 3656301800202698770
   - reward:
-      rid: 8867964291102277704
+      rid: 3656301800202698771
   - reward:
-      rid: 8867964291102277705
+      rid: 3656301800202698772
   - reward:
-      rid: 8867964291102277706
+      rid: 3656301800202698773
   - reward:
-      rid: 8867964291102277707
+      rid: 3656301800202698774
   - reward:
-      rid: 8867964291102277708
+      rid: 3656301800202698775
   - reward:
-      rid: 8867964291102277709
+      rid: 3656301800202698776
   - reward:
-      rid: 8867964291102277710
+      rid: 3656301800202698777
   - reward:
-      rid: 8867964291102277711
+      rid: 3656301800202698778
   - reward:
-      rid: 8867964291102277712
+      rid: 3656301800202698779
   - reward:
-      rid: 8867964291102277713
+      rid: 3656301800202698780
   - reward:
-      rid: 8867964291102277714
+      rid: 3656301800202698781
   - reward:
-      rid: 8867964291102277715
+      rid: 3656301800202698782
   - reward:
-      rid: 8867964291102277716
+      rid: 3656301800202698783
   - reward:
-      rid: 8867964291102277717
+      rid: 3656301800202698784
   - reward:
-      rid: 8867964291102277718
+      rid: 3656301800202698785
   - reward:
-      rid: 8867964291102277719
+      rid: 3656301800202698786
   - reward:
-      rid: 8867964291102277720
+      rid: 3656301800202698787
   - reward:
-      rid: 8867964291102277721
+      rid: 3656301800202698788
   references:
     version: 2
     RefIds:
-    - rid: 8867964291102277692
+    - rid: 3656301800202698759
+      type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
+      data:
+        currency: 0
+        amount: 250
+    - rid: 3656301800202698760
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 0
         amount: 300
-    - rid: 8867964291102277693
+    - rid: 3656301800202698761
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 0
         amount: 350
-    - rid: 8867964291102277694
+    - rid: 3656301800202698762
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 0
         amount: 400
-    - rid: 8867964291102277695
-      type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
-      data:
-        currency: 0
-        amount: 450
-    - rid: 8867964291102277696
+    - rid: 3656301800202698763
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 1
-        amount: 20
-    - rid: 8867964291102277697
+        amount: 50
+    - rid: 3656301800202698764
+      type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
+      data:
+        currency: 0
+        amount: 500
+    - rid: 3656301800202698765
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 0
         amount: 550
-    - rid: 8867964291102277698
+    - rid: 3656301800202698766
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 0
         amount: 600
-    - rid: 8867964291102277699
+    - rid: 3656301800202698767
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 0
         amount: 650
-    - rid: 8867964291102277700
+    - rid: 3656301800202698768
+      type: {class: CharacterShardReward, ns: , asm: Assembly-CSharp}
+      data:
+        character: {fileID: 11400000, guid: ca886f36dbb84134dacf4c6c50fc6ca3, type: 2}
+        amount: 10
+    - rid: 3656301800202698769
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 0
-        amount: 700
-    - rid: 8867964291102277701
-      type: {class: CharacterShardReward, ns: , asm: Assembly-CSharp}
-      data:
-        character: {fileID: 11400000, guid: 6d84f6801f502d4d8d8a975dc790c604, type: 2}
-        amount: 5
-    - rid: 8867964291102277702
+        amount: 750
+    - rid: 3656301800202698770
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 0
         amount: 800
-    - rid: 8867964291102277703
+    - rid: 3656301800202698771
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 0
         amount: 850
-    - rid: 8867964291102277704
+    - rid: 3656301800202698772
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 0
         amount: 900
-    - rid: 8867964291102277705
-      type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
-      data:
-        currency: 0
-        amount: 950
-    - rid: 8867964291102277706
+    - rid: 3656301800202698773
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 1
-        amount: 20
-    - rid: 8867964291102277707
+        amount: 80
+    - rid: 3656301800202698774
+      type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
+      data:
+        currency: 0
+        amount: 1000
+    - rid: 3656301800202698775
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 0
         amount: 1050
-    - rid: 8867964291102277708
+    - rid: 3656301800202698776
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 0
         amount: 1100
-    - rid: 8867964291102277709
+    - rid: 3656301800202698777
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 0
         amount: 1150
-    - rid: 8867964291102277710
+    - rid: 3656301800202698778
+      type: {class: CharacterShardReward, ns: , asm: Assembly-CSharp}
+      data:
+        character: {fileID: 11400000, guid: bec2a65d8918bf84fb2fb16fa84be217, type: 2}
+        amount: 15
+    - rid: 3656301800202698779
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 0
-        amount: 1200
-    - rid: 8867964291102277711
-      type: {class: CharacterShardReward, ns: , asm: Assembly-CSharp}
-      data:
-        character: {fileID: 11400000, guid: 6d84f6801f502d4d8d8a975dc790c604, type: 2}
-        amount: 10
-    - rid: 8867964291102277712
+        amount: 1250
+    - rid: 3656301800202698780
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 0
         amount: 1300
-    - rid: 8867964291102277713
+    - rid: 3656301800202698781
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 0
         amount: 1350
-    - rid: 8867964291102277714
+    - rid: 3656301800202698782
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 0
         amount: 1400
-    - rid: 8867964291102277715
-      type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
-      data:
-        currency: 0
-        amount: 1450
-    - rid: 8867964291102277716
+    - rid: 3656301800202698783
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 1
-        amount: 20
-    - rid: 8867964291102277717
+        amount: 120
+    - rid: 3656301800202698784
+      type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
+      data:
+        currency: 0
+        amount: 1500
+    - rid: 3656301800202698785
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 0
         amount: 1550
-    - rid: 8867964291102277718
+    - rid: 3656301800202698786
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 0
         amount: 1600
-    - rid: 8867964291102277719
+    - rid: 3656301800202698787
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 0
         amount: 1650
-    - rid: 8867964291102277720
-      type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
-      data:
-        currency: 0
-        amount: 1700
-    - rid: 8867964291102277721
+    - rid: 3656301800202698788
       type: {class: CharacterShardReward, ns: , asm: Assembly-CSharp}
       data:
-        character: {fileID: 11400000, guid: 6d84f6801f502d4d8d8a975dc790c604, type: 2}
-        amount: 15
+        character: {fileID: 11400000, guid: 6d5cbbddd68c3064e84f463f18df839b, type: 2}
+        amount: 20

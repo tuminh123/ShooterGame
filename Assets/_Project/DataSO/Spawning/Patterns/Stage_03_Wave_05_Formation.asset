@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3dbfdea545fe85e458e6212041bfb5e8, type: 3}
+  m_Name: Stage_03_Wave_05_Formation
+  m_EditorClassIdentifier: 
+  type: 0
+  delay: 89.7
+  enemies:
+  - {fileID: 11400000, guid: 7f182a73cd61c4f4983d2eac3213a411, type: 2}
+  enemyLevel: 9
+  knockbackDistance: 0.35
+  knockbackDuration: 0.2
+  formation: {fileID: 11400000, guid: a756b73bb23f03d42b04b8dca81da575, type: 2}
+  path: {fileID: 11400000, guid: f54e1cd1d67b057478b268fb7114dbbc, type: 2}
+  speed: 2.668
+  passes: 1
+  spawnInterval: 0.3
+  areaShrinkMode: 0
+  shrinkDuration: 5
+  shrinkBurstDuration: 1
+  shrinkPauseDuration: 1

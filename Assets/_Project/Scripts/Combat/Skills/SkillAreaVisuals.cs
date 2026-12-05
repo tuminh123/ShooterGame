@@ -46,7 +46,7 @@ public sealed class SkillAreaVisuals
             {
                 if (visual == null) continue;
                 try { visual.LateTick(); }
-                catch (Exception exception) { Debug.LogException(exception, visual); }
+                catch (Exception exception) { GameLog.Exception(exception, visual); }
             }
         }
         finally { snapshot.Clear(); }

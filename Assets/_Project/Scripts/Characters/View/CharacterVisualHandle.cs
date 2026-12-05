@@ -196,7 +196,7 @@ public sealed class CharacterVisualHandle : MonoBehaviour
             if (terminalPlaying)
             {
                 terminalFinished = true;
-                Debug.LogWarning($"Missing Animator state for {currentState} on {name}: {hash}.", this);
+                GameLog.Warning($"Missing Animator state for {currentState} on {name}: {hash}.", this);
                 return;
             }
             actionPlaying = false;

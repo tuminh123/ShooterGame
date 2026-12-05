@@ -145,7 +145,7 @@ public sealed class ZoneSystem : IDisposable
                 if (index >= active.Count) continue; // Callback có thể đã gỡ vùng.
                 Zone zone = active[index];
                 try { Advance(zone, deltaTime); }
-                catch (Exception exception) { Debug.LogException(exception); }
+                catch (Exception exception) { GameLog.Exception(exception); }
                 int current = active.IndexOf(zone);
                 if (current >= 0 && (zone.Remaining <= 0f || (zone.Settings.TrapCharges > 0 && zone.Charges <= 0)))
                     End(current, runExpire: zone.Remaining <= 0f);

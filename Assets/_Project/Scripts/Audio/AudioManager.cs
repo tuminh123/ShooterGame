@@ -107,7 +107,6 @@ public sealed class AudioManager : DomainManager, IAudio, IAudioSettings, IIniti
         if (disposed) return;
         disposed = true;
         AudioListener.pause = false;
-        haptics?.Dispose();
         if (root != null) Object.Destroy(root);
     }
 
@@ -191,7 +190,7 @@ public sealed class AudioManager : DomainManager, IAudio, IAudioSettings, IIniti
         AudioClip clip = PickClip(entry);
         if (clip == null)
         {
-            if (settings.LogPlaceholders) Debug.Log($"[Audio] Sound {entry.Id} (no clip)");
+            if (settings.LogPlaceholders) GameLog.Info($"[Audio] Sound {entry.Id} (no clip)");
             return;
         }
         int voice = FindFreeVoice();
@@ -285,7 +284,7 @@ public sealed class AudioManager : DomainManager, IAudio, IAudioSettings, IIniti
         AudioClip clip = entry.Clips.Count > 0 ? entry.Clips[0] : null;
         if (clip == null)
         {
-            if (settings.LogPlaceholders) Debug.Log($"[Audio] Music {id} (no clip)");
+            if (settings.LogPlaceholders) GameLog.Info($"[Audio] Music {id} (no clip)");
             return;
         }
         musicSource.clip = clip;
@@ -302,7 +301,7 @@ public sealed class AudioManager : DomainManager, IAudio, IAudioSettings, IIniti
     private void Vibrate(AudioDatabaseSO.Entry entry)
     {
         if (!PassInterval(entry.Id, Mathf.Max(entry.MinInterval, HapticMinInterval))) return;
-        haptics.Vibrate(entry.HapticMilliseconds);
+        haptics.Vibrate(entry.HapticStyle);
     }
 
     #endregion

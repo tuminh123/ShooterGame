@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afb73b7d5cb440e889a827b0654330a9, type: 3}
+  m_Name: Stage_03_Waves
+  m_EditorClassIdentifier: 
+  advanceCondition: 0
+  waves:
+  - delayAfterSpawn: 10
+    spawnCount: 65
+    spawnMode: 0
+    spawnInterval: 0.4
+    enemies:
+    - {fileID: 11400000, guid: d230a4259dbabe643b7413d851a67f79, type: 2}
+    - {fileID: 11400000, guid: 975641ae08f51ce4a87d3b6939671865, type: 2}
+  - delayAfterSpawn: 10
+    spawnCount: 21
+    spawnMode: 0
+    spawnInterval: 0.38
+    enemies:
+    - {fileID: 11400000, guid: d230a4259dbabe643b7413d851a67f79, type: 2}
+    - {fileID: 11400000, guid: 975641ae08f51ce4a87d3b6939671865, type: 2}
+  - delayAfterSpawn: 10
+    spawnCount: 23
+    spawnMode: 1
+    spawnInterval: 0.35999998
+    enemies:
+    - {fileID: 11400000, guid: d230a4259dbabe643b7413d851a67f79, type: 2}
+    - {fileID: 11400000, guid: 975641ae08f51ce4a87d3b6939671865, type: 2}
+  - delayAfterSpawn: 10
+    spawnCount: 26
+    spawnMode: 0
+    spawnInterval: 0.34
+    enemies:
+    - {fileID: 11400000, guid: d230a4259dbabe643b7413d851a67f79, type: 2}
+    - {fileID: 11400000, guid: 975641ae08f51ce4a87d3b6939671865, type: 2}
+    - {fileID: 11400000, guid: 7f182a73cd61c4f4983d2eac3213a411, type: 2}
+  - delayAfterSpawn: 10
+    spawnCount: 29
+    spawnMode: 0
+    spawnInterval: 0.32000002
+    enemies:
+    - {fileID: 11400000, guid: d230a4259dbabe643b7413d851a67f79, type: 2}
+    - {fileID: 11400000, guid: 975641ae08f51ce4a87d3b6939671865, type: 2}
+    - {fileID: 11400000, guid: 7f182a73cd61c4f4983d2eac3213a411, type: 2}
+  - delayAfterSpawn: 10
+    spawnCount: 31
+    spawnMode: 1
+    spawnInterval: 0.3
+    enemies:
+    - {fileID: 11400000, guid: d230a4259dbabe643b7413d851a67f79, type: 2}
+    - {fileID: 11400000, guid: 975641ae08f51ce4a87d3b6939671865, type: 2}
+    - {fileID: 11400000, guid: 7f182a73cd61c4f4983d2eac3213a411, type: 2}
+  - delayAfterSpawn: 10
+    spawnCount: 34
+    spawnMode: 0
+    spawnInterval: 0.28
+    enemies:
+    - {fileID: 11400000, guid: d230a4259dbabe643b7413d851a67f79, type: 2}
+    - {fileID: 11400000, guid: 975641ae08f51ce4a87d3b6939671865, type: 2}
+    - {fileID: 11400000, guid: 7f182a73cd61c4f4983d2eac3213a411, type: 2}
+  - delayAfterSpawn: 10
+    spawnCount: 36
+    spawnMode: 0
+    spawnInterval: 0.26
+    enemies:
+    - {fileID: 11400000, guid: d230a4259dbabe643b7413d851a67f79, type: 2}
+    - {fileID: 11400000, guid: 975641ae08f51ce4a87d3b6939671865, type: 2}
+    - {fileID: 11400000, guid: 7f182a73cd61c4f4983d2eac3213a411, type: 2}
+    - {fileID: 11400000, guid: 0711f1cec0fee574c8da2625ecd6d858, type: 2}
+  - delayAfterSpawn: 10
+    spawnCount: 39
+    spawnMode: 1
+    spawnInterval: 0.24000001
+    enemies:
+    - {fileID: 11400000, guid: d230a4259dbabe643b7413d851a67f79, type: 2}
+    - {fileID: 11400000, guid: 975641ae08f51ce4a87d3b6939671865, type: 2}
+    - {fileID: 11400000, guid: 7f182a73cd61c4f4983d2eac3213a411, type: 2}
+    - {fileID: 11400000, guid: 0711f1cec0fee574c8da2625ecd6d858, type: 2}
+  - delayAfterSpawn: 10
+    spawnCount: 42
+    spawnMode: 0
+    spawnInterval: 0.22000001
+    enemies:
+    - {fileID: 11400000, guid: d230a4259dbabe643b7413d851a67f79, type: 2}
+    - {fileID: 11400000, guid: 975641ae08f51ce4a87d3b6939671865, type: 2}
+    - {fileID: 11400000, guid: 7f182a73cd61c4f4983d2eac3213a411, type: 2}
+    - {fileID: 11400000, guid: 0711f1cec0fee574c8da2625ecd6d858, type: 2}
+  - delayAfterSpawn: 10
+    spawnCount: 44
+    spawnMode: 0
+    spawnInterval: 0.2
+    enemies:
+    - {fileID: 11400000, guid: d230a4259dbabe643b7413d851a67f79, type: 2}
+    - {fileID: 11400000, guid: 975641ae08f51ce4a87d3b6939671865, type: 2}
+    - {fileID: 11400000, guid: 7f182a73cd61c4f4983d2eac3213a411, type: 2}
+    - {fileID: 11400000, guid: 0711f1cec0fee574c8da2625ecd6d858, type: 2}

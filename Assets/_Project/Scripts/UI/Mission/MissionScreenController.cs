@@ -158,7 +158,7 @@ public sealed class MissionScreenController : UIPanelController
             theme.Validate();
             themeValid = true;
         }
-        catch (Exception exception) { Debug.LogException(exception, this); }
+        catch (Exception exception) { GameLog.Exception(exception, this); }
         return themeValid;
     }
 
@@ -199,7 +199,7 @@ public sealed class MissionScreenController : UIPanelController
             Redraw();
             return;
         }
-        if (!saved) Debug.LogWarning("Mission reward was granted but not saved yet; it will be retried.", this);
+        if (!saved) GameLog.Warning("Mission reward was granted but not saved yet; it will be retried.", this);
         rewardReveal.Show(Slots.Result(result), BalanceBefore(result, CurrencyType.Gold), BalanceBefore(result, CurrencyType.Diamond),
             () => OnRevealClosed(missionId));
     }

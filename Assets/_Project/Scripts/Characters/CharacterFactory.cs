@@ -142,7 +142,7 @@ public sealed class CharacterFactory : IDisposable, ICharacterSpawn, ICharacterD
         foreach (CharacterView character in remaining)
         {
             try { Despawn(character); }
-            catch (Exception exception) { Debug.LogException(exception); }
+            catch (Exception exception) { GameLog.Exception(exception); }
         }
     }
 

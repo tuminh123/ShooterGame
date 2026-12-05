@@ -29,31 +29,37 @@ MonoBehaviour:
     detail: 1
     subject: 0
     target: 1000
+  - id: boss
+    description: Defeat 5 bosses
+    activity: 0
+    detail: 3
+    subject: 0
+    target: 5
   rewards:
-  - rid: 8867964267498569751
-  - rid: 8867964267498569752
-  - rid: 8867964267498569754
+  - rid: 3656301800202698803
+  - rid: 3656301800202698804
+  - rid: 3656301800202698806
   references:
     version: 2
     RefIds:
-    - rid: 8867964267498569751
+    - rid: 3656301800202698803
       type: {class: CharacterReward, ns: , asm: Assembly-CSharp}
       data:
-        character: {fileID: 11400000, guid: 6d84f6801f502d4d8d8a975dc790c604, type: 2}
-    - rid: 8867964267498569752
+        character: {fileID: 11400000, guid: 1cf400578a1f1fd47944573295b0406f, type: 2}
+    - rid: 3656301800202698804
       type: {class: EquipmentReward, ns: , asm: Assembly-CSharp}
       data:
         item: {fileID: 11400000, guid: 9aa1780fc4d227a4197d2381118ff6c5, type: 2}
-        rarity: 4
+        rarity: 3
         level: 1
         quantity: 1
         substats:
-          rid: 8867964267498569753
-    - rid: 8867964267498569753
+          rid: 3656301800202698805
+    - rid: 3656301800202698805
       type: {class: RolledSubstats, ns: , asm: Assembly-CSharp}
       data: 
-    - rid: 8867964267498569754
+    - rid: 3656301800202698806
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 1
-        amount: 100
+        amount: 200

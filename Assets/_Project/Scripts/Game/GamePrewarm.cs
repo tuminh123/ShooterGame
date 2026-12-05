@@ -81,7 +81,7 @@ public sealed class GamePrewarm
         IsReady = true; // Chỉ mở trạng thái sẵn sàng sau khi toàn bộ kế hoạch thành công.
         Progress = 1f;
         ProgressChanged?.Invoke(Progress);
-        Debug.Log($"[PoolPrewarm] Ready: {PreparedObjectCount} objects, " +
+        GameLog.Info($"[PoolPrewarm] Ready: {PreparedObjectCount} objects, " +
             $"{characterRuntimes.AvailableRuntimes} character runtimes; player can spawn.");
     }
 

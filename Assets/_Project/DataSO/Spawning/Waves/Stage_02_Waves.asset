@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afb73b7d5cb440e889a827b0654330a9, type: 3}
+  m_Name: Stage_02_Waves
+  m_EditorClassIdentifier: 
+  advanceCondition: 0
+  waves:
+  - delayAfterSpawn: 10
+    spawnCount: 58
+    spawnMode: 0
+    spawnInterval: 0.45
+    enemies:
+    - {fileID: 11400000, guid: 0873a562e0a2c48429ceb7b8e21cdc84, type: 2}
+    - {fileID: 11400000, guid: e4cd594d0063a2e4589c07062e10f961, type: 2}
+  - delayAfterSpawn: 10
+    spawnCount: 18
+    spawnMode: 0
+    spawnInterval: 0.42749998
+    enemies:
+    - {fileID: 11400000, guid: 0873a562e0a2c48429ceb7b8e21cdc84, type: 2}
+    - {fileID: 11400000, guid: e4cd594d0063a2e4589c07062e10f961, type: 2}
+  - delayAfterSpawn: 10
+    spawnCount: 21
+    spawnMode: 1
+    spawnInterval: 0.40499997
+    enemies:
+    - {fileID: 11400000, guid: 0873a562e0a2c48429ceb7b8e21cdc84, type: 2}
+    - {fileID: 11400000, guid: e4cd594d0063a2e4589c07062e10f961, type: 2}
+  - delayAfterSpawn: 10
+    spawnCount: 23
+    spawnMode: 0
+    spawnInterval: 0.3825
+    enemies:
+    - {fileID: 11400000, guid: 0873a562e0a2c48429ceb7b8e21cdc84, type: 2}
+    - {fileID: 11400000, guid: e4cd594d0063a2e4589c07062e10f961, type: 2}
+    - {fileID: 11400000, guid: 5a2377b861bc1ae48a7fb472e1041b12, type: 2}
+  - delayAfterSpawn: 10
+    spawnCount: 25
+    spawnMode: 0
+    spawnInterval: 0.35999998
+    enemies:
+    - {fileID: 11400000, guid: 0873a562e0a2c48429ceb7b8e21cdc84, type: 2}
+    - {fileID: 11400000, guid: e4cd594d0063a2e4589c07062e10f961, type: 2}
+    - {fileID: 11400000, guid: 5a2377b861bc1ae48a7fb472e1041b12, type: 2}
+  - delayAfterSpawn: 10
+    spawnCount: 28
+    spawnMode: 1
+    spawnInterval: 0.33749998
+    enemies:
+    - {fileID: 11400000, guid: 0873a562e0a2c48429ceb7b8e21cdc84, type: 2}
+    - {fileID: 11400000, guid: e4cd594d0063a2e4589c07062e10f961, type: 2}
+    - {fileID: 11400000, guid: 5a2377b861bc1ae48a7fb472e1041b12, type: 2}
+  - delayAfterSpawn: 10
+    spawnCount: 30
+    spawnMode: 0
+    spawnInterval: 0.315
+    enemies:
+    - {fileID: 11400000, guid: 0873a562e0a2c48429ceb7b8e21cdc84, type: 2}
+    - {fileID: 11400000, guid: e4cd594d0063a2e4589c07062e10f961, type: 2}
+    - {fileID: 11400000, guid: 5a2377b861bc1ae48a7fb472e1041b12, type: 2}
+  - delayAfterSpawn: 10
+    spawnCount: 32
+    spawnMode: 0
+    spawnInterval: 0.2925
+    enemies:
+    - {fileID: 11400000, guid: 0873a562e0a2c48429ceb7b8e21cdc84, type: 2}
+    - {fileID: 11400000, guid: e4cd594d0063a2e4589c07062e10f961, type: 2}
+    - {fileID: 11400000, guid: 5a2377b861bc1ae48a7fb472e1041b12, type: 2}
+    - {fileID: 11400000, guid: c9bf0351cf40b764c9b01e2f650e0e4a, type: 2}
+  - delayAfterSpawn: 10
+    spawnCount: 34
+    spawnMode: 1
+    spawnInterval: 0.27
+    enemies:
+    - {fileID: 11400000, guid: 0873a562e0a2c48429ceb7b8e21cdc84, type: 2}
+    - {fileID: 11400000, guid: e4cd594d0063a2e4589c07062e10f961, type: 2}
+    - {fileID: 11400000, guid: 5a2377b861bc1ae48a7fb472e1041b12, type: 2}
+    - {fileID: 11400000, guid: c9bf0351cf40b764c9b01e2f650e0e4a, type: 2}
+  - delayAfterSpawn: 10
+    spawnCount: 37
+    spawnMode: 0
+    spawnInterval: 0.2475
+    enemies:
+    - {fileID: 11400000, guid: 0873a562e0a2c48429ceb7b8e21cdc84, type: 2}
+    - {fileID: 11400000, guid: e4cd594d0063a2e4589c07062e10f961, type: 2}
+    - {fileID: 11400000, guid: 5a2377b861bc1ae48a7fb472e1041b12, type: 2}
+    - {fileID: 11400000, guid: c9bf0351cf40b764c9b01e2f650e0e4a, type: 2}
+  - delayAfterSpawn: 10
+    spawnCount: 39
+    spawnMode: 0
+    spawnInterval: 0.225
+    enemies:
+    - {fileID: 11400000, guid: 0873a562e0a2c48429ceb7b8e21cdc84, type: 2}
+    - {fileID: 11400000, guid: e4cd594d0063a2e4589c07062e10f961, type: 2}
+    - {fileID: 11400000, guid: 5a2377b861bc1ae48a7fb472e1041b12, type: 2}
+    - {fileID: 11400000, guid: c9bf0351cf40b764c9b01e2f650e0e4a, type: 2}

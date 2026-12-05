@@ -552,9 +552,25 @@ public enum AudioId
     MusicDefeat = 104,
 
     // ===== Haptic (200–299) =====
-    HapticLight = 200,
-    HapticMedium = 201,
-    HapticHeavy = 202
+    HapticLight = 200,      // Chạm nhẹ: mặc/tháo đồ, đổi màn, trúng đòn nhẹ.
+    HapticMedium = 201,     // Lên cấp trong trận, bấm vào trận.
+    HapticHeavy = 202,      // Boss xuất hiện, Player chết, ra đồ hiếm.
+    HapticSuccess = 203,    // Hai nhịp vui: nâng cấp xong, nhận thưởng, thắng màn.
+    HapticError = 204       // Ba nhịp ngắn: không đủ điều kiện (thiếu tiền/mảnh, màn khóa, hết lượt mua).
+}
+
+/// <summary>
+/// Cảm giác rung của một entry Haptic; HapticDevice đổi sang preset của Nice Vibrations
+/// (Light/Medium/Heavy → impact, Success/Error → rung thông báo của hệ điều hành).
+/// </summary>
+/// <remarks>Asset lưu số: thêm giá trị mới ở cuối, không đổi số đã dùng.</remarks>
+public enum HapticStyle
+{
+    Light = 0,
+    Medium = 1,
+    Heavy = 2,
+    Success = 3,
+    Error = 4
 }
 
 #endregion

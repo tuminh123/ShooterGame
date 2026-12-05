@@ -14,4 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   stages:
   - {fileID: 11400000, guid: e7cba4900f62488089a517b07768a2e5, type: 2}
+  - {fileID: 11400000, guid: 9a7378239741b1548b1137b62cd9e972, type: 2}
+  - {fileID: 11400000, guid: 8fdacc2f92aeeaf448a0d98bc394c9a5, type: 2}
   defaultStage: {fileID: 11400000, guid: e7cba4900f62488089a517b07768a2e5, type: 2}

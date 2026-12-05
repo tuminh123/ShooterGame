@@ -213,7 +213,7 @@ public sealed class ShopScreenController : UIPanelController
             theme.Validate();
             themeValid = true;
         }
-        catch (Exception exception) { Debug.LogException(exception, this); }
+        catch (Exception exception) { GameLog.Exception(exception, this); }
         return themeValid;
     }
 
@@ -251,7 +251,7 @@ public sealed class ShopScreenController : UIPanelController
         catch (Exception exception)
         {
             presenting = false;
-            Debug.LogException(exception, this);
+            GameLog.Exception(exception, this);
             return;
         }
         if (!result.Succeeded)
@@ -261,7 +261,7 @@ public sealed class ShopScreenController : UIPanelController
             Redraw();
             return;
         }
-        if (!result.Saved) Debug.LogWarning("Shop purchase was granted but not saved yet; it will be retried.", this);
+        if (!result.Saved) GameLog.Warning("Shop purchase was granted but not saved yet; it will be retried.", this);
         if (!WantsVisible)
         {
             presenting = false;
@@ -284,15 +284,15 @@ public sealed class ShopScreenController : UIPanelController
         {
             case PurchaseBlock.NotEnoughCurrency:
                 CurrencyType currency = pack.Request.Costs.Count > 0 ? pack.Request.Costs[0].Currency : CurrencyType.Gold;
-                notice.Show(string.Format(CultureInfo.InvariantCulture, notEnoughFormat, theme.StatTheme.GetCurrencyName(currency)));
+                notice.ShowError(string.Format(CultureInfo.InvariantCulture, notEnoughFormat, theme.StatTheme.GetCurrencyName(currency)));
                 break;
             case PurchaseBlock.LimitReached:
-                notice.Show(soldOutNotice);
+                notice.ShowError(soldOutNotice);
                 break;
             case PurchaseBlock.Busy:
                 break;
             default:
-                notice.Show(unavailableNotice);
+                notice.ShowError(unavailableNotice);
                 break;
         }
     }

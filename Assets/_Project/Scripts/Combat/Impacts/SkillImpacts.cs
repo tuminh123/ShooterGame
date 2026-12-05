@@ -109,7 +109,7 @@ public static class SkillImpacts
         for (int index = 0; index < impacts.Count; index++)
         {
             try { impacts[index].Execute(in args); }
-            catch (Exception exception) { Debug.LogException(exception); }
+            catch (Exception exception) { GameLog.Exception(exception); }
         }
     }
 

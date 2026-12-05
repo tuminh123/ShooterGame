@@ -21,6 +21,7 @@ public sealed class StageManager : DomainManager, ITickable, ILateTickable, IDis
     private readonly IPlayerReader players;
     private readonly IWorldMap ground;
     private readonly StageRewards rewards; // Tính và cấp thưởng kết quả đúng một lần mỗi lượt.
+    private readonly IStageProgress progress; // Mốc thắng lần đầu: quyết định màn nào đã mở khóa.
     // Ba system cố định của mọi màn; màn không có data cho system nào thì system đó đứng yên.
     // Thứ tự Tick/Stop: Wave → Formation → Boss, để Boss phản ứng với event Wave ngay trong cùng frame.
     private readonly WaveSpawnSystem waves;
@@ -64,6 +65,7 @@ public sealed class StageManager : DomainManager, ITickable, ILateTickable, IDis
         data = database.DefaultStage;
         this.ground = worldMap ?? throw new ArgumentNullException(nameof(worldMap));
         this.players = playerReader ?? throw new ArgumentNullException(nameof(playerReader));
+        progress = stageProgress ?? throw new ArgumentNullException(nameof(stageProgress));
         rewards = new StageRewards(rewardGrant, stageProgress);
         spawner = new EnemySpawner(spawnSettings, characterSpawn, characterDespawn, playerReader, levelDatabase);
 
@@ -145,6 +147,18 @@ public sealed class StageManager : DomainManager, ITickable, ILateTickable, IDis
         rewards.Reset();
     }
 
+    /// <inheritdoc/>
+    public bool IsUnlocked(StageDataSO stage)
+    {
+        IReadOnlyList<StageDataSO> ordered = Database.Stages;
+        for (int i = 0; i < ordered.Count; i++)
+        {
+            if (ordered[i] != stage) continue;
+            return i == 0 || progress.HasFirstCleared(ordered[i - 1].StageId);
+        }
+        return false;
+    }
+
     /// <summary>Kiểm tra từng asset spawn và tính thử thưởng để phát hiện cấu hình lỗi.</summary>
     public void Validate()
     {
@@ -159,6 +173,9 @@ public sealed class StageManager : DomainManager, ITickable, ILateTickable, IDis
         EnsureNotDisposed();
         StopBattle();
         Validate();
+        // Lưới an toàn: UI đã chặn nút Play của màn khóa, nhưng luật vượt màn thuộc Stage nên kiểm tra lại ở đây.
+        if (!IsUnlocked(data))
+            throw new InvalidOperationException("Stage chưa mở khóa (phải thắng màn trước): " + data.StageId);
         if (!ground.SetMap(data.MapKey))
             throw new InvalidOperationException("Không thể áp dụng map của Stage: " + data.MapKey);
         rewards.Reset();
@@ -233,7 +250,7 @@ public sealed class StageManager : DomainManager, ITickable, ILateTickable, IDis
         try { StopBattle(); }
         catch (Exception cleanup) { exception = new AggregateException(exception, cleanup); }
         if (Failed != null) Failed(exception);
-        else Debug.LogException(exception);
+        else GameLog.Exception(exception);
     }
 
     #endregion

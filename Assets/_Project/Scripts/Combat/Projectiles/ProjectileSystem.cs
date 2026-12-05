@@ -205,7 +205,7 @@ public sealed class ProjectileSystem : IDisposable
             }
             catch (Exception exception)
             {
-                Debug.LogException(exception, registration.Projectile);
+                GameLog.Exception(exception, registration.Projectile);
                 // Callback có thể đã trả vỏ về pool và spawn lại; chỉ thu hồi nếu vẫn đúng lượt bay.
                 if (movementManager.IsRegistered(registration.Handle)) registration.Projectile.Release();
             }
@@ -232,7 +232,7 @@ public sealed class ProjectileSystem : IDisposable
             }
             catch (Exception exception)
             {
-                Debug.LogException(exception, registration.Projectile);
+                GameLog.Exception(exception, registration.Projectile);
                 if (movementManager.IsRegistered(registration.Handle)) registration.Projectile.Release();
             }
         }

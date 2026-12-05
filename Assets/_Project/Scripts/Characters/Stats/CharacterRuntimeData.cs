@@ -265,7 +265,7 @@ public sealed class CharacterRuntimeData : IPoolable
             {
                 if (generation != Generation) break; // Listener vừa trả runtime về pool và spawn lại: dừng thông báo của lượt cũ.
                 try { listener(); }
-                catch (Exception exception) { Debug.LogException(exception); }
+                catch (Exception exception) { GameLog.Exception(exception); }
             }
         }
         finally

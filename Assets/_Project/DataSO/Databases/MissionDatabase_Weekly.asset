@@ -15,8 +15,10 @@ MonoBehaviour:
   id: weekly
   displayName: Weekly
   category: 1
+  clock: 0
   eventStart: 
   eventEnd: 
   missions:
   - {fileID: 11400000, guid: eca6eb9e627f7084e87f83b5c0f02580, type: 2}
+  - {fileID: 11400000, guid: 241e840f89e90f44b95e02672114f2e6, type: 2}
   finalMission: {fileID: 11400000, guid: c9a4fc841bfafb5409c29399e6626971, type: 2}

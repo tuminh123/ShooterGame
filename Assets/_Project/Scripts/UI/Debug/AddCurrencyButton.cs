@@ -53,9 +53,9 @@ public sealed class AddCurrencyButton : MonoBehaviour
         foreach (CurrencyType currency in currencies)
             amounts[currency] = amount;
         bool saved = wallet.AddBatch(amounts);
-        Debug.Log($"[Test] +{amount} {string.Join(", ", currencies)}.", this);
+        GameLog.Info($"[Test] +{amount} {string.Join(", ", currencies)}.", this);
         if (!saved)
-            Debug.LogWarning("[Test] Currency was added but not saved yet; SaveManager will retry.", this);
+            GameLog.Warning("[Test] Currency was added but not saved yet; SaveManager will retry.", this);
     }
 
     #endregion

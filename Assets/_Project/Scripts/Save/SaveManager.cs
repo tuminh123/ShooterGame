@@ -132,7 +132,7 @@ public sealed class SaveManager : DomainManager, ISaveStore, ISaveMaintenance, I
         foreach (Action listener in Saving.GetInvocationList())
         {
             try { listener(); }
-            catch (Exception exception) { Debug.LogException(exception); }
+            catch (Exception exception) { GameLog.Exception(exception); }
         }
     }
 

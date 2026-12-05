@@ -138,7 +138,7 @@ public sealed class SkillChoice : IDisposable
         catch (Exception exception)
         {
             if (revision == version) failedSkills.Add(offer.Definition);
-            Debug.LogException(exception);
+            GameLog.Exception(exception);
             return false;
         }
         finally { choosing = false; }

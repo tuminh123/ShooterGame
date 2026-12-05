@@ -85,7 +85,7 @@ public sealed class StageRewards
     // Lỗi IO: hệ thống save giữ snapshot để ghi lại; không bao giờ trao lần thứ hai.
     private static void WarnIfNotSaved(bool saved)
     {
-        if (!saved) Debug.LogWarning("Stage rewards were granted but not saved yet; they will be retried.");
+        if (!saved) GameLog.Warning("Stage rewards were granted but not saved yet; they will be retried.");
     }
 
     // Chỉ thêm thưởng lần đầu nếu màn chưa từng được thắng.

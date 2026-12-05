@@ -140,7 +140,7 @@ internal sealed class ServerClockSource : IClockSource
                 await request.SendWebRequest().ToUniTask(cancellationToken: token);
                 if (!TryParseDate(request.GetResponseHeader("Date"), out DateTime serverUtc))
                 {
-                    Debug.LogWarning("[Clock] Server response has no valid Date header: " + url);
+                    GameLog.Warning("[Clock] Server response has no valid Date header: " + url);
                     return;
                 }
                 serverUtcAtSync = serverUtc;
@@ -155,7 +155,7 @@ internal sealed class ServerClockSource : IClockSource
         catch (UnityWebRequestException exception)
         {
             // Mất mạng hoặc server lỗi: giữ trạng thái "chưa có giờ", tính năng dùng giờ server tiếp tục ẩn.
-            Debug.LogWarning("[Clock] Could not get server time: " + exception.Message);
+            GameLog.Warning("[Clock] Could not get server time: " + exception.Message);
             return;
         }
         finally

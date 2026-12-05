@@ -44,7 +44,7 @@ public sealed class GameStateMachine
         foreach (Action<GameState, GameState> handler in handlers.GetInvocationList())
         {
             try { ((Action<GameState, GameState>)handler)(previous, next); }
-            catch (Exception exception) { Debug.LogException(exception); }
+            catch (Exception exception) { GameLog.Exception(exception); }
         }
     }
 

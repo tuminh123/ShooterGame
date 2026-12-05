@@ -189,7 +189,9 @@ public sealed class RewardRevealView : MonoBehaviour
     private void PlayRevealSound()
     {
         if (uiAudio == null) uiAudio = GetComponentInParent<UIAudio>(true);
-        if (uiAudio != null) uiAudio.Play(AudioId.RewardClaim);
+        if (uiAudio == null) return;
+        uiAudio.Play(AudioId.RewardClaim);
+        uiAudio.Play(AudioId.HapticSuccess);
     }
 
     #endregion

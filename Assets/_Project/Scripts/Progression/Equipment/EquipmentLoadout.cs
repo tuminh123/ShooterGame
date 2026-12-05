@@ -55,7 +55,7 @@ public sealed class EquipmentLoadout : IDisposable
                 equipped.Add(entry.slot, item);
                 continue;
             }
-            Debug.LogWarning($"Ô trang bị {entry.slot} trỏ tới uid {entry.uid} không còn trong túi hoặc sai loại ô; đã gỡ.");
+            GameLog.Warning($"Ô trang bị {entry.slot} trỏ tới uid {entry.uid} không còn trong túi hoặc sai loại ô; đã gỡ.");
             changed = true;
         }
         if (changed)
@@ -216,7 +216,7 @@ public sealed class EquipmentLoadout : IDisposable
                 foreach (Action listener in EquipmentChanged.GetInvocationList())
                 {
                     try { listener(); }
-                    catch (Exception exception) { Debug.LogException(exception); }
+                    catch (Exception exception) { GameLog.Exception(exception); }
                 }
             }
             return saved;

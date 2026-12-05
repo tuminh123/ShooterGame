@@ -171,7 +171,7 @@ public sealed class SimulationManager :
     {
         if (system == null) return;
         try { system.Dispose(); }
-        catch (Exception exception) { Debug.LogException(exception); }
+        catch (Exception exception) { GameLog.Exception(exception); }
     }
 
     #endregion

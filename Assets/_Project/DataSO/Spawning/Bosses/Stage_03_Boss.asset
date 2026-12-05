@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d48855e187aa388027afe1338af5cbd0, type: 3}
+  m_Name: Stage_03_Boss
+  m_EditorClassIdentifier: 
+  entries:
+  - type: 1
+    character: {fileID: 11400000, guid: e15fdd2374bebe14e8664057bb97bad2, type: 2}
+    enemyLevel: 3
+    eliteStageTime: 0
+    eliteScale: 1.5
+    eliteHealthMultiplier: 2
+  bossAppearanceCondition: 1
+  arenaSize: {x: 5, y: 5}
+  arenaStyle: {fileID: 11400000, guid: f4c6ffee45482b545a1d21cb6b88911f, type: 2}
+  bossMusic: 102

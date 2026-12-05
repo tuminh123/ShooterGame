@@ -29,8 +29,8 @@ public sealed class AudioDatabaseSO : ScriptableObject
         [SerializeField, Min(0f)] private float minInterval;
         [Tooltip("Sound: vẫn kêu khi game pause (âm nút UI). Music luôn kêu khi pause.")]
         [SerializeField] private bool ignorePause;
-        [Tooltip("Haptic: thời gian rung (mili giây).")]
-        [SerializeField, Min(0)] private int hapticMilliseconds;
+        [Tooltip("Haptic: cảm giác rung (Light/Medium/Heavy = va chạm, Success/Error = thông báo). Độ dài do HapticDevice quyết.")]
+        [SerializeField] private HapticStyle hapticStyle;
 
         public AudioId Id => id;
         public AudioCategory Category => category;
@@ -39,10 +39,10 @@ public sealed class AudioDatabaseSO : ScriptableObject
         public bool Loop => loop;
         public float MinInterval => minInterval;
         public bool IgnorePause => ignorePause;
-        public int HapticMilliseconds => hapticMilliseconds;
+        public HapticStyle HapticStyle => hapticStyle;
 
         /// <summary>Tạo entry mặc định (âm lượng 1) cho tool tạo asset.</summary>
-        public Entry(AudioId id, AudioCategory category, float minInterval, bool ignorePause, int hapticMilliseconds)
+        public Entry(AudioId id, AudioCategory category, float minInterval, bool ignorePause, HapticStyle hapticStyle)
         {
             this.id = id;
             this.category = category;
@@ -51,7 +51,7 @@ public sealed class AudioDatabaseSO : ScriptableObject
             loop = false;
             this.minInterval = minInterval;
             this.ignorePause = ignorePause;
-            this.hapticMilliseconds = hapticMilliseconds;
+            this.hapticStyle = hapticStyle;
         }
     }
 

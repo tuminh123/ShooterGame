@@ -211,7 +211,10 @@ public sealed class GameManager : DomainManager, IGameState, IGameFlow, IGamePau
         {
             case GameState.Home: audio.Play(AudioId.MusicHome); break;
             case GameState.Playing: audio.Play(AudioId.MusicBattle); break;
-            case GameState.Won: audio.Play(AudioId.MusicVictory); break;
+            case GameState.Won:
+                audio.Play(AudioId.MusicVictory);
+                audio.Play(AudioId.HapticSuccess); // Thua đã có rung mạnh lúc Player chết (PlayerSystem).
+                break;
             case GameState.Lost: audio.Play(AudioId.MusicDefeat); break;
         }
     }
@@ -433,7 +436,7 @@ public sealed class GameManager : DomainManager, IGameState, IGameFlow, IGamePau
         stageLifecycle.StopBattle();
         HoldFlowPause();
         states.Change(GameState.Faulted);
-        Debug.LogException(exception);
+        GameLog.Exception(exception);
     }
 
     #endregion

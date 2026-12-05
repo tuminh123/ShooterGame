@@ -15,84 +15,97 @@ MonoBehaviour:
   entries:
   - id: 1
     category: 0
-    clips: []
+    clips:
+    - {fileID: 8300000, guid: f95cf9fb503177547bff5cdc5d8ff543, type: 3}
     volume: 1
     loop: 0
     minInterval: 0.05
     ignorePause: 1
-    hapticMilliseconds: 0
+    hapticStyle: 0
   - id: 2
     category: 0
-    clips: []
+    clips:
+    - {fileID: 8300000, guid: f5618dad3a7ac86498dd1e63fe398ca2, type: 3}
     volume: 1
     loop: 0
     minInterval: 0.2
     ignorePause: 1
-    hapticMilliseconds: 0
+    hapticStyle: 0
   - id: 3
     category: 0
-    clips: []
-    volume: 1
+    clips:
+    - {fileID: 8300000, guid: 824069c774385854a9b57a4b1fbaf89c, type: 3}
+    - {fileID: 8300000, guid: ae243e7c947666c4a837616e838f114e, type: 3}
+    - {fileID: 8300000, guid: 70ce5f76a3c23124faf24c3b378a64c4, type: 3}
+    - {fileID: 8300000, guid: 913810676ce1d294ab7ec8f8ef1f0638, type: 3}
+    volume: 0.6
     loop: 0
     minInterval: 0.05
     ignorePause: 0
-    hapticMilliseconds: 0
+    hapticStyle: 0
   - id: 4
     category: 0
-    clips: []
+    clips:
+    - {fileID: 8300000, guid: bc95878bc87613543bc1d8b7c77fb513, type: 3}
     volume: 1
     loop: 0
     minInterval: 0.1
     ignorePause: 1
-    hapticMilliseconds: 0
+    hapticStyle: 0
   - id: 5
     category: 0
-    clips: []
+    clips:
+    - {fileID: 8300000, guid: 08722fae71d31444f82ec0b887c7dfdc, type: 3}
     volume: 1
     loop: 0
     minInterval: 0.2
     ignorePause: 1
-    hapticMilliseconds: 0
+    hapticStyle: 0
   - id: 100
     category: 1
-    clips: []
-    volume: 1
+    clips:
+    - {fileID: 8300000, guid: 85cc0bf7e1a42674abadc67ca7c90b7a, type: 3}
+    volume: 0.5
     loop: 1
     minInterval: 0
     ignorePause: 1
-    hapticMilliseconds: 0
+    hapticStyle: 0
   - id: 101
     category: 1
-    clips: []
-    volume: 1
+    clips:
+    - {fileID: 8300000, guid: 7c5b294ce6dd88b408043ef804a748df, type: 3}
+    volume: 0.5
     loop: 1
     minInterval: 0
     ignorePause: 1
-    hapticMilliseconds: 0
+    hapticStyle: 0
   - id: 102
     category: 1
-    clips: []
-    volume: 1
+    clips:
+    - {fileID: 8300000, guid: a932cee0aaa10504ba9ab24d820c4648, type: 3}
+    volume: 0.5
     loop: 1
     minInterval: 0
     ignorePause: 1
-    hapticMilliseconds: 0
+    hapticStyle: 0
   - id: 103
     category: 1
-    clips: []
+    clips:
+    - {fileID: 8300000, guid: 95e4c4cc5cde71f40b2d8c74c983dbcb, type: 3}
     volume: 1
     loop: 0
     minInterval: 0
     ignorePause: 1
-    hapticMilliseconds: 0
+    hapticStyle: 0
   - id: 104
     category: 1
-    clips: []
+    clips:
+    - {fileID: 8300000, guid: 0a7e3184211a83144a3c807ce22e69fe, type: 3}
     volume: 1
     loop: 0
     minInterval: 0
     ignorePause: 1
-    hapticMilliseconds: 0
+    hapticStyle: 0
   - id: 200
     category: 2
     clips: []
@@ -100,7 +113,7 @@ MonoBehaviour:
     loop: 0
     minInterval: 0
     ignorePause: 1
-    hapticMilliseconds: 20
+    hapticStyle: 0
   - id: 201
     category: 2
     clips: []
@@ -108,7 +121,7 @@ MonoBehaviour:
     loop: 0
     minInterval: 0
     ignorePause: 1
-    hapticMilliseconds: 40
+    hapticStyle: 1
   - id: 202
     category: 2
     clips: []
@@ -116,4 +129,20 @@ MonoBehaviour:
     loop: 0
     minInterval: 0
     ignorePause: 1
-    hapticMilliseconds: 80
+    hapticStyle: 2
+  - id: 203
+    category: 2
+    clips: []
+    volume: 1
+    loop: 0
+    minInterval: 0.2
+    ignorePause: 1
+    hapticStyle: 3
+  - id: 204
+    category: 2
+    clips: []
+    volume: 1
+    loop: 0
+    minInterval: 0.3
+    ignorePause: 1
+    hapticStyle: 4

@@ -41,6 +41,8 @@ MonoBehaviour:
     - LayerLab.ArtMakerUnity
     - LeanCommon
     - LeanPool
+    - Lofelt.NiceVibrations
+    - Lofelt.NiceVibrations.Demo
     - MCPForUnity.Runtime
     - PrimeTween.Debug
     - PrimeTween.Demo

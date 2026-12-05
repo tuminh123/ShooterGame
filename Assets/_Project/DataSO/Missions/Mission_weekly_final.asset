@@ -18,18 +18,18 @@ MonoBehaviour:
   icon: {fileID: 0}
   tasks:
   - id: complete
-    description: Finish quests
+    description: Finish 2 quests
     activity: 4
     detail: 1
     subject: 0
-    target: 1
+    target: 2
   rewards:
-  - rid: 8867964267498569801
+  - rid: 3656301800202698802
   references:
     version: 2
     RefIds:
-    - rid: 8867964267498569801
+    - rid: 3656301800202698802
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 1
-        amount: 500
+        amount: 300

@@ -126,7 +126,7 @@ public sealed class WorldManager : DomainManager, IWorldMap, IInitializable, ITi
     {
         if (!settings.MapDatabase.TryGetMap(key, out Sprite sprite))
         {
-            Debug.LogWarning($"WorldManager: cannot load map '{key}'. Check the map database, key and sprite.");
+            GameLog.Warning($"WorldManager: cannot load map '{key}'. Check the map database, key and sprite.");
             return false;
         }
         CurrentMapKey = key;

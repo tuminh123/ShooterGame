@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a837bf06466747d0a709cbd1d4482291, type: 3}
+  m_Name: Stage_03
+  m_EditorClassIdentifier: 
+  stageId: stage_03
+  displayName: Skull Keep
+  icon: {fileID: 21300000, guid: 0ecf15092b20a457381ddb9d25014b8c, type: 3}
+  mapKey: volcanic
+  spawnData:
+  - {fileID: 11400000, guid: 6ed7c1435d3910c4ba3536675572611f, type: 2}
+  - {fileID: 11400000, guid: 4725b5c6b1a97484aa16eaae29872194, type: 2}
+  - {fileID: 11400000, guid: b7293d6daabf40c4fbb8473e7c8ba724, type: 2}
+  - {fileID: 11400000, guid: c318e85a6a5d6774299a917f3d690b6c, type: 2}
+  - {fileID: 11400000, guid: ad17e40a0b36d8a428ae4516060bbf7f, type: 2}
+  - {fileID: 11400000, guid: 72d973c2ee8465f4ba8d9fe42ac05a3c, type: 2}
+  - {fileID: 11400000, guid: 343753a5b572f624eb56930d20e8a90f, type: 2}
+  - {fileID: 11400000, guid: 0e0b0bacce31f5a4e8b8f267a0c8e3ad, type: 2}
+  - {fileID: 11400000, guid: 6f6a2fe451b47e54098c80eddc443459, type: 2}
+  - {fileID: 11400000, guid: 4d237b86f6e6ec44bbb2bf1823b4a7be, type: 2}
+  - {fileID: 11400000, guid: e2e93a717321b0e49b3a33feed8b8f06, type: 2}
+  - {fileID: 11400000, guid: cd52009deef90e8408cb42e805127412, type: 2}
+  - {fileID: 11400000, guid: 99659ab753bdc524797d8f45bac09c46, type: 2}
+  firstClearStageRewards:
+  - rid: 4100000000000000001
+  - rid: 8867964267498569862
+  - rid: 8867964267498569863
+  - rid: 8867964267498569866
+  victoryRewards:
+  - rid: 4100000000000000002
+  - rid: 8867964267498569865
+  defeatRewards:
+  - rid: 4100000000000000003
+  references:
+    version: 2
+    RefIds:
+    - rid: 4100000000000000001
+      type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
+      data:
+        currency: 0
+        amount: 350
+    - rid: 4100000000000000002
+      type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
+      data:
+        currency: 0
+        amount: 120
+    - rid: 4100000000000000003
+      type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
+      data:
+        currency: 0
+        amount: 20
+    - rid: 8867964267498569862
+      type: {class: CharacterReward, ns: , asm: Assembly-CSharp}
+      data:
+        character: {fileID: 11400000, guid: bec2a65d8918bf84fb2fb16fa84be217, type: 2}
+    - rid: 8867964267498569863
+      type: {class: EquipmentReward, ns: , asm: Assembly-CSharp}
+      data:
+        item: {fileID: 11400000, guid: 787dbde959c164e4fa075496cb5d1a67, type: 2}
+        rarity: 2
+        level: 1
+        quantity: 1
+        substats:
+          rid: 8867964267498569864
+    - rid: 8867964267498569864
+      type: {class: RolledSubstats, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 8867964267498569865
+      type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
+      data:
+        currency: 1
+        amount: 20
+    - rid: 8867964267498569866
+      type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
+      data:
+        currency: 1
+        amount: 120

@@ -223,7 +223,7 @@ public sealed class FrostAuraSkill : Skill
                 target = iterator.Current;
             }
             try { RemoveSlow(target); }
-            catch (Exception exception) { Debug.LogException(exception); }
+            catch (Exception exception) { GameLog.Exception(exception); }
         }
     }
 

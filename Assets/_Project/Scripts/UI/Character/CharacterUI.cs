@@ -82,7 +82,7 @@ public sealed class CharacterUI : MonoBehaviour
         if (!visible) return;
         if (healthBar == null)
         {
-            Debug.LogError("CharacterUI: chưa gán Health Bar của thanh máu nhỏ trong prefab nhân vật.", this);
+            GameLog.Error("CharacterUI: chưa gán Health Bar của thanh máu nhỏ trong prefab nhân vật.", this);
             return;
         }
         healthBar.SetValue(runtime.CurrentHealth, runtime.MaxHealth);

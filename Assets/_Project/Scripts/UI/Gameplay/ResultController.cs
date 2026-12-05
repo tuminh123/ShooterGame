@@ -217,7 +217,7 @@ public sealed class ResultController : UIPanelController
         {
             // Trao lỗi thì vẫn cho nhận phần gốc rồi về Home, không kẹt ở popup.
             try { if (stage.TryDoubleRewards(battle.Gold, out RewardResult bonus)) total.Include(bonus); }
-            catch (Exception exception) { Debug.LogException(exception, this); }
+            catch (Exception exception) { GameLog.Exception(exception, this); }
         }
         List<RewardSlotModel> slots = slotFactory.Result(total);
         if (slots.Count == 0)

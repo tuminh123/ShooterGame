@@ -190,7 +190,7 @@ public sealed class PoolManager : DomainManager, IDisposable, IGameObjectPool, I
         }
         sweepBuffer.Clear();
         if (count > 0)
-            Debug.LogWarning($"[PoolManager] Rời gameplay còn sót {count} object chưa được miền sở hữu thu hồi; đã thu hồi:{names}");
+            GameLog.Warning($"[PoolManager] Rời gameplay còn sót {count} object chưa được miền sở hữu thu hồi; đã thu hồi:{names}");
         return count;
     }
 

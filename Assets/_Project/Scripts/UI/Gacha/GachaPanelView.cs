@@ -132,17 +132,17 @@ public sealed class GachaPanelView : MonoBehaviour
         try { result = gacha.Pull(card.banner, count); }
         catch (Exception exception)
         {
-            Debug.LogException(exception, this);
+            GameLog.Exception(exception, this);
             return;
         }
         if (result.Block != PurchaseBlock.None)
         {
             if (result.Block == PurchaseBlock.NotEnoughCurrency && notice != null)
-                notice.Show(string.Format(CultureInfo.InvariantCulture, notEnoughFormat, theme.StatTheme.GetCurrencyName(card.banner.Currency)));
-            else Debug.LogWarning("Gacha pull blocked: " + result.Block, this);
+                notice.ShowError(string.Format(CultureInfo.InvariantCulture, notEnoughFormat, theme.StatTheme.GetCurrencyName(card.banner.Currency)));
+            else GameLog.Warning("Gacha pull blocked: " + result.Block, this);
             return;
         }
-        if (!result.Saved) Debug.LogWarning("Gacha pull was granted but not saved yet; it will be retried.", this);
+        if (!result.Saved) GameLog.Warning("Gacha pull was granted but not saved yet; it will be retried.", this);
         presenting = true;
         chest.Play(card.banner.ChestClosed, card.banner.ChestOpen, result.HighestTier, () => Reveal(result));
     }

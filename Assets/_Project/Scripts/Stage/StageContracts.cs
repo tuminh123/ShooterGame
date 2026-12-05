@@ -15,6 +15,12 @@ public interface IStageSelection
 
     /// <summary>Chọn màn theo ID ổn định; chỉ gọi khi không có lượt nào đang chạy.</summary>
     void SelectStage(string stageId);
+
+    /// <summary>
+    /// Màn đã mở để chơi chưa: màn đầu danh sách luôn mở, màn sau mở khi màn ngay trước đã thắng lần đầu.
+    /// Màn không thuộc Stage Database thì coi như khóa.
+    /// </summary>
+    bool IsUnlocked(StageDataSO stage);
 }
 
 #endregion

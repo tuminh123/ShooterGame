@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a837bf06466747d0a709cbd1d4482291, type: 3}
+  m_Name: Stage_02
+  m_EditorClassIdentifier: 
+  stageId: stage_02
+  displayName: Scorched Canyon
+  icon: {fileID: 21300000, guid: 1d5e2b2e4258e45529a11bf275c8cbc0, type: 3}
+  mapKey: desert
+  spawnData:
+  - {fileID: 11400000, guid: fab7c04416fd9514799f05880168e89c, type: 2}
+  - {fileID: 11400000, guid: ea0f96faf64bfce49a668e8a620d26e1, type: 2}
+  - {fileID: 11400000, guid: 11a7845500e91c541a22ba0ee966ef47, type: 2}
+  - {fileID: 11400000, guid: c2059501413474547ad566fbcffa0fee, type: 2}
+  - {fileID: 11400000, guid: 06e4bd01f62fdd54dadb374ed05c8747, type: 2}
+  - {fileID: 11400000, guid: 3e39a3dfe3a73a642af041337f93aa65, type: 2}
+  - {fileID: 11400000, guid: 7f7e8511f4c4492489bd6648aedea541, type: 2}
+  - {fileID: 11400000, guid: dbc7110f473b83d4bb315121dd9b5e6b, type: 2}
+  - {fileID: 11400000, guid: 2b3b2ac4227f37243ac22670dc3aacca, type: 2}
+  - {fileID: 11400000, guid: 8a85b37bef29a9a478833e46a86023ee, type: 2}
+  - {fileID: 11400000, guid: 401cbbc35630ac5448e4f9c9564885a9, type: 2}
+  - {fileID: 11400000, guid: 508982174c33990489b9376b4126b41b, type: 2}
+  - {fileID: 11400000, guid: b7ea28317395e264dab553974b9a17fe, type: 2}
+  firstClearStageRewards:
+  - rid: 4100000000000000001
+  - rid: 8867964267498569862
+  - rid: 8867964267498569863
+  - rid: 8867964267498569866
+  victoryRewards:
+  - rid: 4100000000000000002
+  - rid: 8867964267498569865
+  defeatRewards:
+  - rid: 4100000000000000003
+  references:
+    version: 2
+    RefIds:
+    - rid: 4100000000000000001
+      type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
+      data:
+        currency: 0
+        amount: 200
+    - rid: 4100000000000000002
+      type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
+      data:
+        currency: 0
+        amount: 80
+    - rid: 4100000000000000003
+      type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
+      data:
+        currency: 0
+        amount: 15
+    - rid: 8867964267498569862
+      type: {class: CharacterReward, ns: , asm: Assembly-CSharp}
+      data:
+        character: {fileID: 11400000, guid: 72332c468ccd81e4e863cccfb7f81544, type: 2}
+    - rid: 8867964267498569863
+      type: {class: EquipmentReward, ns: , asm: Assembly-CSharp}
+      data:
+        item: {fileID: 11400000, guid: abf8f1e89edcb6d4f88825356a4a9e5f, type: 2}
+        rarity: 1
+        level: 1
+        quantity: 1
+        substats:
+          rid: 8867964267498569864
+    - rid: 8867964267498569864
+      type: {class: RolledSubstats, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 8867964267498569865
+      type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
+      data:
+        currency: 1
+        amount: 15
+    - rid: 8867964267498569866
+      type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
+      data:
+        currency: 1
+        amount: 80

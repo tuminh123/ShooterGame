@@ -173,7 +173,11 @@ public sealed class SkillChoiceController : UIPanelController, Zenject.ILateTick
         SkillChoiceOffer offer = offers[index]; // Chụp offer vì callback có thể đóng panel và xóa list.
         try
         {
-            if (choices.Choose(offer) && revision == version) RefreshOwnedSlots();
+            if (choices.Choose(offer))
+            {
+                UIAudio.PlayFrom(this, AudioId.HapticMedium); // Chọn skill xong: một nhịp chắc tay trước khi trận chạy tiếp.
+                if (revision == version) RefreshOwnedSlots();
+            }
         }
         finally
         {
@@ -201,7 +205,7 @@ public sealed class SkillChoiceController : UIPanelController, Zenject.ILateTick
         }
         catch (Exception exception)
         {
-            Debug.LogException(exception, this);
+            GameLog.Exception(exception, this);
         }
     }
 

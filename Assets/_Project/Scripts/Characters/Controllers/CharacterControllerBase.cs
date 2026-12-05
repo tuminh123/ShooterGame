@@ -193,7 +193,7 @@ public abstract class CharacterControllerBase : ICharacterController
         {
             // Listener có thể vừa trả nhân vật về pool; dừng thông báo của lượt spawn cũ.
             if (feedbackDisposed || !spawnBound || !spawn.IsCurrent) break;
-            try { listener(kind, active); } catch (Exception exception) { Debug.LogException(exception); }
+            try { listener(kind, active); } catch (Exception exception) { GameLog.Exception(exception); }
         }
     }
 

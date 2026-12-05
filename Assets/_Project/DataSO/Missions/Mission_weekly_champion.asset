@@ -18,7 +18,7 @@ MonoBehaviour:
   icon: {fileID: 0}
   tasks:
   - id: win
-    description: Win 5 level battle
+    description: Win 5 battles
     activity: 1
     detail: 1
     subject: 0
@@ -36,31 +36,31 @@ MonoBehaviour:
     subject: 0
     target: 500
   rewards:
-  - rid: 8867964267498569747
-  - rid: 8867964267498569748
-  - rid: 8867964267498569749
+  - rid: 3656301800202698796
+  - rid: 3656301800202698797
+  - rid: 3656301800202698798
   references:
     version: 2
     RefIds:
-    - rid: 8867964267498569747
+    - rid: 3656301800202698796
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 0
-        amount: 5000
-    - rid: 8867964267498569748
-      type: {class: CharacterShardReward, ns: , asm: Assembly-CSharp}
+        amount: 3000
+    - rid: 3656301800202698797
+      type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
-        character: {fileID: 11400000, guid: 6d84f6801f502d4d8d8a975dc790c604, type: 2}
-        amount: 20
-    - rid: 8867964267498569749
+        currency: 1
+        amount: 150
+    - rid: 3656301800202698798
       type: {class: EquipmentReward, ns: , asm: Assembly-CSharp}
       data:
-        item: {fileID: 11400000, guid: 787dbde959c164e4fa075496cb5d1a67, type: 2}
-        rarity: 3
-        level: 10
+        item: {fileID: 11400000, guid: 37307069a84d421478bc04708d51a2d7, type: 2}
+        rarity: 2
+        level: 1
         quantity: 1
         substats:
-          rid: 8867964267498569750
-    - rid: 8867964267498569750
+          rid: 3656301800202698799
+    - rid: 3656301800202698799
       type: {class: RolledSubstats, ns: , asm: Assembly-CSharp}
       data: 

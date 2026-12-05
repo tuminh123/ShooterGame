@@ -38,7 +38,7 @@ public sealed class ResetSaveButton : MonoBehaviour
         Scene scene = gameObject.scene;
         if (!Application.CanStreamedLevelBeLoaded(scene.path))
         {
-            Debug.LogError("Cannot reset: add the current scene to Build Settings.", this);
+            GameLog.Error("Cannot reset: add the current scene to Build Settings.", this);
             return;
         }
         if (!saves.ResetData())

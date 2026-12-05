@@ -92,7 +92,7 @@ public sealed class LoginCheckInManager : DomainManager, ILoginCheckIn, IInitial
             foreach (LoginCheckInDay day in calendar.Data.Days)
             {
                 try { rewards.ValidateRewards(day.Rewards); }
-                catch (Exception exception) { Debug.LogException(exception, calendar.Data); }
+                catch (Exception exception) { GameLog.Exception(exception, calendar.Data); }
             }
     }
 
@@ -187,7 +187,7 @@ public sealed class LoginCheckInManager : DomainManager, ILoginCheckIn, IInitial
         foreach (Action listener in Changed.GetInvocationList())
         {
             try { listener(); }
-            catch (Exception exception) { Debug.LogException(exception); }
+            catch (Exception exception) { GameLog.Exception(exception); }
         }
     }
 

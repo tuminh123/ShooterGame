@@ -242,7 +242,7 @@ public sealed class LoginCheckInPopup : UIPanelController
             Draw(panel);
             return;
         }
-        if (!saved) Debug.LogWarning("Login reward was granted but not saved yet; it will be retried.", this);
+        if (!saved) GameLog.Warning("Login reward was granted but not saved yet; it will be retried.", this);
         // Vẽ lại ngay khi đã nhận: ô vừa nhận thành "đã nhận" và ngừng nhấp nháy trước khi nền tối + quà hiện lên.
         Draw(panel);
         rewardReveal.Show(Slots.Result(result), BalanceBefore(result, CurrencyType.Gold), BalanceBefore(result, CurrencyType.Diamond),
@@ -327,7 +327,7 @@ public sealed class LoginCheckInPopup : UIPanelController
             theme.Validate();
             themeValid = true;
         }
-        catch (Exception exception) { Debug.LogException(exception, this); }
+        catch (Exception exception) { GameLog.Exception(exception, this); }
         return themeValid;
     }
 

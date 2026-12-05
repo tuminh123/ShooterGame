@@ -142,7 +142,7 @@ public sealed class CharacterSkillSystem : IDisposable
                 // CharacterSkills.Tick tự bỏ qua khi nhân vật đã chết, đang tắt hoặc bị khóa đòn đánh (CanRun).
                 if (!entry.Handle.IsCurrent) continue;
                 try { entry.Skills.Tick(deltaTime); }
-                catch (Exception exception) { Debug.LogException(exception, entry.Handle.View); }
+                catch (Exception exception) { GameLog.Exception(exception, entry.Handle.View); }
             }
         }
         finally
@@ -296,7 +296,7 @@ public sealed class CharacterSkillSystem : IDisposable
     private void ReturnEntry(Entry entry)
     {
         try { entryPool.Return(entry); }
-        catch (Exception exception) { Debug.LogException(exception); }
+        catch (Exception exception) { GameLog.Exception(exception); }
     }
 
     // Trả các entry đã thu hồi giữa vòng tick (gọi sau vòng tick và khi dọn scene).
@@ -312,9 +312,9 @@ public sealed class CharacterSkillSystem : IDisposable
     {
         DisposeSafely(entry.Skills, view);
         try { gameplaySkills.RemoveOwner(view); }
-        catch (Exception exception) { Debug.LogException(exception, view); }
+        catch (Exception exception) { GameLog.Exception(exception, view); }
         try { effects.ClearTarget(view, entry.Skills.Identity); }
-        catch (Exception exception) { Debug.LogException(exception, view); }
+        catch (Exception exception) { GameLog.Exception(exception, view); }
     }
 
     // Vỏ tắt tạm (ra khỏi vùng hoạt động, choáng…) giữ nguyên cooldown và thời hạn effect; bật lại thì chạy tiếp.
@@ -329,7 +329,7 @@ public sealed class CharacterSkillSystem : IDisposable
     private static void DisposeSafely(IDisposable system, UnityEngine.Object context)
     {
         try { system.Dispose(); }
-        catch (Exception exception) { Debug.LogException(exception, context); }
+        catch (Exception exception) { GameLog.Exception(exception, context); }
     }
 
     /// <summary>Gỡ mọi listener và dọn các lượt spawn còn lại khi scene kết thúc.</summary>

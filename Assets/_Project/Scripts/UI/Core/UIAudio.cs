@@ -18,4 +18,14 @@ public sealed class UIAudio : MonoBehaviour
 
     /// <summary>Phát một âm UI; trước khi inject xong thì bỏ qua.</summary>
     public void Play(AudioId id) => audioPlayer?.Play(id);
+
+    /// <summary>
+    /// Phát qua UIAudio trên Canvas cha của <paramref name="from"/> (rung/âm khi bấm nút, nhận thưởng…).
+    /// Mỗi lần gọi tìm lại bằng GetComponentInParent: chỉ dùng cho hành động của người chơi, không dùng mỗi frame.
+    /// </summary>
+    public static void PlayFrom(Component from, AudioId id)
+    {
+        UIAudio audio = from != null ? from.GetComponentInParent<UIAudio>(true) : null;
+        if (audio != null) audio.Play(id);
+    }
 }

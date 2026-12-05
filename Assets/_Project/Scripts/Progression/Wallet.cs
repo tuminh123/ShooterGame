@@ -272,7 +272,7 @@ public sealed class Wallet
         if (BalanceChanged == null) return;
         foreach (Action<CurrencyType, long> listener in BalanceChanged.GetInvocationList())
             try { listener(type, balance); }
-            catch (Exception exception) { Debug.LogException(exception); }
+            catch (Exception exception) { GameLog.Exception(exception); }
     }
 
     private void NotifyFailure(CurrencyType type, Exception error)
@@ -280,7 +280,7 @@ public sealed class Wallet
         if (SaveFailed == null) return;
         foreach (Action<CurrencyType, Exception> listener in SaveFailed.GetInvocationList())
             try { listener(type, error); }
-            catch (Exception exception) { Debug.LogException(exception); }
+            catch (Exception exception) { GameLog.Exception(exception); }
     }
 
     private void EnsureCanChange(long amount)

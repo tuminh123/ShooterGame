@@ -106,7 +106,7 @@ public sealed class CharacterSkills : IDisposable, IPoolable
         try
         {
             for (int i = 0; i < skills.Count && CanRun; i++)
-                try { skills[i].Tick(deltaTime); } catch (Exception exception) { Debug.LogException(exception); }
+                try { skills[i].Tick(deltaTime); } catch (Exception exception) { GameLog.Exception(exception); }
         }
         finally { ticking = false; }
     }

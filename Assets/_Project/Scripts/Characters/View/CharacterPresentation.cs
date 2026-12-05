@@ -103,7 +103,7 @@ public sealed class CharacterPresentation
         if (FacingRight == facingRight) return;
         FacingRight = facingRight;
         try { FacingChanged?.Invoke(facingRight); }
-        catch (Exception exception) { Debug.LogException(exception, owner); }
+        catch (Exception exception) { GameLog.Exception(exception, owner); }
     }
 
     /// <summary>Cập nhật Idle/Move theo lệnh di chuyển của frame. Chỉ phát yêu cầu khi trạng thái thật sự đổi.</summary>
@@ -131,7 +131,7 @@ public sealed class CharacterPresentation
         // Player và quái thường chỉ có di chuyển/trúng đòn/chết. Attack/Cast dành riêng cho boss.
         if (!owner.IsBoss && (state == CharacterVisualState.Attack || state == CharacterVisualState.Cast)) return;
         try { VisualStateRequested?.Invoke(state); }
-        catch (Exception exception) { Debug.LogException(exception, owner); }
+        catch (Exception exception) { GameLog.Exception(exception, owner); }
     }
 
     #endregion

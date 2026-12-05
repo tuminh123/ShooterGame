@@ -73,5 +73,15 @@ public sealed class NoticeToastView : MonoBehaviour
             .Chain(Tween.Alpha(group, 0f, fadeOutDuration));
     }
 
+    /// <summary>
+    /// Hiện thông báo từ chối (thiếu tiền/mảnh, màn khóa, hết lượt mua…) kèm rung Error, để người chơi cảm nhận được
+    /// là bị chặn ngay cả khi không nhìn vào chữ. Thông báo thành công dùng <see cref="Show"/>.
+    /// </summary>
+    public void ShowError(string message)
+    {
+        Show(message);
+        UIAudio.PlayFrom(this, AudioId.HapticError);
+    }
+
     #endregion
 }

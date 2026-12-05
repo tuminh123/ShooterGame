@@ -157,7 +157,7 @@ public sealed class MissionManager : DomainManager, IMissions, IInitializable, I
             foreach (MissionRuntime mission in board.Missions)
             {
                 try { rewards.ValidateRewards(mission.Data.Rewards); }
-                catch (Exception exception) { Debug.LogException(exception, mission.Data); }
+                catch (Exception exception) { GameLog.Exception(exception, mission.Data); }
             }
     }
 
@@ -320,7 +320,7 @@ public sealed class MissionManager : DomainManager, IMissions, IInitializable, I
         foreach (Action listener in Changed.GetInvocationList())
         {
             try { listener(); }
-            catch (Exception exception) { Debug.LogException(exception); }
+            catch (Exception exception) { GameLog.Exception(exception); }
         }
     }
 

@@ -45,9 +45,9 @@ public sealed class GachaCharacterButton : MonoBehaviour
             return;
         CharacterDataSO character = selection.PlayableCharacters[Random.Range(0, selection.PlayableCharacters.Count)];
         CharacterGrantResult result = collection.Grant(character.CharacterType, out CharacterShards gained, out bool saved);
-        Debug.Log($"[Test] Gacha hero: {character.DisplayName} → {result}, +{gained.Amount} shards.", this);
+        GameLog.Info($"[Test] Gacha hero: {character.DisplayName} → {result}, +{gained.Amount} shards.", this);
         if (!saved)
-            Debug.LogWarning("[Test] Gacha hero was applied but not saved yet; SaveManager will retry.", this);
+            GameLog.Warning("[Test] Gacha hero was applied but not saved yet; SaveManager will retry.", this);
     }
 
     #endregion

@@ -75,14 +75,14 @@ public sealed class MapDatabaseSO : ScriptableObject
             MapEntry entry = maps[i];
             if (entry == null || string.IsNullOrWhiteSpace(entry.Key))
             {
-                Debug.LogWarning($"MapDatabase: entry {i} has an empty key.", this);
+                GameLog.Warning($"MapDatabase: entry {i} has an empty key.", this);
                 continue;
             }
 
             if (!keys.Add(entry.Key))
-                Debug.LogWarning($"MapDatabase: duplicate key '{entry.Key}'.", this);
+                GameLog.Warning($"MapDatabase: duplicate key '{entry.Key}'.", this);
             if (entry.Sprite == null)
-                Debug.LogWarning($"MapDatabase: key '{entry.Key}' has no sprite.", this);
+                GameLog.Warning($"MapDatabase: key '{entry.Key}' has no sprite.", this);
         }
     }
 

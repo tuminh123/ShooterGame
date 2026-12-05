@@ -22,54 +22,53 @@ MonoBehaviour:
   eventEnd: 
   days:
   - reward:
-      rid: 8867964291102277685
+      rid: 3656301800202698752
   - reward:
-      rid: 8867964291102277686
+      rid: 3656301800202698753
   - reward:
-      rid: 8867964291102277687
+      rid: 3656301800202698754
   - reward:
-      rid: 8867964291102277688
+      rid: 3656301800202698755
   - reward:
-      rid: 8867964291102277689
+      rid: 3656301800202698756
   - reward:
-      rid: 8867964291102277690
+      rid: 3656301800202698757
   - reward:
-      rid: 8867964291102277691
+      rid: 3656301800202698758
   references:
     version: 2
     RefIds:
-    - rid: 8867964291102277685
+    - rid: 3656301800202698752
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 0
         amount: 500
-    - rid: 8867964291102277686
+    - rid: 3656301800202698753
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 1
-        amount: 10
-    - rid: 8867964291102277687
+        amount: 50
+    - rid: 3656301800202698754
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 0
         amount: 1000
-    - rid: 8867964291102277688
+    - rid: 3656301800202698755
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 1
-        amount: 20
-    - rid: 8867964291102277689
+        amount: 100
+    - rid: 3656301800202698756
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 0
         amount: 2000
-    - rid: 8867964291102277690
+    - rid: 3656301800202698757
       type: {class: CurrencyReward, ns: , asm: Assembly-CSharp}
       data:
         currency: 1
-        amount: 30
-    - rid: 8867964291102277691
-      type: {class: CharacterShardReward, ns: , asm: Assembly-CSharp}
+        amount: 150
+    - rid: 3656301800202698758
+      type: {class: CharacterReward, ns: , asm: Assembly-CSharp}
       data:
-        character: {fileID: 11400000, guid: 6d84f6801f502d4d8d8a975dc790c604, type: 2}
-        amount: 10
+        character: {fileID: 11400000, guid: 866dc855c8d664146a055e3b07ab8b89, type: 2}

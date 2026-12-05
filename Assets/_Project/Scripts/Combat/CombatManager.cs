@@ -217,7 +217,7 @@ public sealed class CombatManager :
     {
         if (system == null) return;
         try { system.Dispose(); }
-        catch (Exception exception) { UnityEngine.Debug.LogException(exception); }
+        catch (Exception exception) { GameLog.Exception(exception); }
     }
 
     #endregion

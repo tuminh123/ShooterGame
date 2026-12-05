@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using TMPro;
 using UnityEngine;
@@ -6,7 +7,8 @@ using UnityEngine.UI;
 using Zenject;
 
 /// <summary>
-/// Home tạm thời: nút Play hoạt động, giữa màn hiện nhân vật đang chọn; giữ bố cục có sẵn cho các tính năng nối sau.
+/// Home: giữa màn là thẻ chọn màn (icon, mũi tên, phần thưởng) và nút Play; giữ bố cục có sẵn cho các tính năng nối sau.
+/// Màn còn khóa vẫn xem được, nhưng Play chỉ hiện thông báo phải vượt màn trước (luật mở khóa thuộc miền Stage).
 /// Thanh bar dưới (mở màn Character, về Home) do HomeNavigationBar quản lý, nằm ngoài MainUI để hiện cả ở màn Character.
 /// Số tiền do CurrencyBarView trên Topbar dùng chung hiển thị (Topbar nằm ngoài MainUI, HomeNavigationBar bật/tắt).
 /// </summary>
@@ -18,15 +20,21 @@ public sealed class HomeController : UIPanelController
     [Tooltip("Hiệu ứng nhún của nút Play; chạy xong mới bắt đầu trận, dùng unscaled time khi Home đang pause.")]
     [SerializeField] private SinglePanelPopupTween playTween;
 
-    [Header("Nhân vật đang chọn (giữa Home)")]
-    [Tooltip("Khung đặt nhân vật UI (Middle/Character); ảnh của nó là ảnh dự phòng khi nhân vật chưa có prefab UI.")]
-    [SerializeField] private Image characterFrame;
-    [SerializeField] private TMP_Text characterName;
-    [Tooltip("Thanh EXP nâng cấp của cấp hiện tại, cùng nghĩa với thanh ở màn Detail.")]
-    [SerializeField] private Slider levelSlider;
-    [SerializeField] private TMP_Text levelValueText;
-    [SerializeField] private TMP_Text levelText;
-    [SerializeField] private string maxLevelText = "MAX";
+    [Header("Chọn màn (giữa Home)")]
+    [SerializeField] private HomeStageView stageView;
+    [Tooltip("Dòng thông báo dùng chung (Layer_Popups/NoticeToast).")]
+    [SerializeField] private NoticeToastView notice;
+    [Tooltip("Nguồn icon tiền cho ô thưởng, dùng chung với popup kết quả.")]
+    [SerializeField] private EquipmentThemeSO rewardTheme;
+    [SerializeField] private string amountFormat = "x{0}";
+    [SerializeField] private string levelFormat = "Lv.{0}";
+    [SerializeField] private Color rewardFrame = new Color(0.45f, 0.48f, 0.56f, 1f);
+    [Tooltip("{0} = số thứ tự màn (1, 2, 3…).")]
+    [SerializeField] private string stageNumberFormat = "STAGE {0}";
+    [Tooltip("{0} = tên màn phải vượt trước.")]
+    [SerializeField] private string lockedNoticeFormat = "Clear {0} first!";
+    [SerializeField] private string firstClearHeader = "FIRST CLEAR REWARDS";
+    [SerializeField] private string rewardsHeader = "REWARDS";
 
     [Header("Mission")]
     [Tooltip("Nút Quest mở màn Mission; chấm báo do NotificationBadgeView (khóa Quest) trên nút lo.")]
@@ -63,11 +71,13 @@ public sealed class HomeController : UIPanelController
 
     private IGameState game;
     private IScreenTransition transition;
-    private IPlayerSelection selection;
-    private ICharacterUpgrades upgrades;
+    private IStageSelection stages;
+    private IStageProgress stageProgress;
     private ILoginCheckIn checkIn;
     private IGameClock clock;
-    private CharacterPreviewSlot preview;
+    private RewardSlotFactory slotFactory;
+    private readonly List<IReward> rewardBuffer = new List<IReward>(); // Gộp thưởng lần đầu + thưởng thắng để xem trước.
+    private int stageIndex = -1; // Màn đang xem trong Stage Database; -1 = chưa vẽ lần nào.
     private float nextLoginCheck;
     private bool shown; // Home đang là màn hiện (không bị màn Mission/Character… che); khác WantsVisible vẫn true khi Home nằm dưới stack.
     private bool starting;
@@ -80,21 +90,26 @@ public sealed class HomeController : UIPanelController
     /// <summary>SceneContext inject các service cần cho màn Home.</summary>
     [Inject]
     public void Construct(IGameState gameState, IScreenTransition screenTransition,
-        IPlayerSelection playerSelection, ICharacterUpgrades characterUpgrades, ILoginCheckIn loginCheckIn, IGameClock gameClock)
+        IStageSelection stageSelection, IStageProgress stageProgressReader, ILoginCheckIn loginCheckIn, IGameClock gameClock)
     {
         Unsubscribe();
         game = gameState;
         transition = screenTransition;
-        selection = playerSelection;
-        upgrades = characterUpgrades;
+        stages = stageSelection;
+        stageProgress = stageProgressReader;
         checkIn = loginCheckIn;
         clock = gameClock;
+        if (stageView == null || notice == null || rewardTheme == null)
+            throw new InvalidOperationException("Assign Stage View, Notice and Reward Theme on HomeController.");
+        slotFactory = new RewardSlotFactory(rewardTheme, amountFormat, levelFormat, rewardFrame);
         if (isActiveAndEnabled) Subscribe();
     }
 
     private void OnEnable()
     {
         if (playButton != null) playButton.onClick.AddListener(Play);
+        stageView.PrevClicked += ShowPreviousStage;
+        stageView.NextClicked += ShowNextStage;
         if (questButton != null) questButton.onClick.AddListener(OpenMissions);
         foreach (LoginEntry entry in loginEntries)
         {
@@ -109,6 +124,8 @@ public sealed class HomeController : UIPanelController
     private void OnDisable()
     {
         if (playButton != null) playButton.onClick.RemoveListener(Play);
+        stageView.PrevClicked -= ShowPreviousStage;
+        stageView.NextClicked -= ShowNextStage;
         if (questButton != null) questButton.onClick.RemoveListener(OpenMissions);
         foreach (LoginEntry entry in loginEntries)
             if (entry.button != null && entry.listener != null) entry.button.onClick.RemoveListener(entry.listener);
@@ -117,23 +134,19 @@ public sealed class HomeController : UIPanelController
         if (playTween != null) playTween.StopAndReset();
     }
 
-    // Đổi nhân vật hoặc nâng cấp ở màn Character thì giữa Home cập nhật theo (Home có thể đang trượt về).
+    // Lịch đăng nhập đổi (nhận quà, sang ngày) thì vẽ lại nút. Thẻ màn không cần nghe event: tiến độ vượt màn chỉ đổi
+    // trong trận, và mỗi lần Home hiện lại đều vẽ lại thẻ (SetVisible).
     private void Subscribe()
     {
-        if (subscribed || selection == null) return;
+        if (subscribed || checkIn == null) return;
         subscribed = true;
-        selection.SelectionChanged += OnSelectionChanged;
-        upgrades.Upgraded += OnUpgraded;
         checkIn.Changed += DrawLogin;
-        DrawCharacter();
     }
 
     private void Unsubscribe()
     {
         if (!subscribed) return;
         subscribed = false;
-        selection.SelectionChanged -= OnSelectionChanged;
-        upgrades.Upgraded -= OnUpgraded;
         checkIn.Changed -= DrawLogin;
     }
 
@@ -148,9 +161,6 @@ public sealed class HomeController : UIPanelController
         nextLoginCheck = Time.unscaledTime + 1f;
         DrawLoginTimer();
     }
-
-    private void OnSelectionChanged(CharacterType type) => DrawCharacter();
-    private void OnUpgraded(CharacterType type, CharacterUpgradeKind kind) => DrawCharacter();
 
     #endregion
 
@@ -174,49 +184,80 @@ public sealed class HomeController : UIPanelController
         else gameObject.SetActive(true);
         // Chỉ các nút đã có chức năng được bấm; phần còn lại của bố cục giữ nguyên nhưng tắt.
         foreach (Selectable control in GetComponentsInChildren<Selectable>(true))
-            control.interactable = control == playButton || control == questButton || IsLoginButton(control);
-        DrawCharacter();
+            control.interactable = control == playButton || control == questButton || IsLoginButton(control) ||
+                stageView.Owns(control);
+        // Vào Home từ loading hoặc từ trận (không trượt): đưa tới màn mở khóa xa nhất (vừa thắng màn 1 thì thấy ngay màn 2).
+        // Trượt về từ màn menu (Character, Bag…) thì giữ màn người chơi đang xem.
+        if (!PlayTransition || stageIndex < 0) stageIndex = HighestUnlockedIndex();
+        DrawStage(0);
         DrawLogin();
     }
 
     #endregion
 
-    #region Selected Character
+    #region Stage Select
 
     // Scene inject trước ProgressionManager.Initialize; chỉ đọc tiến trình khi đã tới Home.
-    private void DrawCharacter()
+    private bool CanReadStages => stages != null && game != null && game.State == GameState.Home;
+
+    private IReadOnlyList<StageDataSO> Stages => stages.Database.Stages;
+
+    private int HighestUnlockedIndex()
     {
-        if (selection == null || game == null || game.State != GameState.Home || !isActiveAndEnabled) return;
-        CharacterDataSO character = FindSelected();
-        if (character == null) return;
-
-        if (characterFrame != null)
-        {
-            preview ??= new CharacterPreviewSlot(characterFrame);
-            preview.Show(character.UIVisualPrefab, character.Portrait);
-        }
-        if (characterName != null) characterName.text = character.DisplayName;
-
-        UpgradeQuote level = upgrades.GetQuote(character.CharacterType, CharacterUpgradeKind.Level);
-        bool maxed = level.ProgressRequired <= 0;
-        if (levelText != null) levelText.text = level.Current.ToString(CultureInfo.InvariantCulture);
-        if (levelSlider != null)
-        {
-            levelSlider.minValue = 0f;
-            levelSlider.maxValue = maxed ? 1f : level.ProgressRequired;
-            levelSlider.value = maxed ? 1f : level.Progress;
-        }
-        if (levelValueText != null)
-            levelValueText.text = maxed
-                ? maxLevelText
-                : level.Progress.ToString(CultureInfo.InvariantCulture) + "/" + level.ProgressRequired.ToString(CultureInfo.InvariantCulture);
+        if (!CanReadStages) return 0;
+        int highest = 0;
+        for (int i = 0; i < Stages.Count; i++)
+            if (stages.IsUnlocked(Stages[i])) highest = i;
+        return highest;
     }
 
-    private CharacterDataSO FindSelected()
+    private void ShowPreviousStage() => StepStage(-1);
+    private void ShowNextStage() => StepStage(1);
+
+    private void StepStage(int step)
     {
-        foreach (CharacterDataSO character in selection.PlayableCharacters)
-            if (character.CharacterType == selection.SelectedCharacterType) return character;
-        return null;
+        if (starting || !CanReadStages) return;
+        int next = Mathf.Clamp(stageIndex + step, 0, Stages.Count - 1);
+        if (next == stageIndex) return;
+        stageIndex = next;
+        UIAudio.PlayFrom(this, AudioId.HapticLight); // Lật sang màn khác: một chạm nhẹ như lật trang.
+        DrawStage(step);
+    }
+
+    // Chưa thắng lần đầu: xem trước cả thưởng lần đầu lẫn thưởng thắng (đúng gói StageRewards sẽ trao); đã thắng: chỉ thưởng thắng.
+    private void DrawStage(int direction)
+    {
+        if (!CanReadStages || stageIndex < 0 || stageIndex >= Stages.Count) return;
+        StageDataSO stage = Stages[stageIndex];
+        bool cleared = stageProgress.HasFirstCleared(stage.StageId);
+        rewardBuffer.Clear();
+        if (!cleared) rewardBuffer.AddRange(stage.FirstClearStageRewards);
+        rewardBuffer.AddRange(stage.VictoryRewards);
+
+        stageView.Show(new HomeStageModel(
+            stage.Icon,
+            string.Format(CultureInfo.InvariantCulture, stageNumberFormat, stageIndex + 1),
+            stage.DisplayName,
+            !stages.IsUnlocked(stage),
+            stageIndex > 0,
+            stageIndex < Stages.Count - 1,
+            cleared ? rewardsHeader : firstClearHeader,
+            slotFactory.Preview(rewardBuffer)), direction);
+    }
+
+    // Màn khóa: lắc icon và nhắc tên màn phải vượt trước. Màn mở: chọn màn đó cho lượt tới (Stage chỉ cho đổi khi không có trận).
+    private bool TrySelectViewedStage()
+    {
+        StageDataSO stage = Stages[stageIndex];
+        if (!stages.IsUnlocked(stage))
+        {
+            string previous = stageIndex > 0 ? Stages[stageIndex - 1].DisplayName : stage.DisplayName;
+            notice.ShowError(string.Format(CultureInfo.InvariantCulture, lockedNoticeFormat, previous));
+            stageView.ShakeLocked();
+            return false;
+        }
+        if (stages.CurrentStage != stage) stages.SelectStage(stage.StageId);
+        return true;
     }
 
     #endregion
@@ -289,7 +330,9 @@ public sealed class HomeController : UIPanelController
     private void Play()
     {
         if (starting || game == null || game.State != GameState.Home || transition == null || transition.IsTransitioning) return;
-        starting = true; // Chặn click lặp trong lúc nút đang nhún.
+        if (!TrySelectViewedStage()) return;
+        starting = true; // Chặn click lặp và đổi màn trong lúc nút đang nhún.
+        UIAudio.PlayFrom(this, AudioId.HapticMedium);
         if (playTween != null) playTween.PlayOpen(CompletePlay);
         else CompletePlay();
     }

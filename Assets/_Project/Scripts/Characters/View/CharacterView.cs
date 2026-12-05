@@ -482,7 +482,7 @@ public sealed class CharacterView : MonoBehaviour
         ICharacterController previous = controller;
         controller = null;
         try { previous?.Dispose(); }
-        catch (Exception exception) { Debug.LogException(exception, this); }
+        catch (Exception exception) { GameLog.Exception(exception, this); }
     }
 
     // Gỡ mọi listener trước khi báo, để listener của lượt cũ không nhận event của lượt spawn sau trên cùng vỏ.

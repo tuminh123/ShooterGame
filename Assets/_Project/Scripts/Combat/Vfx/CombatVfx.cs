@@ -147,7 +147,7 @@ public sealed class CombatVfx : IDisposable
             try { finished = view == null || view.Advance(deltaTime); }
             catch (Exception exception)
             {
-                Debug.LogException(exception, view);
+                GameLog.Exception(exception, view);
                 finished = true; // Visual lỗi thì thu hồi luôn, không để kẹt trong danh sách.
             }
             if (finished) ReleaseAt(index);

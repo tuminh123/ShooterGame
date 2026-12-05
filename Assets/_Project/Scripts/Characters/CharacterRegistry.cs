@@ -39,7 +39,7 @@ public sealed class CharacterRegistry : IDisposable, ICharacterRegistry, ICharac
                 if (disposed) break;
                 if (!handle.IsCurrent || !characters.ContainsKey(handle.View)) continue;
                 try { step(handle.View); }
-                catch (Exception exception) { Debug.LogException(exception, handle.View); }
+                catch (Exception exception) { GameLog.Exception(exception, handle.View); }
             }
         }
         finally { tickSnapshot.Clear(); }
@@ -102,7 +102,7 @@ public sealed class CharacterRegistry : IDisposable, ICharacterRegistry, ICharac
         foreach (Action handler in handlers.GetInvocationList())
         {
             try { handler(); }
-            catch (Exception exception) { Debug.LogException(exception); }
+            catch (Exception exception) { GameLog.Exception(exception); }
         }
     }
 

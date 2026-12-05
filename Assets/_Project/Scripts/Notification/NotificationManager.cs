@@ -107,7 +107,7 @@ public sealed class NotificationManager : DomainManager, INotifications, IInitia
         foreach (Action<NotificationKey> listener in Changed.GetInvocationList())
         {
             try { listener(key); }
-            catch (Exception exception) { Debug.LogException(exception); }
+            catch (Exception exception) { GameLog.Exception(exception); }
         }
     }
 

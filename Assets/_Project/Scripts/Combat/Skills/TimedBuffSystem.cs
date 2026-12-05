@@ -98,7 +98,7 @@ public sealed class TimedBuffSystem
         entry.Owner = default;
         spare.Push(entry);
         try { lease?.Dispose(); } // Lease của lượt spawn cũ tự bỏ qua (version).
-        catch (Exception exception) { Debug.LogException(exception); }
+        catch (Exception exception) { GameLog.Exception(exception); }
     }
 
     #endregion

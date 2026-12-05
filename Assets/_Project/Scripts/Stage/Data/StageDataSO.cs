@@ -12,6 +12,8 @@ public sealed class StageDataSO : ScriptableObject
     [SerializeField] private string stageId;
     [Tooltip("Tên màn hiển thị cho người chơi; độc lập Stage ID.")]
     [SerializeField] private string displayName;
+    [Tooltip("Hình đại diện của màn ở Home (cổng/lối vào). Trống thì Home ẩn hình, không chặn chơi.")]
+    [SerializeField] private Sprite icon;
     [Tooltip("Khóa map trong MapDatabaseSO, phân biệt hoa/thường; phải có sprite nền tương ứng.")]
     [SerializeField] private string mapKey = GameConstants.MapKeys.Desert;
     [Tooltip("Danh sách trực tiếp các DataSO triển khai IStageSpawnData: Waves, Pattern, Boss hoặc loại mới.")]
@@ -29,6 +31,8 @@ public sealed class StageDataSO : ScriptableObject
 
     public string StageId => stageId;
     public string DisplayName => displayName;
+    /// <summary>Hình của màn trên Home; có thể null.</summary>
+    public Sprite Icon => icon;
     public string MapKey => mapKey;
     /// <summary>Duyệt các asset dưới interface chung; không tạo bản sao DataSO.</summary>
     public IEnumerable<IStageSpawnData> SpawnData

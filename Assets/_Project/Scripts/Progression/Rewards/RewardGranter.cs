@@ -119,7 +119,7 @@ internal sealed class RewardGranter
     private static void Publish(Action publish)
     {
         try { publish(); }
-        catch (Exception exception) { Debug.LogException(exception); }
+        catch (Exception exception) { GameLog.Exception(exception); }
     }
 
     #endregion

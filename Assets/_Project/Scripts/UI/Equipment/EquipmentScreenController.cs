@@ -131,7 +131,7 @@ public sealed class EquipmentScreenController : UIPanelController
         catch (Exception exception)
         {
             // Lỗi cấu hình: báo rõ và không mở màn, thay vì vẽ dở dang.
-            Debug.LogException(exception, this);
+            GameLog.Exception(exception, this);
         }
         return themeValid;
     }
@@ -257,7 +257,7 @@ public sealed class EquipmentScreenController : UIPanelController
     private void OnUnequipAll()
     {
         if (equipment.UnequipAll(out bool saved) && !saved)
-            Debug.LogWarning("Unequip all was applied but not saved yet; it will be retried.", this);
+            GameLog.Warning("Unequip all was applied but not saved yet; it will be retried.", this);
         // Vẽ lại qua Changed.
     }
 
@@ -291,9 +291,10 @@ public sealed class EquipmentScreenController : UIPanelController
         else
             changed = equipment.Equip(item, out saved);
         if (changed && !saved)
-            Debug.LogWarning($"Equipment change on {slot} was applied but not saved yet; it will be retried.", this);
-        if (changed && !wearing)
-            loadout.PlayEquipped(slot);
+            GameLog.Warning($"Equipment change on {slot} was applied but not saved yet; it will be retried.", this);
+        if (!changed) return;
+        UIAudio.PlayFrom(this, AudioId.HapticLight); // Mặc/tháo: chạm nhẹ như gắn món đồ vào ô.
+        if (!wearing) loadout.PlayEquipped(slot);
     }
 
     private void OnUpgrade()
@@ -316,8 +317,9 @@ public sealed class EquipmentScreenController : UIPanelController
         ClearBoost();
         bool upgraded = equipment.TryUpgrade(item, out bool saved);
         if (upgraded && !saved)
-            Debug.LogWarning($"Level up of {item.Definition.Id} was applied but not saved yet; it will be retried.", this);
+            GameLog.Warning($"Level up of {item.Definition.Id} was applied but not saved yet; it will be retried.", this);
         if (!upgraded) return;
+        UIAudio.PlayFrom(this, AudioId.HapticSuccess);
         int changed = FindChangedSubstat(item, countBefore);
         // Chỉ dòng đã có từ trước mới là "được cộng"; dòng vừa mở thì cả giá trị đều mới nên không hiện "+X".
         if (changed >= 0 && changed < substatsBefore.Count)
@@ -338,7 +340,7 @@ public sealed class EquipmentScreenController : UIPanelController
         foreach (CurrencyCost cost in quote.Costs)
         {
             if (wallet.GetBalance(cost.Currency) >= cost.Amount) continue;
-            notice.Show(string.Format(CultureInfo.InvariantCulture, notEnoughFormat, theme.StatTheme.GetCurrencyName(cost.Currency)));
+            notice.ShowError(string.Format(CultureInfo.InvariantCulture, notEnoughFormat, theme.StatTheme.GetCurrencyName(cost.Currency)));
             return;
         }
     }

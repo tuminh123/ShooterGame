@@ -88,7 +88,7 @@ public sealed class UIManager : MonoBehaviour
         {
             if (!IsWarmScreen(panel) || panel.WantsVisible) continue;
             try { panel.Prewarm(); }
-            catch (Exception exception) { Debug.LogException(exception, panel); }
+            catch (Exception exception) { GameLog.Exception(exception, panel); }
         }
     }
 

@@ -118,7 +118,7 @@ public sealed class SkillSystem : IDisposable
         try
         {
             for (int i = 0; i < count; i++)
-                try { skills[i].Tick(deltaTime); } catch (Exception exception) { Debug.LogException(exception); }
+                try { skills[i].Tick(deltaTime); } catch (Exception exception) { GameLog.Exception(exception); }
         }
         finally
         {

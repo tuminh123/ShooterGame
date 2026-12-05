@@ -163,7 +163,7 @@ public sealed class GachaManager : DomainManager, IGacha, IInitializable
         foreach (Action listener in Changed.GetInvocationList())
         {
             try { listener(); }
-            catch (Exception exception) { Debug.LogException(exception); }
+            catch (Exception exception) { GameLog.Exception(exception); }
         }
     }
 

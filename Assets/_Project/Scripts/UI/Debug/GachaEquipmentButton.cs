@@ -54,9 +54,9 @@ public sealed class GachaEquipmentButton : MonoBehaviour
             if (!saved)
                 unsaved++;
         }
-        Debug.Log($"[Test] Gacha: nhận {database.Items.Count} món, độ hiếm ngẫu nhiên.", this);
+        GameLog.Info($"[Test] Gacha: nhận {database.Items.Count} món, độ hiếm ngẫu nhiên.", this);
         if (unsaved > 0)
-            Debug.LogWarning($"[Test] Gacha: {unsaved} món chưa ghi được file; SaveManager sẽ thử ghi lại.", this);
+            GameLog.Warning($"[Test] Gacha: {unsaved} món chưa ghi được file; SaveManager sẽ thử ghi lại.", this);
     }
 
     #endregion

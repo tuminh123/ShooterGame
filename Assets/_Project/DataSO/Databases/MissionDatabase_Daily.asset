@@ -15,9 +15,11 @@ MonoBehaviour:
   id: daily
   displayName: Daily
   category: 0
+  clock: 0
   eventStart: 
   eventEnd: 
   missions:
   - {fileID: 11400000, guid: ba2600cbf29d6414e89d4a607eaa0e35, type: 2}
   - {fileID: 11400000, guid: 076587e9f03f65245a5f12afb3614bbb, type: 2}
+  - {fileID: 11400000, guid: 9370b8bdbd4f0cc4c9d5e64fca145540, type: 2}
   finalMission: {fileID: 11400000, guid: 1c322a54cca5fc6479c0395f0a9caac0, type: 2}

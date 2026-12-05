@@ -80,7 +80,7 @@ public sealed class ScreenTransitionController : MonoBehaviour, IScreenTransitio
         Func<bool> command = pendingCommand;
         pendingCommand = null;
         try { command?.Invoke(); }
-        catch (Exception exception) { Debug.LogException(exception); }
+        catch (Exception exception) { GameLog.Exception(exception); }
         if (IsTransitioning && isActiveAndEnabled && playbackVersion == version)
             RevealAfterFrameAsync(playbackVersion).Forget();
     }

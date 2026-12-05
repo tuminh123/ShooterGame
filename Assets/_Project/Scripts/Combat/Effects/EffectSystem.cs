@@ -252,7 +252,7 @@ public sealed class EffectSystem : IDisposable
                 catch (Exception exception)
                 {
                     Deactivate(entry.Runtime);
-                    Debug.LogException(exception);
+                    GameLog.Exception(exception);
                 }
             }
         }
@@ -355,7 +355,7 @@ public sealed class EffectSystem : IDisposable
                 EffectRuntime runtime = pendingReturns[last];
                 pendingReturns.RemoveAt(last);
                 try { runtime.Remove(); }
-                catch (Exception exception) { Debug.LogException(exception); }
+                catch (Exception exception) { GameLog.Exception(exception); }
                 finally { runtimePool.Return(runtime); }
             }
         }
